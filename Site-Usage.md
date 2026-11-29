@@ -12,9 +12,13 @@ Data that the addon has not captured yet is shown as "not captured yet" or "unkn
 
 Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters and Notes pages have no tabs. The footer shows the site version (currently 0.6.0).
 
+The screenshots below are from the site running with Scratcht's data.
+
 ## Characters (`index.html`)
 
 One card per character listed in `characters.json`. This is the home page ("Character Records").
+
+![The Characters page, with a card for Scratcht.](images/characters.png)
 
 ## Stats
 
@@ -26,17 +30,43 @@ Tabs:
 - **Merits & JP**
 - **Currencies**
 
+![Attributes and combat values on the Stats page.](images/stats-overview.png)
+
+![Skills on the Stats page.](images/stats-skills.png)
+
+![Equipment on the Stats page, including charge badges.](images/stats-equipment.png)
+
+![Merits and job points on the Stats page.](images/stats-merits.png)
+
+![Currencies on the Stats page.](images/stats-currencies.png)
+
 ## Inventories
 
 One tab per bag (used / max, sortable and filterable tables, "last seen" for Mog House bags, charge badges). A "where is…" search across all bags shows its results above the tabs.
+
+![The Inventory bag, with search across all bags above the tabs.](images/inventories-inventory.png)
+
+![The Wardrobe bag, including charge badges.](images/inventories-wardrobe.png)
+
+![The Safe, with a last-seen time for a Mog House bag.](images/inventories-safe.png)
 
 ## Trusts
 
 Tabs are the Trust Guide roles (learned trusts only), plus **Not learned** (names only). Search and a situation filter sit above the tabs. Lineup suggestions for a chosen situation use the weights described in [[Scoring-Weights]]. Guide notes are marked unconfirmed until sourced.
 
+![Learned tank trusts, with guide notes.](images/trusts-roles.png)
+
+![Trusts not yet learned, names only.](images/trusts-not-learned.png)
+
+![Lineup suggestions for Red Mage in Ambuscade (Very Easy).](images/trusts-lineups.png)
+
 ## Scoring
 
 The weights behind lineup suggestions. **Save** writes `web\ref\lineups\weights.json`. **Reset** restores the defaults from `scoring_weights.json` (that file is never overwritten by the page). See [[Scoring-Weights]]. If you have saved custom weights, copy `weights.json` aside before extracting an upgrade.
+
+![The Scoring weights editor, with Save and Reset.](images/scoring-weights.png)
+
+![Situation trait and need weights, which are read-only here.](images/scoring-situations.png)
 
 ## Missions
 
@@ -46,6 +76,10 @@ From `missions.json` and `quests.json` (packet 0x056; names come with the data).
 - Quests: one tab per log with entries.
 - Null names show as "Mission #id" / "Quest #id"; unmapped current missions show as "unknown mission #id".
 - A partial or missing file shows "not captured yet — zone once in game".
+
+![Completed San d'Oria missions.](images/missions-missions.png)
+
+![Current and completed San d'Oria quests.](images/missions-quests.png)
 
 ## Travel
 
@@ -60,6 +94,18 @@ Tabs:
 
 Travel reference files live at `web\ref\travel\` and are served read-only. An optional `travelRefDir` in [[Configuration]] can point elsewhere. The site never writes or deletes them.
 
+![A planned route from Western Adoulin to Eastern Adoulin, with paid shortcuts.](images/travel-route.png)
+
+![Registered Home Points.](images/travel-home-points.png)
+
+![Registered Survival Guides.](images/travel-survival-guides.png)
+
+![Learned Waypoints.](images/travel-waypoints.png)
+
+![Opened Cavernous Maws. Abyssea maws are unknown until that list is captured.](images/travel-maws.png)
+
+![Other travel data, including the current Home Point.](images/travel-other.png)
+
 ## Notes
 
 Your own files, stored in `<Name>-data\notes\` next to the addon data. Drag in files or a folder, or use the buttons. Accepted types: md, txt, pdf, png, jpg, jpeg, gif, webp, up to 25 MB (see `maxUploadBytes` and `allowedNoteExtensions` in [[Configuration]]). PDFs open in the browser's own viewer.
@@ -69,3 +115,5 @@ Your own files, stored in `<Name>-data\notes\` next to the addon data. Drag in f
 - Tick boxes and **Delete selected**. One confirmation lists what will go, then the site deletes those files or folders. The notes root itself cannot be deleted.
 
 The site is otherwise read-only with respect to the addon's data.
+
+![The Notes page, with a markdown note open beside the file tree.](images/notes.png)
