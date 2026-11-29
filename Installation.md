@@ -1,0 +1,63 @@
+# Installation
+
+These steps install a **Windows x64 release** of the FFXI Character Site. You do not need Python. For a source checkout, see [[Building-from-Source]].
+
+## What you need
+
+- Windows 10 or 11, 64-bit.
+- Windower 4, if you want the CharacterInfo addon to write live character data.
+- A current browser (Edge, Chrome or Firefox).
+
+## Folder layout
+
+The addon writes into a folder next to Windower by default. Extract the site into a `site\` folder inside that output folder:
+
+```
+<somewhere>\
+  Windower4\
+    addons\characterinfo\            the addon (copied from addon\characterinfo\ in the zip)
+  FFXI-Character\                    the addon's default output folder (sibling of Windower4)
+    characters.json                  written by the addon (see [[Characters-and-Data-Folders]])
+    <Name>-data\                     one folder per character
+      notes\                         your notes (created by the site)
+    site\                            extract the release zip here
+      ffxi-character-site.exe        the local server
+      _internal\                     runtime files the exe needs — keep next to the exe
+      start-site.bat                 starts the exe
+      web\                           pages, scripts, and web\ref
+      server\config.default.json     shipped settings (used until you create server\config.json)
+      logs\                          empty in the zip; the site creates site-requests.log on first start
+      examples\                      fictional Testchar data (not your characters)
+      addon\characterinfo\           the addon, including data\settings.xml, to copy into Windower
+      docs\  licenses\  LICENSE.txt  NOTICE.txt  BUILDINFO.txt  SHA256SUMS.txt
+```
+
+If the addon writes somewhere else (its `output_root` setting, see [[Addon-Configuration]]), either extract the zip into a `site\` folder inside that output folder, or set `dataRoot` in [[Configuration]].
+
+## First install
+
+1. Download `FFXI-Character-Site-v<version>-win64.zip` and the `SHA256SUMS.txt` that sits next to it on the [Releases](https://github.com/gcurrier-org/ffxi-character/releases) page. That file lists the zip itself (and is what step 2 checks). A second `SHA256SUMS.txt`, inside the zip, lists every extracted file; use that one after extract.
+2. Verify the zip (PowerShell, in the download folder):
+
+   ```powershell
+   (Get-FileHash .\FFXI-Character-Site-v<version>-win64.zip -Algorithm SHA256).Hash.ToLower()
+   ```
+
+   The result must equal the line for the zip in the Releases-page `SHA256SUMS.txt`. If it does not match, do not run the file.
+3. Right-click the zip → Properties → tick **Unblock** if shown → OK. Extract into `<FFXI-Character>\site\`.
+4. Install the addon: see [[Addon-Installation]]. In game, load it and run `//ci update`.
+5. Start the site with `site\start-site.bat`. The browser opens once the server is ready. Close the black window to stop it.
+
+To browse the sample character before the addon has written files, start the exe with `--data-root` pointing at the `examples` folder (see [[Characters-and-Data-Folders]]).
+
+## Windows or antivirus warnings (unsigned releases)
+
+Releases are currently unsigned; signing is pending acceptance by SignPath Foundation (see [[Code-Signing]]).
+
+Windows SmartScreen may show "Windows protected your PC". An unsigned file has no reputation, and every new version starts again at zero. After you have checked the SHA256 in step 2, choose **More info → Run anyway**.
+
+AVG and Avast CyberCapture hold rare, unrecognized executables the first time they are run or downloaded, upload them to the vendor's Threat Labs, and keep them until a verdict arrives, normally within a few hours. A newly published exe can be held again after each release. Wait for the verdict, or add the `site\` folder to the product's exclusions if you trust the download you verified. The program makes no internet requests and listens on `127.0.0.1` only.
+
+## What the zip does not contain
+
+The zip does not contain your `characters.json`, your `<Name>-data\` folders, your notes, your `server\config.json`, or log files. It does contain `examples\` (a made-up character) and the reference file `web\ref\lineups\weights.json`. If you have edited those weights, copy your file aside before you extract an upgrade — see [[Updating]].

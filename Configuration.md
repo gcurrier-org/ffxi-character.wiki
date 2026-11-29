@@ -1,0 +1,46 @@
+# Site configuration
+
+The site reads `site\server\config.json` if it exists, otherwise `site\server\config.default.json`. To change a setting, copy `config.default.json` to `config.json` and edit the copy. Upgrades ship only `config.default.json`, so they do not replace `config.json`.
+
+`dataRoot`, `webRoot` and `travelRefDir` (and `logDir`, if you set it) are resolved relative to the folder that contains the config file (`site\server\`).
+
+## Settings
+
+| Key | Default | Meaning |
+|---|---|---|
+| `host` | `127.0.0.1` | Listen address. Must be `127.0.0.1` or `localhost`. The process always binds `127.0.0.1`; any other value makes the server exit. |
+| `port` | `8765` | Listen port (always on 127.0.0.1 only). |
+| `dataRoot` | `../..` | Folder with `characters.json`, relative to the `server\` folder (so the folder that contains `site\`). |
+| `webRoot` | `../web` | Folder with the pages, relative to the `server\` folder. |
+| `maxUploadBytes` | `26214400` | Largest note upload (25 MB). |
+| `allowedNoteExtensions` | `.md` `.txt` `.pdf` `.png` `.jpg` `.jpeg` `.gif` `.webp` | Note types the Notes page accepts. |
+| `checkMagicBytes` | `true` | Uploads must really be the type their extension says. |
+| `travelRefDir` | unset | Optional other folder for travel reference data. When unset, the site uses `<webRoot>\ref\travel`. |
+| `logDir` | unset | Optional other folder for `site-requests.log`. When unset, the site uses `<webRoot>\..\logs` (that is, `site\logs`). |
+
+`config.default.json` does not include `travelRefDir` or `logDir`; omit them unless you need to override the paths.
+
+## Command-line options
+
+These override the config file:
+
+```
+ffxi-character-site.exe [--port N] [--host 127.0.0.1] [--config PATH] [--data-root DIR] [--web-root DIR] [--no-browser] [--version]
+```
+
+`--host`, if given, must also be `127.0.0.1` or `localhost`.
+
+Environment variables: `FFXI_SITE_PORT`, `FFXI_SITE_CONFIG`. The config path is chosen in this order: `--config`, then `FFXI_SITE_CONFIG`, then `server\config.json` if it exists, otherwise `server\config.default.json`.
+
+Arguments given to `start-site.bat` are passed on to the exe.
+
+## Logs
+
+`site\logs\site-requests.log` records start-ups, refused requests (403 and 409, with the reason, method, path, and the Origin, Host and Referer headers) and server errors. It never records cookies, passwords or file contents. It is capped at about 1 MB × 3 files (`site-requests.log`, `.1` and `.2`) and rotates by itself. The zip ships an empty `logs\` directory and no log files.
+
+## Security
+
+- Listens on 127.0.0.1 only, never on your network.
+- Requests must name the site itself as Host (`127.0.0.1:<port>` or `localhost:<port>`). Changes (upload, new folder, delete, saving weights) need the site's private request header (`X-FFXI-Site: 1`) and are refused when they carry another site's Origin. Only origins on 127.0.0.1, localhost or [::1] (with or without the port) are accepted; a "null" Origin is refused. Other websites cannot change your files.
+- Serves only files the addon listed in its manifest, plus your notes. `.tmp` / `.old` files are never read.
+- Pages run under a strict Content-Security-Policy (no remote scripts, styles or images).

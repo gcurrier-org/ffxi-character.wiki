@@ -1,0 +1,17 @@
+# Troubleshooting
+
+| You see | Do this |
+|---|---|
+| "Port 8765 is already in use" | The site is already running: open `http://127.0.0.1:8765/`, or close the other window. Only one copy can run per port. To use another port, see [[Configuration]]. |
+| "site pages not found" | The exe is not inside the extracted `site\` folder, or `web\` is missing: extract the whole zip again. |
+| "no characters.json" / no characters | Load the addon in game and run `//ci update`, point `--data-root` at `examples`, or set `dataRoot`. See [[Characters-and-Data-Folders]]. |
+| A page looks old after an upgrade | Press Ctrl+F5 once. |
+| Windows or antivirus blocked the exe | See [[Installation]]. Verify the checksum first. |
+| An action is refused on the page | The message names the reason. The same line is in `site\logs\site-requests.log`. |
+| Missions or quests say "not captured yet" | Zone once in game with the addon loaded, so it can see packet 0x056. See [[Addon-Configuration]]. |
+| Waypoints show as unknown, not "none learned" | Open a Waypoint teleport list in game so the addon can capture `registeredOffsets`. Auction House offsets 4 and 20 are ignored on purpose. |
+| Saved scoring weights vanished after an upgrade | The zip can replace `web\ref\lineups\weights.json`. Copy that file aside before you extract, then copy it back. See [[Updating]]. |
+
+## Logs
+
+`site\logs\site-requests.log` records start-ups, refused requests (403 and 409, with the reason, method, path, and the Origin, Host and Referer headers) and server errors. It never records cookies, passwords or file contents. See [[Configuration]].

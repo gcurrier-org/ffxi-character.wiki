@@ -1,0 +1,71 @@
+# Using the site
+
+**Start:** `start-site.bat` (or `ffxi-character-site.exe`). The browser opens once the server is ready, at `http://127.0.0.1:8765/`.
+
+**Stop:** close the black window or press Ctrl+C in it.
+
+Only one copy can run per port. A second start says "Port 8765 is already in use" and exits. In that case, just open `http://127.0.0.1:8765/`. Arguments given to `start-site.bat` are passed on to the exe; see [[Configuration]].
+
+Registering characters and pointing at `<Name>-data` folders is covered in [[Characters-and-Data-Folders]]. Settings, logs and security details are in [[Configuration]].
+
+Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
+
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters and Notes pages have no tabs. The footer shows the site version (currently 0.6.0).
+
+## Characters (`index.html`)
+
+One card per character listed in `characters.json`. This is the home page ("Character Records").
+
+## Stats
+
+Tabs:
+
+- **Attributes & combat** — status, attributes with base / added / shown total, attack and defense. Stats the game does not send are shown as "not available".
+- **Skills**
+- **Equipment**
+- **Merits & JP**
+- **Currencies**
+
+## Inventories
+
+One tab per bag (used / max, sortable and filterable tables, "last seen" for Mog House bags, charge badges). A "where is…" search across all bags shows its results above the tabs.
+
+## Trusts
+
+Tabs are the Trust Guide roles (learned trusts only), plus **Not learned** (names only). Search and a situation filter sit above the tabs. Lineup suggestions for a chosen situation use the weights described in [[Scoring-Weights]]. Guide notes are marked unconfirmed until sourced.
+
+## Scoring
+
+The weights behind lineup suggestions. **Save** writes `web\ref\lineups\weights.json`. **Reset** restores the defaults from `scoring_weights.json` (that file is never overwritten by the page). See [[Scoring-Weights]]. If you have saved custom weights, copy `weights.json` aside before extracting an upgrade.
+
+## Missions
+
+From `missions.json` and `quests.json` (packet 0x056; names come with the data).
+
+- Missions: one tab per `completed[]` storyline (including empty ones such as Bastok and Windurst), plus **Current only** for lines where the file only has the current mission (earlier missions are implied, never listed or guessed). Join is by `chapterKey` when present, with suffix-stripping of `storylineKey` only as a fallback for older files.
+- Quests: one tab per log with entries.
+- Null names show as "Mission #id" / "Quest #id"; unmapped current missions show as "unknown mission #id".
+- A partial or missing file shows "not captured yet — zone once in game".
+
+## Travel
+
+Tabs:
+
+- **Route** — planner over the bundled travel datasets, primary routes plus "Paid shortcuts". Routes that use unconfirmed data or uncaptured requirements are labelled.
+- **Home Points**
+- **Survival Guides**
+- **Waypoints** — joined from `travel.json` `registeredOffsets` to the waypoint catalog by `lsbOffset`, not the `wp:<n>` id. A missing list, a status other than ok, or `registeredOffsets: null` means unknown (open a Waypoint list in game) — never "none learned". Auction House offsets 4 and 20 are ignored. Enigmatic devices 128–131 are noted when captured and are not used as routes. Lower Jeuno has no offset and is always available.
+- **Maws** — past-side ids and Abyssea ids are separate lists (`openedZoneIds` vs `abysseaOpenedIds`). Opened = (list ∪ manual add) − manual remove, joined on `maw:<zone>` or `maw:abyssea:<zone>`. A null or missing `abysseaOpenedIds` leaves every Abyssea maw unknown, never closed. Manual add/remove comes from the addon's `//ci maw` commands.
+- **Other** travel data.
+
+Travel reference files live at `web\ref\travel\` and are served read-only. An optional `travelRefDir` in [[Configuration]] can point elsewhere. The site never writes or deletes them.
+
+## Notes
+
+Your own files, stored in `<Name>-data\notes\` next to the addon data. Drag in files or a folder, or use the buttons. Accepted types: md, txt, pdf, png, jpg, jpeg, gif, webp, up to 25 MB (see `maxUploadBytes` and `allowedNoteExtensions` in [[Configuration]]). PDFs open in the browser's own viewer.
+
+- Files are never overwritten: a second `plan.md` becomes `plan (2).md`.
+- **New folder** creates a subfolder (Windows-safe names only).
+- Tick boxes and **Delete selected**. One confirmation lists what will go, then the site deletes those files or folders. The notes root itself cannot be deleted.
+
+The site is otherwise read-only with respect to the addon's data.
