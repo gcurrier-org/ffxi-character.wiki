@@ -4,7 +4,7 @@
 |---|---|
 | "Port 8765 is already in use" | The site is already running: open `http://127.0.0.1:8765/`, or close the other window. Only one copy can run per port. To use another port, see [[Configuration]]. |
 | "site pages not found" | The exe is not inside the extracted `site\` folder, or `web\` is missing: extract the whole zip again. |
-| "no characters.json" / no characters | Load the addon in game and run `//ci update`, point `--data-root` at `examples`, or set `dataRoot`. See [[Characters-and-Data-Folders]]. |
+| "no characters.json" / no characters | The addon has not written the file yet, or the site is not looking at the addon's output folder. Load the addon and, if you are already in game, run `//ci update`, or zone once, or `//lua r`. A fresh login also writes after a short delay. To browse the optional Testchar demo instead, start with `--data-root examples`. To use a different folder, set `dataRoot`. See [[Characters-and-Data-Folders]]. |
 | A page looks old after an upgrade | Press Ctrl+F5 once. |
 | Windows or antivirus blocked the exe | See [[Installation]]. Verify the checksum first. |
 | An action is refused on the page | The message names the reason. The same line is in `site\logs\site-requests.log`. |

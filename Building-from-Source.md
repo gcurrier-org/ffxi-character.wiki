@@ -11,15 +11,15 @@ From a checkout of the repository:
 ```
 py -3.14 -m venv site\.venv
 site\.venv\Scripts\python -m pip install -r site\server\requirements.txt
-site\start-site.bat
+site\start-site.bat --data-root <live-FFXI-Character-folder>
 ```
 
-In a checkout, `start-site.bat` runs `ffxi-character-site.exe` if present, otherwise `site\.venv\Scripts\python server\server.py`. The release zip ships a launcher that only runs the exe.
+In a checkout, `start-site.bat` runs `ffxi-character-site.exe` if present, otherwise `site\.venv\Scripts\python server\server.py`. The release zip ships a launcher that only runs the exe. A checkout's default `dataRoot` is the repository root, which has no `characters.json`; pass `--data-root` (the live `FFXI-Character` folder, or `site\tests\fixtures\data` for the synthetic Testchar) or set `dataRoot` in a config.
 
 You can also start the server directly:
 
 ```
-site\.venv\Scripts\python site\server\server.py --port 8766 --no-browser
+site\.venv\Scripts\python site\server\server.py --port 8766 --no-browser --data-root <live-FFXI-Character-folder>
 ```
 
 Path rules are the same as in [[Configuration]]: the config file is `--config`, else `FFXI_SITE_CONFIG`, else `server\config.json`, else `server\config.default.json`. When frozen, the exe's folder is treated as `site\`, and `server\` is `<folder of the exe>\server\`.
@@ -27,7 +27,6 @@ Path rules are the same as in [[Configuration]]: the config file is `--config`, 
 ## Repository layout
 
 ```
-characters.json  setup example of the character list the site reads
 site/            the web app: server/server.py (Starlette + uvicorn), web/ (pages), tools/ (developer scripts, not in the release zip), start-site.bat
 characterinfo/   the CharacterInfo Windower 4 addon (Lua). The release zip places a copy at addon/characterinfo/
 packaging/       PyInstaller spec, hash-pinned requirements, license collector, release assembler, checksums
@@ -39,7 +38,7 @@ docs/            user documentation in the repository (the guides themselves liv
 
 ## What the release zip includes
 
-Included: the exe and `_internal\`, `web\` (including `web\ref\lineups\weights.json` and the lineup JSON the site reads), `server\config.default.json`, a user `start-site.bat` that only runs the exe, an empty `logs\` directory, `examples\` (fictional Testchar data), `docs\`, licences (`LICENSE.txt`, `NOTICE.txt`, `licenses\`), `BUILDINFO.txt`, `SHA256SUMS.txt`, and `addon\characterinfo\` taken from the repository's `characterinfo\` folder, including `data\settings.xml` and `ci_name_overrides.lua`.
+Included: the exe and `_internal\`, `web\` (including `web\ref\lineups\weights.json` and the lineup JSON the site reads), `server\config.default.json`, a user `start-site.bat` that only runs the exe, an empty `logs\` directory, optional `examples\` (fictional Testchar data as a format reference or demo), `docs\`, licences (`LICENSE.txt`, `NOTICE.txt`, `licenses\`), `BUILDINFO.txt`, `SHA256SUMS.txt`, and `addon\characterinfo\` taken from the repository's `characterinfo\` folder, including `data\settings.xml` and `ci_name_overrides.lua`.
 
 Not included: `site\tools\`, the lineup builder and validation files under `web\ref\lineups\`, `server\server.py`, `server\requirements.txt`, `server\config.json` (so an upgrade does not replace yours), `.venv`, `__pycache__`, `*.pyc`, `*.log`, `*.part`, and `site\tests`.
 

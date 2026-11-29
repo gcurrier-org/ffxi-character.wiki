@@ -1,10 +1,12 @@
 # Characters and data folders
 
-The site reads `characters.json` from `dataRoot` (by default the folder that contains `site\`, which is where the addon writes). Each entry registers one character and points at that character's `<Name>-data\` folder sitting next to the file.
+The CharacterInfo addon creates `characters.json` and a `<Name>-data\` folder (with `bags\`) under its `output_root`. That setting is relative to the Windower4 folder, so the default `../FFXI-Character` means a folder beside Windower4. An absolute path also works.
 
-## `characters.json`
+The site only reads those files from `dataRoot`. With the shipped defaults, `dataRoot` is the folder that contains `site\`, which is the same folder the addon writes to if you extract the zip into `FFXI-Character\site`. You do not create or edit a setup list by hand for a normal install: install the addon once, play, then start the site.
 
-Set `name` and `key` to the character's name, and set `dataDir` to the folder name (for example `Yourchar-data`). Add one object per character. The addon updates this file when you run `//ci update` or `//ci reindex` in game; you can also edit it by hand. Other characters' entries are kept when the addon rewrites the file.
+## What the addon writes
+
+`characters.json` is an index of characters. Each entry names a character and points at that character's `<Name>-data\` folder sitting next to the file (`dataDir` is the folder name). The addon updates the file on a write; other characters' entries are kept. You can also edit it by hand, or rebuild it with `//ci reindex` from the files already on disk.
 
 A typical entry looks like this (job fields and timestamps are filled in by the addon):
 
@@ -23,18 +25,27 @@ A typical entry looks like this (job fields and timestamps are filled in by the 
 }
 ```
 
-The `characters.json` at the root of the [source repository](https://github.com/gcurrier-org/ffxi-character) is a setup example of that file. The checked-in example registers Scratcht and points at her `Scratcht-data\` folder. Copy or edit that example for your own character(s). The data folder is keyed by name; a rename is not detected automatically.
+The data folder is keyed by name; a rename is not detected automatically.
+
+Writes happen when:
+
+- a character logs in (if `auto_update_login` is on, after a short delay)
+- you zone (if `auto_update_zone` is on)
+- you run `//ci update`
+- you reload the addon with `//lua r` (if already logged in and `auto_update_login` is on)
+
+If the addon is already loaded and the character is already logged in, login and load will not fire again until you use `//ci update`, zone, or `//lua r`.
 
 ## `<Name>-data\`
 
 The addon writes section JSON files and `bags\`. The site creates `notes\` on first upload (see [[Site-Usage]]). The addon's `manifest.json` lists the files it owns; the site serves only those files, plus your notes.
 
-## Example character (in the zip)
+## Optional example character (in the zip)
 
-`examples\` in the release zip holds a fictional character, Testchar: `examples\characters.json`, `examples\Testchar-data\`, and `examples\Testchar-data\notes\welcome.md`. Nothing in that folder is from a real player. To look at Testchar instead of your own list:
+`examples\` in the release zip is a fictional character, Testchar: `examples\characters.json`, `examples\Testchar-data\`, and `examples\Testchar-data\notes\welcome.md`. It is a format reference or demo, not a live character, and nothing in that folder is from a real player. To look at Testchar instead of your own list:
 
 ```
-ffxi-character-site.exe --data-root "%~dp0examples" --no-browser
+ffxi-character-site.exe --data-root "%~dp0examples"
 ```
 
-Or pass the same `--data-root` through `start-site.bat`. Your own character files are not modified.
+Or pass the same `--data-root` through `start-site.bat` or `start-site.ps1`. Your own character files are not modified.

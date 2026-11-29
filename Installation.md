@@ -10,7 +10,7 @@ These steps install a **Windows x64 release** of the FFXI Character Site. You do
 
 ## Folder layout
 
-The addon writes into a folder next to Windower by default. Extract the site into a `site\` folder inside that output folder:
+The addon's `output_root` is relative to the Windower4 folder, so the default `../FFXI-Character` means a folder beside Windower4. An absolute path also works. Extract the site into a `site\` folder inside that output folder:
 
 ```
 <somewhere>\
@@ -28,7 +28,7 @@ The addon writes into a folder next to Windower by default. Extract the site int
       web\                           pages, scripts, and web\ref
       server\config.default.json     shipped settings (used until you create server\config.json)
       logs\                          empty in the zip; the site creates site-requests.log on first start
-      examples\                      fictional Testchar data (not your characters)
+      examples\                      optional fictional Testchar data (format reference or demo)
       addon\characterinfo\           the addon, including data\settings.xml, to copy into Windower
       docs\  licenses\  LICENSE.txt  NOTICE.txt  BUILDINFO.txt  SHA256SUMS.txt
 ```
@@ -46,7 +46,7 @@ If the addon writes somewhere else (its `output_root` setting, see [[Addon-Confi
 
    The result must equal the line for the zip in the Releases-page `SHA256SUMS.txt`. If it does not match, do not run the file.
 3. Right-click the zip → Properties → tick **Unblock** if shown → OK. Extract into `<FFXI-Character>\site\`.
-4. Install the addon: see [[Addon-Installation]]. In game, load it and run `//ci update`.
+4. Install the addon once: see [[Addon-Installation]]. In game, `//lua load characterinfo`. When a character logs in, the addon writes `characters.json` and a `<Name>-data\` folder into `FFXI-Character`. If you are already in game, run `//ci update`, or zone once, or `//lua r`.
 5. Start the site with `site\start-site.bat`, or from PowerShell with `site\start-site.ps1`. The browser opens once the server is ready. Close the window to stop it.
 
    Downloaded scripts may be blocked. If PowerShell refuses to run `start-site.ps1`, unblock it or bypass the execution policy for that one run:
@@ -62,7 +62,7 @@ If the addon writes somewhere else (its `output_root` setting, see [[Addon-Confi
    powershell -ExecutionPolicy Bypass -File .\start-site.ps1
    ```
 
-To browse the sample character before the addon has written files, start the exe with `--data-root` pointing at the `examples` folder (see [[Characters-and-Data-Folders]]).
+Optional: `examples\` is a fictional sample character (Testchar), included as a format reference or demo. To browse it instead of a live character, start the exe with `--data-root examples` (see [[Characters-and-Data-Folders]]).
 
 ## Windows or antivirus warnings (unsigned releases)
 
@@ -74,4 +74,4 @@ AVG and Avast CyberCapture hold rare, unrecognized executables the first time th
 
 ## What the zip does not contain
 
-The zip does not contain your `characters.json`, your `<Name>-data\` folders, your notes, your `server\config.json`, or log files. It does contain `examples\` (a made-up character) and the reference file `web\ref\lineups\weights.json`. If you have edited those weights, copy your file aside before you extract an upgrade — see [[Updating]].
+The zip does not contain your `characters.json`, your `<Name>-data\` folders, your notes, your `server\config.json`, or log files. It does contain `examples\` (an optional fictional Testchar, as a format reference or demo) and the reference file `web\ref\lineups\weights.json`. If you have edited those weights, copy your file aside before you extract an upgrade — see [[Updating]].

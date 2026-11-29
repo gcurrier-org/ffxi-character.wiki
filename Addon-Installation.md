@@ -8,15 +8,15 @@ Third-party addons are not made or supported by the game's publisher.
 
 1. From the release zip, copy `addon\characterinfo\` into `<Windower>\addons\`.
    In a source checkout the same folder is `characterinfo\` at the repository root.
-2. The folder includes `data\settings.xml` with the basic settings (`output_root` is `..\FFXI-Character`, packet requests allowed, every section on). Change those settings only if you need to; see [[Addon-Configuration]].
+2. The folder includes `data\settings.xml` with the basic settings. `output_root` is relative to the Windower4 folder, so the default `..\FFXI-Character` means a folder beside Windower4; an absolute path also works. Packet requests are allowed and every section is on. Change those settings only if you need to; see [[Addon-Configuration]].
 3. In game: `//lua load characterinfo`. To unload: `//lua unload characterinfo`.
 4. Optional autoload: add `lua load characterinfo` to `<Windower>\scripts\init.txt`.
-5. Run `//ci update` once you are logged in, so the site has a `characters.json` and a `<Name>-data\` folder to read. Then start the site as in [[Installation]].
+5. When a character logs in, the addon writes `characters.json` and a `<Name>-data\` folder under `output_root` (after a short delay). If you are already in game when you load it, run `//ci update`, or zone once, or `//lua r`. Then start the site as in [[Installation]].
 
 ## What it writes
 
 ```
-<output_root>\                     default ..\FFXI-Character relative to the Windower folder
+<output_root>\                     default ..\FFXI-Character, relative to the Windower4 folder (a folder beside Windower4)
   characters.json                  index of all characters (other characters' entries are kept)
   <Name>-data\
     manifest.json                  one entry per existing file

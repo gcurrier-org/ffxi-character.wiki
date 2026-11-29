@@ -1,10 +1,12 @@
 # Using the site
 
-**Start:** `start-site.bat`, `start-site.ps1`, or `ffxi-character-site.exe`. The browser opens once the server is ready, at `http://127.0.0.1:8765/`.
+**Start:** `start-site.bat`, `start-site.ps1`, or `ffxi-character-site.exe`. The browser opens once the server is ready, at `http://127.0.0.1:8765/`. The site reads `characters.json` from the folder that contains `site\` (the addon's default output folder). If that file is not there yet, the site still starts, and the character list is empty until the addon writes it and you refresh.
+
+If the addon is already loaded and you are already logged in, a write does not happen by itself. Run `//ci update`, or zone once, or `//lua r`, then start (or refresh) the site. A fresh login also writes after a short delay.
 
 **Stop:** close the window or press Ctrl+C in it.
 
-Only one copy can run per port. A second start says "Port 8765 is already in use" and exits. In that case, just open `http://127.0.0.1:8765/`. Arguments given to `start-site.bat` or `start-site.ps1` are passed on to the exe; see [[Configuration]].
+Only one copy can run per port. A second start says "Port 8765 is already in use" and exits. In that case, just open `http://127.0.0.1:8765/`. Arguments given to `start-site.bat` or `start-site.ps1` are passed on to the exe; see [[Configuration]]. Optional: `--data-root examples` browses the fictional Testchar sample in the zip as a format reference or demo, and does not touch your live character files.
 
 Downloaded scripts may be blocked. If PowerShell refuses to run `start-site.ps1`, unblock it or bypass the execution policy for that one run:
 
