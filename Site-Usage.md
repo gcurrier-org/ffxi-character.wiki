@@ -40,7 +40,7 @@ One card per character listed in `characters.json`. This is the home page ("Char
 Tabs:
 
 - **Attributes & combat** — status, attributes with base / added / shown total, attack, defense and resistances. Below them:
-  - **Snapshot (/checkparam)**: item level, accuracy / attack (main and sub), ranged accuracy / attack, evasion / defense, with the time and jobs of the snapshot. It is taken after login, after a job change, or with `//ci checkparam`. "not received" means the game did not send that line. "Gear changed since this snapshot" appears when the equipment file, written after the snapshot, shows different gear. "Job changed since this snapshot" appears when the current jobs differ. "last /checkparam got no reply" appears only when the last request got no answer at all.
+  - **Snapshot (/checkparam)**: item level, accuracy / attack (main and sub), ranged accuracy / attack, evasion / defense, with the time and jobs of the snapshot. It is taken after login, after a job change, or with `//ci checkparam`. "not received" means the game did not send that line. "Gear changed since this snapshot" appears when the equipment file, written after the snapshot, shows different gear. "Job changed since this snapshot" appears when the current jobs differ. "last /checkparam got no reply" appears only when no result line came back at all (for automatic snapshots, after a minute of quiet retries).
   - **Not sent by the game**: magic accuracy shows "Varies by magic category" with your magic skill levels (food, gear and buffs add to it), magic evasion shows "Varies by element", and magic defense bonus, haste and Store TP show "Not sent by the game; not estimated".
 - **Skills**
 - **Equipment**

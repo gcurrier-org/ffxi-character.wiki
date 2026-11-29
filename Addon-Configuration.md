@@ -54,10 +54,11 @@ If a folder still does not exist afterwards, one red chat line names it: `cannot
 The profile packet has attack and defense but no accuracy or evasion. Those only come from the game's own `/checkparam <me>` command. With `auto_checkparam` on, the addon types that command once after the login delay and once after a job change (repeated job changes restart the wait). `//ci checkparam` (or `//ci cp`) takes one now and prints the saved values in one chat line.
 
 - It is the normal text command, the same as typing it yourself. No packet is injected.
-- The result lines are read from packet 0x029 by message id, so the game language does not matter. They are hidden from the chat log only while the addon waits for its own request (up to 6 seconds). A `/checkparam` you type yourself still shows.
-- Never during the login delay, while zoning, in a cutscene or event, or while KO. An automatic snapshot that hits one of those waits 10 seconds and tries again, up to 3 times.
+- The result lines are read from packet 0x029 by message id, so the game language does not matter. This was verified in game: each send delivered all six result lines as 0x029. They are hidden from the chat log only while the addon waits for its own request (up to 6 seconds). A `/checkparam` you type yourself still shows.
+- Never during the login delay, while zoning, in a cutscene or event, or while KO.
+- While a menu is open (for example the job-change menu), the game refuses the command with "You must close the currently open window to use that command." An automatic snapshot then retries quietly every 5 seconds for up to 60 seconds, and a new job change restarts that wait. The refusal line is hidden during automatic sends. A manual `//ci cp` refused that way says "a game menu is open - close it, then //ci cp again".
 - Saved in `profile_stats.json` as `combat`, with its own `capturedAt`, the jobs at capture time and the equipped item ids. A line the game did not send is `null`.
-- If no result line comes back at all, `combatCheck` says `no_reply` with the time, the previous snapshot is kept, and the site shows that. This is the only failure flag.
+- `combatCheck` says `no_reply` (with the time) only when an automatic snapshot used up its 60 seconds of retries without a single result line, or a manual one got no result line. The previous snapshot is kept, and the site shows the flag. This is the only failure flag.
 - With `debug` on, `trace.log` gets one line per result packet: `0x029 raw msg=… actor=… target=… p1=… p2=…`.
 
 Magic accuracy, magic evasion, magic defense bonus, haste and Store TP are not sent by the game in any packet or `/checkparam` line. They are listed in `profile_stats.notProvided` and never estimated.
