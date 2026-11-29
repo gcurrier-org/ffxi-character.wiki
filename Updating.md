@@ -13,7 +13,7 @@
    ```
 
    This uses the `SHA256SUMS.txt` inside the extracted `site\` folder, which lists the shipped files rather than the zip. No output means all files match. From a source checkout you can also run `packaging\verify-sha256.ps1`.
-5. Start `start-site.bat`, then press Ctrl+F5 once in the browser so it loads the new pages.
+5. Start `start-site.bat` or `start-site.ps1`, then press Ctrl+F5 once in the browser so it loads the new pages.
 6. If the addon changed, unload it in game (`//lua unload characterinfo`), replace `Windower4\addons\characterinfo\` with the new copy, and **keep the existing `data\` folder** if you have changed settings. Then load the addon again. A first install can use the `data\settings.xml` from the zip.
 
 ## Uninstall

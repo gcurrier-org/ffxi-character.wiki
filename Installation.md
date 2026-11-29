@@ -24,6 +24,7 @@ The addon writes into a folder next to Windower by default. Extract the site int
       ffxi-character-site.exe        the local server
       _internal\                     runtime files the exe needs — keep next to the exe
       start-site.bat                 starts the exe
+      start-site.ps1                 starts the exe from PowerShell
       web\                           pages, scripts, and web\ref
       server\config.default.json     shipped settings (used until you create server\config.json)
       logs\                          empty in the zip; the site creates site-requests.log on first start
@@ -46,7 +47,20 @@ If the addon writes somewhere else (its `output_root` setting, see [[Addon-Confi
    The result must equal the line for the zip in the Releases-page `SHA256SUMS.txt`. If it does not match, do not run the file.
 3. Right-click the zip → Properties → tick **Unblock** if shown → OK. Extract into `<FFXI-Character>\site\`.
 4. Install the addon: see [[Addon-Installation]]. In game, load it and run `//ci update`.
-5. Start the site with `site\start-site.bat`. The browser opens once the server is ready. Close the black window to stop it.
+5. Start the site with `site\start-site.bat`, or from PowerShell with `site\start-site.ps1`. The browser opens once the server is ready. Close the window to stop it.
+
+   Downloaded scripts may be blocked. If PowerShell refuses to run `start-site.ps1`, unblock it or bypass the execution policy for that one run:
+
+   ```powershell
+   Unblock-File .\start-site.ps1
+   .\start-site.ps1
+   ```
+
+   or:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\start-site.ps1
+   ```
 
 To browse the sample character before the addon has written files, start the exe with `--data-root` pointing at the `examples` folder (see [[Characters-and-Data-Folders]]).
 

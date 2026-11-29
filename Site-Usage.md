@@ -1,10 +1,23 @@
 # Using the site
 
-**Start:** `start-site.bat` (or `ffxi-character-site.exe`). The browser opens once the server is ready, at `http://127.0.0.1:8765/`.
+**Start:** `start-site.bat`, `start-site.ps1`, or `ffxi-character-site.exe`. The browser opens once the server is ready, at `http://127.0.0.1:8765/`.
 
-**Stop:** close the black window or press Ctrl+C in it.
+**Stop:** close the window or press Ctrl+C in it.
 
-Only one copy can run per port. A second start says "Port 8765 is already in use" and exits. In that case, just open `http://127.0.0.1:8765/`. Arguments given to `start-site.bat` are passed on to the exe; see [[Configuration]].
+Only one copy can run per port. A second start says "Port 8765 is already in use" and exits. In that case, just open `http://127.0.0.1:8765/`. Arguments given to `start-site.bat` or `start-site.ps1` are passed on to the exe; see [[Configuration]].
+
+Downloaded scripts may be blocked. If PowerShell refuses to run `start-site.ps1`, unblock it or bypass the execution policy for that one run:
+
+```powershell
+Unblock-File .\start-site.ps1
+.\start-site.ps1
+```
+
+or:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start-site.ps1
+```
 
 Registering characters and pointing at `<Name>-data` folders is covered in [[Characters-and-Data-Folders]]. Settings, logs and security details are in [[Configuration]].
 

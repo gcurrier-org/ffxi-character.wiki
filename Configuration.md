@@ -32,7 +32,7 @@ ffxi-character-site.exe [--port N] [--host 127.0.0.1] [--config PATH] [--data-ro
 
 Environment variables: `FFXI_SITE_PORT`, `FFXI_SITE_CONFIG`. The config path is chosen in this order: `--config`, then `FFXI_SITE_CONFIG`, then `server\config.json` if it exists, otherwise `server\config.default.json`.
 
-Arguments given to `start-site.bat` are passed on to the exe.
+Arguments given to `start-site.bat` or `start-site.ps1` are passed on to the exe.
 
 ## Logs
 
