@@ -1,6 +1,6 @@
 # Licensing
 
-**This project is licensed under the GNU General Public License, version 3 only (SPDX: `GPL-3.0-only`).** The licence text is [`LICENSE`](https://github.com/gcurrier-org/ffxi-character/blob/main/LICENSE) (verbatim from <https://www.gnu.org/licenses/gpl-3.0.txt>). Copyright (c) 2026 FFXI Character Site contributors. Source files carry `SPDX-License-Identifier: GPL-3.0-only`.
+**This project is licensed under the GNU General Public License, version 3 only (SPDX: `GPL-3.0-only`).** The licence text is [`LICENSE`](https://github.com/gcurrier-org/ffxi-character/blob/main/LICENSE) (verbatim from <https://www.gnu.org/licenses/gpl-3.0.txt>). Copyright (c) 2026 FFXI Character Info contributors. Source files carry `SPDX-License-Identifier: GPL-3.0-only`.
 
 ## Why GPL-3.0-only
 
@@ -10,7 +10,7 @@ LandSandBoat's repository states GNU GPL v3. Many of its source files say "versi
 
 ## Corresponding source
 
-Anyone who receives a release zip (it contains the compiled `ffxi-character-site.exe`) is entitled to the source (GPL-3.0 section 6). The source is this repository at the tag the release was built from. `BUILDINFO.txt` in the zip records the commit.
+Anyone who receives a release zip (it contains the compiled `ffxi-character-info.exe`) is entitled to the source (GPL-3.0 section 6). The source is this repository at the tag the release was built from. `BUILDINFO.txt` in the zip records the commit.
 
 ## What is credited
 

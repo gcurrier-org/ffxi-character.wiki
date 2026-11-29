@@ -13,7 +13,7 @@ The project is licensed GPL-3.0-only (an OSI-approved licence, with no commercia
 
 Only release artifacts built from this repository are submitted for signing:
 
-- The signed file is `ffxi-character-site.exe`.
+- The signed file is `ffxi-character-info.exe`.
 - It is built only by the GitHub Actions workflow `.github/workflows/release.yml` on GitHub-hosted `windows-latest` runners. Local or developer builds are not signed.
 - Third-party files shipped beside the exe in `_internal\` (for example the Python runtime DLLs) are included in the release package as their publishers provide them and are not signed with this project's certificate.
 

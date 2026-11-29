@@ -45,7 +45,7 @@ The addon writes section JSON files and `bags\`, and creates `notes\` empty; onl
 `examples\` in the release zip is a fictional character, Testchar: `examples\characters.json`, `examples\Testchar-data\`, and `examples\Testchar-data\notes\welcome.md`. It is a format reference or demo, not a live character, and nothing in that folder is from a real player. To look at Testchar instead of your own list:
 
 ```
-ffxi-character-site.exe --data-root "%~dp0examples"
+ffxi-character-info.exe --data-root "%~dp0examples"
 ```
 
 Or pass the same `--data-root` through `start-site.bat` or `start-site.ps1`. Your own character files are not modified.

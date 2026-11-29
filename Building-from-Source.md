@@ -14,7 +14,7 @@ site\.venv\Scripts\python -m pip install -r site\server\requirements.txt
 site\start-site.bat --data-root <live-FFXI-Character-folder>
 ```
 
-In a checkout, `start-site.bat` runs `ffxi-character-site.exe` if present, otherwise `site\.venv\Scripts\python server\server.py`. The release zip ships a launcher that only runs the exe. A checkout's default `dataRoot` is the repository root, which has no `characters.json`; pass `--data-root` (the live `FFXI-Character` folder, or `site\tests\fixtures\data` for the synthetic Testchar) or set `dataRoot` in a config.
+In a checkout, `start-site.bat` runs `ffxi-character-info.exe` if present, otherwise `site\.venv\Scripts\python server\server.py`. The release zip ships a launcher that only runs the exe. A checkout's default `dataRoot` is the repository root, which has no `characters.json`; pass `--data-root` (the live `FFXI-Character` folder, or `site\tests\fixtures\data` for the synthetic Testchar) or set `dataRoot` in a config.
 
 You can also start the server directly:
 
@@ -52,12 +52,12 @@ This is not how releases are published. Requirements: Windows 10/11 x64 and CPyt
 py -3.14 -m venv build\venv
 build\venv\Scripts\python -m pip install --require-hashes --no-deps -r packaging\requirements-build.txt
 build\venv\Scripts\python packaging\make_version_info.py
-build\venv\Scripts\pyinstaller --noconfirm --clean --distpath build\dist --workpath build\work packaging\ffxi-character-site.spec
+build\venv\Scripts\pyinstaller --noconfirm --clean --distpath build\dist --workpath build\work packaging\ffxi-character-info.spec
 build\venv\Scripts\python packaging\collect_licenses.py --out build\legal
-build\venv\Scripts\python packaging\make_release.py --dist build\dist\ffxi-character-site --legal build\legal --out build\release
+build\venv\Scripts\python packaging\make_release.py --dist build\dist\ffxi-character-info --legal build\legal --out build\release
 ```
 
-Result: `build\release\FFXI-Character-Site-v<ver>-win64.zip`, `build\release\SHA256SUMS.txt` and the staged folder. Check a folder against its list: `powershell -ExecutionPolicy Bypass -File packaging\verify-sha256.ps1 -Folder <dir>`.
+Result: `build\release\FFXI-Character-Info-v<ver>-win64.zip`, `build\release\SHA256SUMS.txt` and the staged folder. Check a folder against its list: `powershell -ExecutionPolicy Bypass -File packaging\verify-sha256.ps1 -Folder <dir>`.
 
 Pins: `requirements-*.in` hold the exact versions. `requirements-*.txt` are generated with hashes by `lock-requirements.sh` (uv, targeting x86_64-pc-windows-msvc / CPython 3.14.10). Do not edit the `.txt` files by hand.
 

@@ -25,7 +25,7 @@ The site reads `site\server\config.json` if it exists, otherwise `site\server\co
 These override the config file:
 
 ```
-ffxi-character-site.exe [--port N] [--host 127.0.0.1] [--config PATH] [--data-root DIR] [--web-root DIR] [--no-browser] [--version]
+ffxi-character-info.exe [--port N] [--host 127.0.0.1] [--config PATH] [--data-root DIR] [--web-root DIR] [--no-browser] [--version]
 ```
 
 `--host`, if given, must also be `127.0.0.1` or `localhost`.

@@ -1,6 +1,6 @@
 # Installation
 
-These steps install a **Windows x64 release** of the FFXI Character Site. You do not need Python. For a source checkout, see [[Building-from-Source]].
+These steps install a **Windows x64 release** of FFXI Character Info. You do not need Python. For a source checkout, see [[Building-from-Source]].
 
 ## What you need
 
@@ -21,7 +21,7 @@ The addon's `output_root` is relative to the Windower4 folder, so the default `.
     <Name>-data\                     one folder per character
       notes\                         your notes (folder made by the addon, filled by the site)
     site\                            extract the release zip here
-      ffxi-character-site.exe        the local server
+      ffxi-character-info.exe        the local server
       _internal\                     runtime files the exe needs — keep next to the exe
       start-site.bat                 starts the exe
       start-site.ps1                 starts the exe from PowerShell
@@ -37,11 +37,11 @@ If the addon writes somewhere else (its `output_root` setting, see [[Addon-Confi
 
 ## First install
 
-1. Download `FFXI-Character-Site-v<version>-win64.zip` and the `SHA256SUMS.txt` that sits next to it on the [Releases](https://github.com/gcurrier-org/ffxi-character/releases) page. That file lists the zip itself (and is what step 2 checks). A second `SHA256SUMS.txt`, inside the zip, lists every extracted file; use that one after extract.
+1. Download `FFXI-Character-Info-v<version>-win64.zip` and the `SHA256SUMS.txt` that sits next to it on the [Releases](https://github.com/gcurrier-org/ffxi-character/releases) page. That file lists the zip itself (and is what step 2 checks). A second `SHA256SUMS.txt`, inside the zip, lists every extracted file; use that one after extract.
 2. Verify the zip (PowerShell, in the download folder):
 
    ```powershell
-   (Get-FileHash .\FFXI-Character-Site-v<version>-win64.zip -Algorithm SHA256).Hash.ToLower()
+   (Get-FileHash .\FFXI-Character-Info-v<version>-win64.zip -Algorithm SHA256).Hash.ToLower()
    ```
 
    The result must equal the line for the zip in the Releases-page `SHA256SUMS.txt`. If it does not match, do not run the file.
@@ -63,6 +63,8 @@ If the addon writes somewhere else (its `output_root` setting, see [[Addon-Confi
    ```
 
 Optional: `examples\` is a fictional sample character (Testchar), included as a format reference or demo. To browse it instead of a live character, start the exe with `--data-root examples` (see [[Characters-and-Data-Folders]]).
+
+**Upgrading from a build that had `ffxi-character-site.exe`:** the exe is now `ffxi-character-info.exe`. Stop the old site, extract the new zip over the old `site\` folder, then delete `ffxi-character-site.exe`. The new start scripts run only the new name. Your notes, `server\config.json` and character data are not in the zip and stay as they are.
 
 ## Windows or antivirus warnings (unsigned releases)
 

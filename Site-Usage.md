@@ -1,6 +1,6 @@
 # Using the site
 
-**Start:** `start-site.bat`, `start-site.ps1`, or `ffxi-character-site.exe`. The browser opens once the server is ready, at `http://127.0.0.1:8765/`. The site reads `characters.json` from the folder that contains `site\` (the addon's default output folder). If that file is not there yet, the site still starts, and the character list is empty until the addon writes it and you refresh.
+**Start:** `start-site.bat`, `start-site.ps1`, or `ffxi-character-info.exe`. The browser opens once the server is ready, at `http://127.0.0.1:8765/`. The site reads `characters.json` from the folder that contains `site\` (the addon's default output folder). If that file is not there yet, the site still starts, and the character list is empty until the addon writes it and you refresh.
 
 If the addon is already loaded and you are already logged in, a write does not happen by itself. Run `//ci update`, or zone once, or `//lua r`, then start (or refresh) the site. A fresh login also writes after a short delay.
 
