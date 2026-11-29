@@ -19,7 +19,7 @@ The addon's `output_root` is relative to the Windower4 folder, so the default `.
   FFXI-Character\                    the addon's default output folder (sibling of Windower4)
     characters.json                  written by the addon (see [[Characters-and-Data-Folders]])
     <Name>-data\                     one folder per character
-      notes\                         your notes (created by the site)
+      notes\                         your notes (folder made by the addon, filled by the site)
     site\                            extract the release zip here
       ffxi-character-site.exe        the local server
       _internal\                     runtime files the exe needs — keep next to the exe

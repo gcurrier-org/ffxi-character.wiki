@@ -6,6 +6,10 @@
 | "site pages not found" | The exe is not inside the extracted `site\` folder, or `web\` is missing: extract the whole zip again. |
 | "no characters.json" / no characters | The addon has not written the file yet, or the site is not looking at the addon's output folder. Load the addon and, if you are already in game, run `//ci update`, or zone once, or `//lua r`. A fresh login also writes after a short delay. To browse the optional Testchar demo instead, start with `--data-root examples`. To use a different folder, set `dataRoot`. See [[Characters-and-Data-Folders]]. |
 | A page looks old after an upgrade | Press Ctrl+F5 once. |
+| A console window flashes once, about 15 seconds after login | Expected the first time for a character: the addon is creating its folders. See [[Addon-Configuration]]. |
+| Chat says `cannot create folder …` | Create the named folder by hand, then `//lua r characterinfo`. |
+| `//ci update` says "just logged in" | The addon waits `login_delay` (15 seconds) after login or load. Try again in a moment. |
+| The game froze the first time the addon wrote (older addon versions) | Update the addon: older versions used `windower.create_dir`, which hangs the game for these folders. |
 | Windows or antivirus blocked the exe | See [[Installation]]. Verify the checksum first. |
 | An action is refused on the page | The message names the reason. The same line is in `site\logs\site-requests.log`. |
 | Missions or quests say "not captured yet" | Zone once in game with the addon loaded, so it can see packet 0x056. See [[Addon-Configuration]]. |

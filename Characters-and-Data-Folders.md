@@ -1,6 +1,6 @@
 # Characters and data folders
 
-The CharacterInfo addon creates `characters.json` and a `<Name>-data\` folder (with `bags\`) under its `output_root`. That setting is relative to the Windower4 folder, so the default `../FFXI-Character` means a folder beside Windower4. An absolute path also works.
+The CharacterInfo addon creates `characters.json` and a `<Name>-data\` folder (with `bags\` and an empty `notes\`) under its `output_root`. That setting is relative to the Windower4 folder, so the default `../FFXI-Character` means a folder beside Windower4. An absolute path also works.
 
 The site only reads those files from `dataRoot`. With the shipped defaults, `dataRoot` is the folder that contains `site\`, which is the same folder the addon writes to if you extract the zip into `FFXI-Character\site`. You do not create or edit a setup list by hand for a normal install: install the addon once, play, then start the site.
 
@@ -29,7 +29,7 @@ The data folder is keyed by name; a rename is not detected automatically.
 
 Writes happen when:
 
-- a character logs in (if `auto_update_login` is on, after a short delay)
+- a character logs in (if `auto_update_login` is on, after `login_delay`, 15 seconds)
 - you zone (if `auto_update_zone` is on)
 - you run `//ci update`
 - you reload the addon with `//lua r` (if already logged in and `auto_update_login` is on)
@@ -38,7 +38,7 @@ If the addon is already loaded and the character is already logged in, login and
 
 ## `<Name>-data\`
 
-The addon writes section JSON files and `bags\`. The site creates `notes\` on first upload (see [[Site-Usage]]). The addon's `manifest.json` lists the files it owns; the site serves only those files, plus your notes.
+The addon writes section JSON files and `bags\`, and creates `notes\` empty; only the site writes in it (see [[Site-Usage]]). The addon's `manifest.json` lists the files it owns; the site serves only those files, plus your notes.
 
 ## Optional example character (in the zip)
 

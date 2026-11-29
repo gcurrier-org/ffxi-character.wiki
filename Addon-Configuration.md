@@ -6,7 +6,7 @@ Settings live in `<Windower>\addons\characterinfo\data\settings.xml`, under a `<
 
 Relative `output_root` values are resolved from the Windower folder. The default `../FFXI-Character` therefore means a sibling of the Windower folder, which is also where you extract the site (see [[Installation]]). You may instead set an absolute path.
 
-Two settings have Lua defaults but may not appear in a fresh `settings.xml` until you change them: `announce_auto_updates` (false) and `import_fullstatdump_cache` (true). They are in effect at those defaults either way.
+Some settings have Lua defaults but may not appear in your `settings.xml` until you change them: `announce_auto_updates` (false), `import_fullstatdump_cache` (true), and `login_delay` (15) in a settings file from an older version. They are in effect at those defaults either way.
 
 ## Settings and defaults
 
@@ -14,7 +14,8 @@ Two settings have Lua defaults but may not appear in a fresh `settings.xml` unti
 |---|---|---|
 | `output_root` | `../FFXI-Character` | Where `characters.json` and `<Name>-data\` are written. Relative to the Windower folder, or absolute. |
 | `auto_update_zone` | `true` | Rewrite sections after a zone change. |
-| `auto_update_login` | `true` | Rewrite on load (if already logged in) and about 10 seconds after login. |
+| `auto_update_login` | `true` | Rewrite everything when the login delay ends, after a login or a load while logged in. |
+| `login_delay` | `15` | Seconds after login (or a load while logged in) before the addon does anything active: no folders, writes or packet requests. Incoming packets are only cached meanwhile. `//ci update` and `//ci reindex` ask you to try again until it ends. Change with `//ci set login_delay <seconds>`. |
 | `auto_update_job_change` | `true` | Rewrite status, profile stats, abilities, skills, job points, weapon skills and equipment after a job change. |
 | `zone_debounce_seconds` | `3` | After the first 0x056 packet of a zone-in burst, wait this many seconds before writing. |
 | `zone_fallback_seconds` | `12` | If that packet never arrives, write anyway after this many seconds. |
@@ -32,12 +33,24 @@ Two settings have Lua defaults but may not appear in a fresh `settings.xml` unti
 | `waypoint_menu_ids` | empty | Optional **extra** Waypoint menu ids (comma-separated). Empty is fine: the built-in defaults (5000–5008 per waypoint, 10121 Lower Jeuno) are always active and do not need editing. They sync automatically whenever a Waypoint teleport list opens (capture mode is not needed). |
 | `visited_zones_verified` | `false` | Set to `true` only after bit *n* = zone id *n* is confirmed. Until then `visitedZones.zoneIds` is `null` and only `raw` is written. |
 | `maw_inference` | `true` | A zone change between a past (S) zone and its present twin marks the present zone opened. |
-| `debug` | `false` | Extra chat lines. |
+| `debug` | `false` | Extra chat lines, and a step-by-step trace in `data\trace.log` (see below). Takes effect on the next load. |
 | `sections.<name>` | all `true` | Per-section on/off. Section names: `status`, `profile_stats`, `skills`, `equipment`, `merits`, `job_points`, `currencies`, `weaponskills`, `abilities`, `key_items`, `spells`, `trusts`, `missions`, `quests`, `travel`, `bags`. |
 
 A section file is written only once its data exists. For example, `profile_stats.json` appears only after packet 0x061, and `missions.json` / `quests.json` only after 0x056. `currencies.json` and `travel.json` are always written: data never received is `status:"not_received"` with `null` values, never `0` or `[]`.
 
 Outside the Mog House, a Mog House bag (Safe, Storage, Locker, Safe 2) that reads as empty is not written over an existing file.
+
+## Folder creation
+
+When a character's folders are missing, the addon creates `<Name>-data\`, `bags\`, `notes\` (left empty for the site) and its own `data\_cache\` with one Windows `mkdir` command, once, when the login delay ends. **A console window flashes briefly** and the game pauses for a moment. That normally happens once per new character, and never when the folders already exist.
+
+The addon does not use Windower's `windower.create_dir`: for folders under `output_root` that call never returns and the game client hangs.
+
+If a folder still does not exist afterwards, one red chat line names it: `cannot create folder … - please create it by hand, then //lua r characterinfo`. Writes that need it are skipped until then. Each folder is tried at most once per session.
+
+## Debug trace
+
+With `debug` set to `true`, the addon writes `<Windower>\addons\characterinfo\data\trace.log`: each step of loading, character setup, folder creation and writes, plus the first calls of each event. The file is emptied on every load and capped at 5000 lines. With `debug` off nothing is traced or written, and any old `trace.log` is left as it was. Change `debug` in `settings.xml` or with `//ci set debug on`, then reload with `//lua r characterinfo`.
 
 ## Changing settings in game
 
