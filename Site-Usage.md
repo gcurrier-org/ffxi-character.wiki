@@ -75,7 +75,33 @@ Tabs are the Trust Guide roles (learned trusts only), plus **Not learned** (name
 
 ![Trusts not yet learned, names only.](images/trusts-not-learned.png)
 
-![Lineup suggestions for Red Mage in Ambuscade (Very Easy).](images/trusts-lineups.png)
+### Lineups
+
+Pick a **Main job** and a **Situation**; the tab shows three lineups of five learned trusts, each pick with a short reason, and a Windower script to copy or save.
+
+- **Job levels.** The line under the pickers says which levels were used (for example `Scored for RDM99 / WHM49`). They come from your character data: your own Refresh counts in full from your main job once it reaches the level the job learns Refresh, and at a share from your support job. See [[Scoring-Weights#your-own-refresh]].
+- **Farming mode.** *Situation default*, *Mass farming (AoE helps)* or *Linking camps / dungeons (AoE hurts)*. It only changes open-field situations; in battlefields and other closed content the box is greyed out. See [[Scoring-Weights#farming-modes]].
+- **Swap.** Under each lineup, choose a trust to swap out, then a learned trust of the same kind (tank, healer, support, damage) to swap in. The score is recalculated at once, the old suggested score stays beside it, and a line says what changed and why (for example `+1.5 (synergy +1.5)` and each trust's reasons). The script and file follow the swap. **Undo swaps** returns to the suggestion. Trusts you marked not available, or Unity Concord trusts while those are switched off, are labelled in the list.
+- **How Refresh and the farming mode count** (at the bottom) explains the Refresh rule, the BG-Wiki learn levels and Ulmia's Ballad at about 50% MP, which is a player observation rather than a documented value.
+
+Situations added in this version, each citing its source in `situations.json`:
+
+| Situation | Status | Sources |
+|---|---|---|
+| SKCNM (Macrocosmic / Microcosmic Orb battlefields) | confirmed | [FFXIclopedia: Alter Egos](https://ffxiclopedia.fandom.com/wiki/Alter_Egos), [BG-Wiki: Category:Trust](https://www.bg-wiki.com/ffxi/Category:Trust), [Macrocosmic Orb](https://www.bg-wiki.com/ffxi/Macrocosmic_Orb), [Microcosmic Orb](https://www.bg-wiki.com/ffxi/Microcosmic_Orb) |
+| Delve (field NMs and fracture) | confirmed | [BG-Wiki: Category:Trust](https://www.bg-wiki.com/ffxi/Category:Trust), [FFXIclopedia: Alter Egos](https://ffxiclopedia.fandom.com/wiki/Alter_Egos), [BG-Wiki: Category:Delve](https://www.bg-wiki.com/ffxi/Category:Delve) |
+| Incursion | confirmed | [BG-Wiki: Category:Trust](https://www.bg-wiki.com/ffxi/Category:Trust), [FFXIclopedia: Alter Egos](https://ffxiclopedia.fandom.com/wiki/Alter_Egos) |
+| Legion | confirmed | [BG-Wiki: Category:Legion](https://www.bg-wiki.com/ffxi/Category:Legion), [FFXIclopedia: Alter Egos](https://ffxiclopedia.fandom.com/wiki/Alter_Egos) |
+| Walk of Echoes | confirmed | [BG-Wiki: Category:Trust](https://www.bg-wiki.com/ffxi/Category:Trust), [BG-Wiki: Walk of Echoes](https://www.bg-wiki.com/ffxi/Walk_of_Echoes) |
+| Campaign battle | confirmed | [BG-Wiki: Category:Trust](https://www.bg-wiki.com/ffxi/Category:Trust), [FFXIclopedia: Alter Egos](https://ffxiclopedia.fandom.com/wiki/Alter_Egos) |
+| Open-field NM camping | unconfirmed (general open-field rule only) | [FFXIclopedia: Alter Egos](https://ffxiclopedia.fandom.com/wiki/Alter_Egos) |
+| Dungeon / linking camp (open field) | unconfirmed (general open-field rule only) | [FFXIclopedia: Alter Egos](https://ffxiclopedia.fandom.com/wiki/Alter_Egos), [FFXIclopedia: Link](https://ffxiclopedia.fandom.com/wiki/Link) |
+
+Ordinary orb battlefields (BCNM, KSNM, KCNM, HKCNM) and ENMs do not allow trusts ([BG-Wiki: Category:Battlefields](https://www.bg-wiki.com/ffxi/Category:Battlefields), [FFXIclopedia: Category:ENM](https://ffxiclopedia.fandom.com/wiki/Category:ENM)), so they are listed as excluded rather than offered.
+
+![Lineup suggestions for Red Mage in Ambuscade (Normal), with the job levels used and a Swap row under each lineup.](images/trusts-lineups.png)
+
+![Black Mage at an EXP camp in Mass farming mode, with one trust swapped: the new score, the suggested score and what changed.](images/trusts-lineups-swap.png)
 
 ## Scoring
 
@@ -84,6 +110,8 @@ The weights behind lineup suggestions. **Save** writes `web\ref\lineups\weights.
 ![The Scoring weights editor, with Save and Reset.](images/scoring-weights.png)
 
 ![Situation trait and need weights, which are read-only here.](images/scoring-situations.png)
+
+The Situations tab also shows each situation's AoE **pull risk** (community practice); a dash means the farming mode does not apply there.
 
 ## Missions
 
