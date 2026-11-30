@@ -95,7 +95,14 @@ Your own Refresh comes first. The more it covers, the less a trust's Refresh on 
 | Refresh II | Red Mage | 82 | [BG-Wiki: Refresh II](https://www.bg-wiki.com/ffxi/Refresh_II) |
 | Refresh III | Red Mage | 1200 job points (gift) | [BG-Wiki: Refresh III](https://www.bg-wiki.com/ffxi/Refresh_III) |
 
-No other job learns any tier. The levels come from your character data (`status.json`): your main job's level when the chosen job is your current main job; otherwise that job's captured level; otherwise your current main job's level, and the Lineups tab says so. Your support job is the one recorded. Without character data the job is scored at Lv99.
+No other job learns any tier.
+
+The levels come from your character data (`status.json`):
+
+- **The job you pick:** its level in `jobLevels`. Your main job's recorded level is used only when you pick your current main job and `jobLevels` lacks it. If the level is still unknown, the Lineups tab says so and assumes the Lv99 job profile. Level 0 means the job is not unlocked, and the tab says that too.
+- **Your support job:** your current support job. For your current main job its recorded level is used as is. For any other job it is capped at half that job's level, rounded down ([BG-Wiki: Support Job](https://www.bg-wiki.com/ffxi/Support_Job): "their level is limited to half that of the main job (rounded down)"); for example BLM55 with a WHM50 gives /WHM27. Master Level raises are not applied to jobs other than your current main job.
+- Without character data the job is scored at Lv99.
+- The levels decide your own Refresh credit; job profiles and trust data are Lv99 data.
 
 ### Farming modes
 
