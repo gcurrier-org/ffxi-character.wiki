@@ -12,6 +12,7 @@ The site reads `site\server\config.json` if it exists, otherwise `site\server\co
 | `port` | `8765` | Listen port (always on 127.0.0.1 only). |
 | `dataRoot` | `../..` | Folder with `characters.json`, relative to the `server\` folder (so the folder that contains `site\`). |
 | `webRoot` | `../web` | Folder with the pages, relative to the `server\` folder. |
+| `refreshSettleSeconds` | `1.5` | How long a character's data files must stay unchanged before [[Site-Usage#auto-refresh]] reports a new version. |
 | `maxUploadBytes` | `26214400` | Largest note upload (25 MB). |
 | `allowedNoteExtensions` | `.md` `.txt` `.pdf` `.png` `.jpg` `.jpeg` `.gif` `.webp` | Note types the Notes page accepts. |
 | `checkMagicBytes` | `true` | Uploads must really be the type their extension says. |

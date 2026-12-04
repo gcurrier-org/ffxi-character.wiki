@@ -25,7 +25,9 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters and Notes pages have no tabs. The footer shows the site version (currently 0.7.1).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters and Notes pages have no tabs. The footer shows the site version (currently 0.7.2).
+
+Pages refresh themselves when the addon writes new data; see [Auto-refresh](#auto-refresh).
 
 The screenshots below are from the site running with Scratcht's data.
 
@@ -170,3 +172,29 @@ Your own files, stored in `<Name>-data\notes\` next to the addon data. Drag in f
 The site is otherwise read-only with respect to the addon's data.
 
 ![The Notes page, with a markdown note open beside the file tree.](images/notes.png)
+
+## Auto-refresh
+
+A page reloads itself when the selected character's data files change, so you do not have to press F5 after a `//ci update`, a zone or a job change.
+
+**What triggers it**
+
+- The site checks a version for the selected character every 3 seconds. The check is a small request that answers "not modified" when nothing changed. The page reloads only when the version differs from the one it was drawn from. It never reloads on a timer alone.
+- The version is a hash of the contents of the character's `<Name>-data` files: the section files (`status.json`, `spells.json`, `currencies.json` and so on), `manifest.json` and the files in `bags\`. A file that is rewritten with the same contents, or only touched, does not change it.
+- The version moves only after the files have stayed unchanged for a short settle time (1.5 seconds by default, `refreshSettleSeconds` in [[Configuration]]). The addon writes a whole update as a burst of files, with `manifest.json` written near the end of each burst. Because the site waits for quiet, it does not depend on the order of the writes and never reloads on a half-written update. The addon's temporary `.tmp` and `.old` files are not part of the version.
+- The Characters page watches `characters.json` instead. Another character's data, and anything in `notes\`, does not reload the page.
+- The Notes and Scoring pages never reload by themselves: Notes has its own upload flow, and Scoring may hold weights you have not saved.
+- Polling pauses while the browser tab is hidden and checks again when you return to it.
+
+**What stays**
+
+The tab and sub-tab (for example Stats, then Spells, then Black Magic), search and filter boxes, ticked boxes, open details and the scroll position come back after a refresh. On the Trusts page, the Lineups choices you made are remembered as before. A trust swap in a lineup is not kept.
+
+**What the status shows**
+
+The line in the page header says what happened, in plain words:
+
+- After a refresh: `Page refreshed 23:44: new data from the addon` (the time is your computer's local time).
+- Next to it, the existing data age and the "files not ok" notice are drawn again from the new `manifest.json`, so they are current after every refresh.
+- If the site server stops: `Auto-refresh paused: the site server is not reachable`. Start the site again and reload the page.
+- With no characters yet, or no data for the selected character, the page reloads into the full view as soon as data appears. A missing `spells.json` shows "Spells have not been captured yet." and fills in when the file arrives.
