@@ -42,12 +42,20 @@ Tabs:
 - **Attributes & combat** — status, attributes with base / added / shown total, attack, defense and resistances. Below them:
   - **Snapshot (/checkparam)**: item level, accuracy / attack (main and sub), ranged accuracy / attack, evasion / defense, with the time and jobs of the snapshot. It is taken after login, after a job change, or with `//ci checkparam`. "not received" means the game did not send that line. "Gear changed since this snapshot" appears when the equipment file, written after the snapshot, shows different gear. "Job changed since this snapshot" appears when the current jobs differ. "last /checkparam got no reply" appears only when no result line came back at all (for automatic snapshots, after a minute of quiet retries).
   - **Not sent by the game**: magic accuracy shows "Varies by magic category" with your magic skill levels (food, gear and buffs add to it), magic evasion shows "Varies by element", and magic defense bonus, haste and Store TP show "Not sent by the game; not estimated".
+- **Spells** — one sub-tab per spell category, then **Unlearned by job**. Trusts are listed on the [Trusts](#trusts) page, not here.
+  - The category tabs are **White Magic**, **Black Magic**, **Bard Songs**, **Ninjutsu**, **Summoner Pacts**, **Blue Magic** and **Geomancy**. Each label includes a count of learned spells, for example `Black Magic (n)`. A category lists the learned spells with name, level and job (the level each job learns the spell at), element, MP and cast time.
+  - **Unlearned by job** lists spells not yet learned, grouped by job, with that job's learn level, sorted by level. A spell appears once under every job that learns it. Rows at or under the current level in that job are marked **level reached** (the name is shown in gold). Groups that have any of those spells are open by default. The levels come from `status.json` `jobLevels`.
+  - If the spells file has not been captured, the tab says "Spells have not been captured yet."
 - **Skills**
 - **Equipment**
 - **Merits & JP**
 - **Currencies**
 
 ![Attributes and combat values on the Stats page.](images/stats-overview.png)
+
+![Learned Black Magic spells on the Stats page, with level and job, element, MP and cast time.](images/stats-spells.png)
+
+![Unlearned spells on the Stats page, grouped by job, with a level reached badge.](images/stats-spells-unlearned.png)
 
 ![Skills on the Stats page.](images/stats-skills.png)
 
