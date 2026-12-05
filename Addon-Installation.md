@@ -18,8 +18,8 @@ Third-party addons are not made or supported by the game's publisher.
 After the first install you do not have to copy the addon again. Each time you run `start-site.bat` (or `start-site.ps1`), the start script first runs a small PowerShell script, `sync-characterinfo.ps1`, that keeps Windower's copy of the addon in step with the copy that came with the site (`addon\characterinfo\` in the release zip).
 
 - **What it compares.** The addon's code files: the `.lua` files, plus `README.md` when the folder has one (the release zip has none, so only the `.lua` files count there). It hashes each file with SHA-256 and compares one overall fingerprint of the shipped files with the same files in the installed copy. A file missing from the installed copy counts as different.
-- **When they match.** It prints `CharacterInfo up to date (0.2.1)` and writes nothing.
-- **When they differ.** It copies only those shipped files over the installed ones, and prints `CharacterInfo updated to 0.2.1. If you're in game, run //lua reload characterinfo.` The version is read from `characterinfo.lua`. The addon in game keeps running its old code until you reload it.
+- **When they match.** It prints `CharacterInfo up to date (<version>)` and writes nothing.
+- **When they differ.** It copies only those shipped files over the installed ones, and prints `CharacterInfo updated to <version>. If you're in game, run //lua reload characterinfo.` The version is read from `characterinfo.lua`. The addon in game keeps running its old code until you reload it.
 - **What it never touches.** `data\settings.xml` (your settings), anything else in `data\`, and anything the addon writes. It makes no backup and deletes nothing.
 - **When it cannot work.** If the Windower addons folder is not there, it says so (for example `Windower addons folder not found: ...`) and skips. If the addons folder exists but has no `characterinfo` folder yet, it says the addon is not installed there and skips; do the one-time install above. Any other problem prints a single `CharacterInfo sync skipped: ...` line. The site starts in every case.
 

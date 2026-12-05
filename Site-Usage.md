@@ -4,7 +4,7 @@
 
 If the addon is already loaded and you are already logged in, a write does not happen by itself. Run `//ci update`, or zone once, or `//lua r`, then start (or refresh) the site. A fresh login also writes after a short delay.
 
-**CharacterInfo sync.** Before the server starts, the start script compares Windower's copy of the CharacterInfo addon with the one that came with the site, and copies the addon files over if they differ. It prints one line: `CharacterInfo up to date (0.2.1)`, or `CharacterInfo updated to 0.2.1. If you're in game, run //lua reload characterinfo.`, or a plain note that it skipped (for example, that the Windower addons folder was not found). The site starts either way. How it finds Windower, and what it never touches, is in [[Addon-Installation]].
+**CharacterInfo sync.** Before the server starts, the start script compares Windower's copy of the CharacterInfo addon with the one that came with the site, and copies the addon files over if they differ. It prints one line: `CharacterInfo up to date (<version>)`, or `CharacterInfo updated to <version>. If you're in game, run //lua reload characterinfo.`, or a plain note that it skipped (for example, that the Windower addons folder was not found). The site starts either way. How it finds Windower, and what it never touches, is in [[Addon-Installation]].
 
 **Stop:** close the window or press Ctrl+C in it.
 
@@ -27,13 +27,15 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.7.5).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.7.6).
 
 Pages refresh themselves when the addon writes new data; see [Auto-refresh](#auto-refresh).
 
 The [Changes](#changes) tab lists what changed in a character's data since you last looked at it in this browser.
 
-Most screenshots below are from the site running with Scratcht's data. The Characters and Changes pictures use the bundled example character, Testchar.
+A slim [campaign bar](#campaign-ticker) under the page title lists the current and upcoming game campaigns.
+
+All screenshots on this page are from the bundled example character, Testchar (fictional data). The campaign bar in them shows the real campaign list from the day the pictures were taken.
 
 ## Characters (`index.html`)
 
@@ -59,13 +61,13 @@ Tabs:
 
 ![Attributes and combat values on the Stats page.](images/stats-overview.png)
 
-![Learned Black Magic spells on the Stats page, with level and job, element, MP and cast time.](images/stats-spells.png)
+![Learned White Magic spells of the example character on the Stats page, with level and job, element, MP and cast time.](images/stats-spells.png)
 
-![Unlearned spells on the Stats page, grouped by job, with a level reached badge.](images/stats-spells-unlearned.png)
+![Unlearned spells on the Stats page, grouped by job and learn level.](images/stats-spells-unlearned.png)
 
 ![Skills on the Stats page.](images/stats-skills.png)
 
-![Equipment on the Stats page, including charge badges.](images/stats-equipment.png)
+![Equipment on the Stats page.](images/stats-equipment.png)
 
 ![Merits and job points on the Stats page.](images/stats-merits.png)
 
@@ -77,7 +79,7 @@ One tab per bag (used / max, sortable and filterable tables, "last seen" for Mog
 
 ![The Inventory bag, with search across all bags above the tabs.](images/inventories-inventory.png)
 
-![The Wardrobe bag, including charge badges.](images/inventories-wardrobe.png)
+![The Wardrobe bag.](images/inventories-wardrobe.png)
 
 ![The Safe, with a last-seen time for a Mog House bag.](images/inventories-safe.png)
 
@@ -113,7 +115,7 @@ Situations added in this version, each citing its source in `situations.json`:
 
 Ordinary orb battlefields (BCNM, KSNM, KCNM, HKCNM) and ENMs do not allow trusts ([BG-Wiki: Category:Battlefields](https://www.bg-wiki.com/ffxi/Category:Battlefields), [FFXIclopedia: Category:ENM](https://ffxiclopedia.fandom.com/wiki/Category:ENM)), so they are listed as excluded rather than offered.
 
-![Lineup suggestions for Red Mage in Ambuscade (Normal), with the job levels used and a Swap row under each lineup.](images/trusts-lineups.png)
+![Lineup suggestions for Black Mage in Ambuscade (Very Easy), with the job levels used and a Swap row under each lineup.](images/trusts-lineups.png)
 
 ![Black Mage at an EXP camp in Mass farming mode, with one trust swapped: the new score, the suggested score and what changed.](images/trusts-lineups-swap.png)
 
@@ -131,12 +133,12 @@ The Situations tab also shows each situation's AoE **pull risk** (community prac
 
 From `missions.json` and `quests.json` (packet 0x056; names come with the data). The addon's names come from the game's own files, so they match the in-game wording; see [[Addon-Configuration]].
 
-- Missions: one tab per `completed[]` storyline (including empty ones such as Bastok and Windurst), plus **Current only** for lines where the file only has the current mission (earlier missions are implied, never listed or guessed). Join is by `chapterKey` when present, with suffix-stripping of `storylineKey` only as a fallback for older files.
+- Missions: one tab per `completed[]` storyline (including empty ones such as Bastok and Windurst), plus **Current only** for lines where the file only has the current mission (earlier missions are implied, never listed or guessed). From CharacterInfo 0.2.2 the addon works out the completed missions of Chains of Promathia, A Crystalline Prophecy, A Moogle Kupo d'Etat, A Shantotto Ascension, Seekers of Adoulin and Rhapsodies of Vana'diel from the current mission and the game's own story order, so those lines get their own tabs with a completed list. **Current only** now holds only the lines the addon could not derive (for example, The Voracious Resurgence while its current value is not a known mission id). A line with a note from the addon (for example that the current mission sits inside the Road Forks of Chains of Promathia, so only the missions before it are listed) shows that note above the list. Older files, without these entries, still show those lines under **Current only**. Join is by `chapterKey` when present, with suffix-stripping of `storylineKey` only as a fallback for older files.
 - Quests: one tab per log with entries.
 - Null names show as "Mission #id" / "Quest #id"; unmapped current missions show as "unknown mission #id".
 - A partial or missing file shows "not captured yet — zone once in game".
 
-![Completed San d'Oria missions.](images/missions-missions.png)
+![Completed Bastok missions of the example character, with the current mission above the list.](images/missions-missions.png)
 
 ![Current and completed San d'Oria quests.](images/missions-quests.png)
 
@@ -153,7 +155,7 @@ Tabs:
 
 Travel reference files live at `web\ref\travel\` and are served read-only. An optional `travelRefDir` in [[Configuration]] can point elsewhere. The site never writes or deletes them.
 
-![A planned route from Western Adoulin to Eastern Adoulin, with paid shortcuts.](images/travel-route.png)
+![A planned route from Bastok Markets to Southern San d'Oria, with paid shortcuts.](images/travel-route.png)
 
 ![Registered Home Points.](images/travel-home-points.png)
 
@@ -176,6 +178,23 @@ Your own files, stored in `<Name>-data\notes\` next to the addon data. Drag in f
 The site is otherwise read-only with respect to the addon's data.
 
 ![The Notes page, with a markdown note open beside the file tree.](images/notes.png)
+
+## Campaign ticker
+
+A slim bar under the page title lists the game's current and upcoming campaigns (the monthly Adventurer Campaigns and the Login Campaigns) with the time each one ends, in your computer's own time zone.
+
+![The campaign bar on the Stats page of the example character: one campaign phase and when it ends, a Pause button, the date of the list and its source.](images/campaign-ticker.png)
+
+- **Where it shows.** On Characters, Stats, Inventories, Trusts, Missions and Travel. It is not on Notes (that page keeps its fixed panes and scrolling), nor on Scoring or Changes.
+- **What each entry says.** The campaign name, which links to its official post on PlayOnline (opens in a new tab). Then the phase, for example "Phase 2", and `ends Wed 9 Dec, 15:59 CET`. An upcoming phase says `starts ... · ends ...`. A finished phase is removed at the second its end time passes. The bar scrolls slowly when the entries do not fit, and shows them still when they do.
+- **Source.** The official PlayOnline "Topics" feed for Europe (`https://www.playonline.com/pcd2/topics/ff11eu/topics.xml`), read as written. The bar says `Campaigns as of <date> · Source: PlayOnline` and links to PlayOnline. Set `campaignRegion` to `us` for the North American feed ([[Configuration]]); it lists the same campaigns with times stated in Pacific time. The times are converted exactly from the time zone the post names (GMT or BST in the European feed, PST or PDT in the North American one), so a Berlin, London or Los Angeles viewer sees the correct local time. If a post's dates cannot be read exactly, the entry is shown with "end time not stated" and no time is guessed.
+- **When it fetches.** The site server asks for the feed once when it starts, then about once an hour, in the background. It sends a normal request with a descriptive User-Agent and nothing about you or your characters. The page re-reads the server's saved copy every 12 minutes without reloading.
+- **Saved copy and offline use.** The last good list is saved in `site\logs\campaigns-cache.json` (it is not part of a release and you can delete it). If the fetch fails or you are offline, the saved list and its date stay on screen. With no saved list the bar says "No campaign info yet". If the list holds nothing active or upcoming it says so.
+- **Separate from auto-refresh.** The bar never reloads the page, never changes a character's data version, and is never started by [Auto-refresh](#auto-refresh) polling. A slow or failed fetch does not delay the pages, the data refresh or the start of the site.
+- **Moving and pausing.** The bar pauses while the pointer is over the list or a link has keyboard focus, and has a Pause button. If your system asks for reduced motion, nothing scrolls: the entries change one at a time instead (with the same Pause button).
+- **Switching it off.** Set `campaignTicker` to `false` in `site\server\config.json`. The bar is then not shown and the site makes no internet request at all. See [[Configuration]].
+
+The bar is information only; it makes no suggestion about what to do with in-game items or currency.
 
 ## Auto-refresh
 
