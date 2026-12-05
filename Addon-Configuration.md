@@ -32,7 +32,7 @@ Some settings have Lua defaults but may not appear in your `settings.xml` until 
 | `import_fullstatdump_cache` | `true` | At login, fill missing mission/quest parts from `addons\fullstatdump\data\<Name>_056_cache.lua` (read-only). Parts received live always win. `//ci status` says how many parts came from there. |
 | `capture_minutes` | `30` | `//ci capture` turns itself off after this many minutes. |
 | `waypoint_menu_ids` | empty | Optional **extra** Waypoint menu ids (comma-separated). Empty is fine: the built-in defaults (5000–5008 per waypoint, 10121 Lower Jeuno) are always active and do not need editing. They sync automatically whenever a Waypoint teleport list opens (capture mode is not needed). |
-| `visited_zones_verified` | `false` | Set to `true` only after bit *n* = zone id *n* is confirmed. Until then `visitedZones.zoneIds` is `null` and only `raw` is written. |
+| `visited_zones_verified` | `false` | Ignored since 0.2.2. Visited zone ids are always written now (see [Visited zones](#visited-zones)). The setting is kept only so older settings files still load. |
 | `maw_inference` | `true` | A zone change between a past (S) zone and its present twin marks the present zone opened. |
 | `debug` | `false` | Extra chat lines, and a step-by-step trace in `data\trace.log` (see below). Takes effect on the next load. |
 | `sections.<name>` | all `true` | Per-section on/off. Section names: `status`, `profile_stats`, `skills`, `equipment`, `merits`, `job_points`, `currencies`, `weaponskills`, `abilities`, `key_items`, `spells`, `trusts`, `missions`, `quests`, `travel`, `bags`. |
@@ -125,13 +125,41 @@ py extract.py --ffxi "<your FINAL FANTASY XI folder>" --out out ^
 
 1. Open `out\REPORT.md`. It lists every name that differs from the current table, what was filled in, and what was held back.
 2. If it looks right, copy `out\ci_names.lua` over `characterinfo\ci_names.lua`. Look at `out\ci_name_overrides.candidate.lua` only if you want to change the overrides.
-3. Copy the changed file into `Windower4\addons\characterinfo\`, run `//lua reload characterinfo` in game, and zone once so missions and quests are written with the new names.
+3. Also copy `out\ci_mission_order.lua` over `characterinfo\ci_mission_order.lua` (the story order used for derived completed missions, below). The extractor stops with an error if a storyline's mission ids no longer rise with the table order.
+4. Copy the changed files into `Windower4\addons\characterinfo\`, run `//lua reload characterinfo` in game, and zone once so missions and quests are written with the new names.
 
 The repository contains the tool and its notes only. It has no game files and no extracted dumps, and you should keep any copies of your DAT files out of it. See `tools\datnames\README.md` for the details and the tool's credits.
 
 ## Spell and trust lists
 
 When it writes `spells.json` or `trusts.json`, the addon looks at the ids already on disk. If the new list is empty, or smaller than the old one by more than 10% and by more than 2 ids, it does not overwrite the file. That protects a full list from a partial `get_spells()` answer at login or zone-in. A small drop (2 ids, or no more than 10%) is still written.
+
+## Completed missions
+
+The game sends a list of completed missions only for San d'Oria, Bastok, Windurst and Rise of the Zilart (packet 0x056 type 0x00D0) and for Treasures of Aht Urhgan and Wings of the Goddess (type 0x00D8). These entries in `missions.json` `completed[]` have `source: "packet-0x056"` and keep the raw bits in `bitfieldHex`. An empty list there is real: for example a San d'Oria character who never did Bastok or Windurst missions has `count: 0` for both.
+
+Chains of Promathia, A Crystalline Prophecy, A Moogle Kupo d'Etat, A Shantotto Ascension, Seekers of Adoulin, Rhapsodies of Vana'diel and The Voracious Resurgence send only the current mission. The game client itself works out the completed ones from that value. Since 0.2.2 the addon does the same and writes them as `completed[]` entries with `source: "derived-from-current"`, `bitfieldHex: null` and `derivedFrom` (the current mission):
+
+- Completed = every mission before the current one in story order. The order is the game's own mission table order (`ci_mission_order.lua`, made by the extractor, which checks that the ids rise with the order). Chapter headings are not missions and are left out; each derived mission carries its `chapter`.
+- A value of 0 means not started, so nothing is listed. A value of 999 (Seekers of Adoulin, Rhapsodies, Voracious Resurgence) means the storyline is finished, so every mission is listed.
+- While you are inside The Road Forks or Three Paths (Chains of Promathia), only the missions before that branch are listed, with a `note`: the branch's own progress is in a field that is not decoded.
+- The Voracious Resurgence is written as `source: "not_captured"` with a `note` while it is in progress, because its value is not proven to match the game's table ids.
+
+Sources: XiPackets `world/server/0x0056` (the client shows completed missions from these values), Windower `libs/packets/fields.lua` 0x056, and LandSandBoat's mission enums, which use the same ids and order.
+
+## Visited zones
+
+`travel.json` `visitedZones` comes from packet 0x008, a 384-bit table sent at zone-in. Bit *n* is zone id *n* (lowest bit of each byte first), the same test the game client uses (XiPackets `world/server/0x0008`) and the way LandSandBoat fills the packet. Since 0.2.2 `zoneIds` lists those zone ids (Windower `res.zones` ids) next to `raw`. A table of all zeros is not a real history and is written as `not_received`, never as `ok` with no zones.
+
+## Job point ranks
+
+`job_points.json` takes spent / unspent job points and capacity points from packet 0x063 (order 5) and the rank of each category from Windower's `get_player().job_points`. The ranks are only there once the game's Job Points packets (0x08D) have arrived, which can be later than 0x063. A write in between used to show the spent points with every rank at 0.
+
+Since 0.2.2:
+
+- All-zero ranks for a job that has spent points never replace the ranks already in `job_points.json` for that job. That job gets `categoriesStatus: "kept_previous"`; spent / unspent / capacity points are still updated.
+- With no earlier ranks on disk, the job gets `categoriesStatus: "not_received"` and the file is `partial` (`//ci status` says so). Its ranks show 0 but are not real.
+- When the 0x08D packets arrive, `job_points.json` is written again with the real ranks (`categoriesStatus: "ok"`).
 
 ## Missions and quests after a late load
 

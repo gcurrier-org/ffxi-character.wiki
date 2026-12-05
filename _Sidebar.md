@@ -13,6 +13,7 @@
 **The addon**
 * [[Addon-Installation]]
 * [[Addon-Configuration]]
+* [[Addon-Changelog]]
 
 **Project**
 * [[Building-from-Source]]
