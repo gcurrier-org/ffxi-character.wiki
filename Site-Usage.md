@@ -4,6 +4,8 @@
 
 If the addon is already loaded and you are already logged in, a write does not happen by itself. Run `//ci update`, or zone once, or `//lua r`, then start (or refresh) the site. A fresh login also writes after a short delay.
 
+**CharacterInfo sync.** Before the server starts, the start script compares Windower's copy of the CharacterInfo addon with the one that came with the site, and copies the addon files over if they differ. It prints one line: `CharacterInfo up to date (0.2.1)`, or `CharacterInfo updated to 0.2.1. If you're in game, run //lua reload characterinfo.`, or a plain note that it skipped (for example, that the Windower addons folder was not found). The site starts either way. How it finds Windower, and what it never touches, is in [[Addon-Installation]].
+
 **Stop:** close the window or press Ctrl+C in it.
 
 Only one copy can run per port. A second start says "Port 8765 is already in use" and exits. In that case, just open `http://127.0.0.1:8765/`. Arguments given to `start-site.bat` or `start-site.ps1` are passed on to the exe; see [[Configuration]]. Optional: `--data-root examples` browses the fictional Testchar sample in the zip as a format reference or demo, and does not touch your live character files.
@@ -25,19 +27,19 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters and Notes pages have no tabs. The footer shows the site version (currently 0.7.4).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.7.5).
 
 Pages refresh themselves when the addon writes new data; see [Auto-refresh](#auto-refresh).
 
-A page can also list what changed since you last looked at a character in this browser; see [Changes since your last visit](#changes-since-your-last-visit).
+The [Changes](#changes) tab lists what changed in a character's data since you last looked at it in this browser.
 
-The screenshots below are from the site running with Scratcht's data.
+Most screenshots below are from the site running with Scratcht's data. The Characters and Changes pictures use the bundled example character, Testchar.
 
 ## Characters (`index.html`)
 
-One card per character listed in `characters.json`. This is the home page ("Character Records").
+One card per character listed in `characters.json`. This is the home page ("Character Records"). Below the cards, three small tiles show how many characters are listed (with the index date), the site version, and the addon version that wrote the index.
 
-![The Characters page, with a card for Scratcht.](images/characters.png)
+![The Characters page, with a card for the example character Testchar.](images/characters.png)
 
 ## Stats
 
@@ -201,31 +203,37 @@ The line in the page header says what happened, in plain words:
 - If the site server stops: `Auto-refresh paused: the site server is not reachable`. Start the site again and reload the page.
 - With no characters yet, or no data for the selected character, the page reloads into the full view as soon as data appears. A missing `spells.json` shows "Spells have not been captured yet." and fills in when the file arrives.
 
-## Changes since your last visit
+## Changes
 
-The site can list what has changed in a character's data since you last looked at that character in this browser.
+The **Changes** tab, the last one in the nav (after Notes), lists what has changed in a character's data since you last looked at that character in this browser. It works on the selected character, like the Stats and Inventories pages. The page header and the other pages carry no changes panel; they show at most a small number on the **Changes** tab itself.
 
 **The first visit**
 
-The first time this browser opens a character, the site only saves a snapshot of the current data. It does not show a changes panel, a badge or a Mark as seen button. That snapshot is the baseline later visits are compared against.
+The first time this browser opens a character, the tab only saves a snapshot of the current data and says so:
 
-**When the panel appears**
+> **Snapshot saved.** This is the first time this browser has opened *Name*. A snapshot of the current data was saved just now, and nothing is compared yet. Changes will show here after CharacterInfo writes new data that differs from the snapshot.
 
-The panel, its header badge and the Mark as seen button appear once CharacterInfo has written new data that differs from that snapshot. On a character page the panel sits under the header. The badge in the header is a link to the panel, and it says how many changes were found. The Characters page shows a combined panel for every character that has changes, and a gold badge on that character's card.
+![The Changes tab on a first visit: a note says a snapshot was saved and nothing is compared yet.](images/changes-tab-first-visit.png)
+
+Nothing appears until the game has written something new. That is normal: the snapshot is the baseline that later visits are compared against, and CharacterInfo writes new data when you log in, change jobs, zone and so on (see [[Characters-and-Data-Folders]]). Opening any page for a character saves its first snapshot, not only this tab.
+
+**When there are changes**
+
+Once CharacterInfo has written data that differs from the snapshot, the tab shows a panel with the list. The **Changes** link in the nav then carries a small count, on every page of that character.
+
+![The Changes tab, from the bundled example character, after some of its files were updated. The nav count, the list of changes, and the Mark as seen and Hide for now buttons are visible.](images/changes-tab.png)
 
 The list is a data comparison only. It covers jobs (main and support, and other job levels when both snapshots have them), item level, nation rank, spells, trusts, gil and other currencies (gil first), bag item totals, key items, skills, weapon skills, merits and job points. It does not cover equipment, missions, quests, travel or vitals. Ids that have disappeared are listed as "no longer listed". Long groups show the first 25 entries and a count of the rest.
 
 The sentence at the top of the panel tells you which snapshot is being compared, and that a page refresh does not change that snapshot until you mark these as seen.
 
-![The changes panel on the Stats page, from the bundled example character, after some of its files were updated. The header badge, the list of changes, and the Mark as seen and Hide for now buttons are visible.](images/changes-since-last-visit.png)
-
 **Mark as seen and Hide for now**
 
-- **Mark as seen** saves the current data as the new baseline and closes the panel. Later visits are compared against that new snapshot.
-- **Hide for now** hides the panel and the badge for this view only. The baseline is not changed, so the panel comes back the next time you open the page.
+- **Mark as seen** saves the current data as the new baseline. The tab says so and the nav count goes away. Later visits are compared against that new snapshot.
+- **Hide for now** hides the list and the nav count for this view only. The baseline is not changed, so the list comes back the next time you open the tab.
 
 **Auto-refresh and this browser**
 
-Auto-refresh reloads the page when CharacterInfo writes new data, but it does not move the baseline. New differences keep appearing in the panel until you mark them as seen.
+Auto-refresh reloads the page when CharacterInfo writes new data, but it does not move the baseline. New differences keep appearing in the tab until you mark them as seen.
 
 Snapshots live in this browser only (`localStorage`). Another browser, or a different device, starts fresh: its first visit only saves a snapshot and shows nothing.

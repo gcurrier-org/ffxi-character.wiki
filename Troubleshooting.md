@@ -6,6 +6,9 @@
 | "site pages not found" | The exe is not inside the extracted `site\` folder, or `web\` is missing: extract the whole zip again. |
 | "no characters.json" / no characters | The addon has not written the file yet, or the site is not looking at the addon's output folder. Load the addon and, if you are already in game, run `//ci update`, or zone once, or `//lua r`. A fresh login also writes after a short delay. To browse the optional Testchar demo instead, start with `--data-root examples`. To use a different folder, set `dataRoot`. See [[Characters-and-Data-Folders]]. |
 | A page looks old after an upgrade | Press Ctrl+F5 once. |
+| `Windower addons folder not found: ...` when starting | The start script could not find Windower next to the `FFXI-Character` folder, so it skipped the addon sync. The site still starts. Set `FFXI_CHARACTERINFO_DIR` or `characterinfo-path.txt` as described in [[Addon-Installation]]. |
+| `CharacterInfo updated to ...` when starting | The addon files in Windower were different from the ones shipped with the site and were replaced. If you are in game, run `//lua reload characterinfo`. |
+| The Changes tab says a snapshot was saved and shows nothing else | Expected on the first visit in a browser. Changes show after CharacterInfo writes new data that differs from the snapshot. See [[Site-Usage]]. |
 | A console window flashes once, about 15 seconds after login | Expected the first time for a character: the addon is creating its folders. See [[Addon-Configuration]]. |
 | Chat says `cannot create folder …` | Create the named folder by hand, then `//lua r characterinfo`. |
 | `//ci update` says "just logged in" | The addon waits `login_delay` (15 seconds) after login or load. Try again in a moment. |

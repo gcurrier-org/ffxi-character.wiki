@@ -25,6 +25,7 @@ The addon's `output_root` is relative to the Windower4 folder, so the default `.
       _internal\                     runtime files the exe needs — keep next to the exe
       start-site.bat                 starts the exe
       start-site.ps1                 starts the exe from PowerShell
+      sync-characterinfo.ps1         run by both start scripts: updates the Windower copy of the addon (see [[Addon-Installation]])
       web\                           pages, scripts, and web\ref
       server\config.default.json     shipped settings (used until you create server\config.json)
       logs\                          empty in the zip; the site creates site-requests.log on first start
@@ -48,6 +49,8 @@ If the addon writes somewhere else (its `output_root` setting, see [[Addon-Confi
 3. Right-click the zip → Properties → tick **Unblock** if shown → OK. Extract into `<FFXI-Character>\site\`.
 4. Install the addon once: see [[Addon-Installation]]. In game, `//lua load characterinfo`. When a character logs in, the addon writes `characters.json` and a `<Name>-data\` folder into `FFXI-Character`. If you are already in game, run `//ci update`, or zone once, or `//lua r`.
 5. Start the site with `site\start-site.bat`, or from PowerShell with `site\start-site.ps1`. The browser opens once the server is ready. Close the window to stop it.
+
+   Before the server starts, the script checks Windower's copy of the addon against `addon\characterinfo\` and updates it when they differ (see [[Addon-Installation]]); it prints what it did in the same window, and the site starts either way. To use a Windower folder in another place, set the environment variable `FFXI_CHARACTERINFO_DIR` or put the path in `characterinfo-path.txt` next to `start-site.bat`.
 
    Downloaded scripts may be blocked. If PowerShell refuses to run `start-site.ps1`, unblock it or bypass the execution policy for that one run:
 
