@@ -25,9 +25,11 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters and Notes pages have no tabs. The footer shows the site version (currently 0.7.3).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters and Notes pages have no tabs. The footer shows the site version (currently 0.7.4).
 
 Pages refresh themselves when the addon writes new data; see [Auto-refresh](#auto-refresh).
+
+A page can also list what changed since you last looked at a character in this browser; see [Changes since your last visit](#changes-since-your-last-visit).
 
 The screenshots below are from the site running with Scratcht's data.
 
@@ -198,3 +200,32 @@ The line in the page header says what happened, in plain words:
 - Next to it, the existing data age and the "files not ok" notice are drawn again from the new `manifest.json`, so they are current after every refresh.
 - If the site server stops: `Auto-refresh paused: the site server is not reachable`. Start the site again and reload the page.
 - With no characters yet, or no data for the selected character, the page reloads into the full view as soon as data appears. A missing `spells.json` shows "Spells have not been captured yet." and fills in when the file arrives.
+
+## Changes since your last visit
+
+The site can list what has changed in a character's data since you last looked at that character in this browser.
+
+**The first visit**
+
+The first time this browser opens a character, the site only saves a snapshot of the current data. It does not show a changes panel, a badge or a Mark as seen button. That snapshot is the baseline later visits are compared against.
+
+**When the panel appears**
+
+The panel, its header badge and the Mark as seen button appear once CharacterInfo has written new data that differs from that snapshot. On a character page the panel sits under the header. The badge in the header is a link to the panel, and it says how many changes were found. The Characters page shows a combined panel for every character that has changes, and a gold badge on that character's card.
+
+The list is a data comparison only. It covers jobs (main and support, and other job levels when both snapshots have them), item level, nation rank, spells, trusts, gil and other currencies (gil first), bag item totals, key items, skills, weapon skills, merits and job points. It does not cover equipment, missions, quests, travel or vitals. Ids that have disappeared are listed as "no longer listed". Long groups show the first 25 entries and a count of the rest.
+
+The sentence at the top of the panel tells you which snapshot is being compared, and that a page refresh does not change that snapshot until you mark these as seen.
+
+![The changes panel on the Stats page, from the bundled example character, after some of its files were updated. The header badge, the list of changes, and the Mark as seen and Hide for now buttons are visible.](images/changes-since-last-visit.png)
+
+**Mark as seen and Hide for now**
+
+- **Mark as seen** saves the current data as the new baseline and closes the panel. Later visits are compared against that new snapshot.
+- **Hide for now** hides the panel and the badge for this view only. The baseline is not changed, so the panel comes back the next time you open the page.
+
+**Auto-refresh and this browser**
+
+Auto-refresh reloads the page when CharacterInfo writes new data, but it does not move the baseline. New differences keep appearing in the panel until you mark them as seen.
+
+Snapshots live in this browser only (`localStorage`). Another browser, or a different device, starts fresh: its first visit only saves a snapshot and shows nothing.
