@@ -127,7 +127,7 @@ The Situations tab also shows each situation's AoE **pull risk** (community prac
 
 ## Missions
 
-From `missions.json` and `quests.json` (packet 0x056; names come with the data).
+From `missions.json` and `quests.json` (packet 0x056; names come with the data). The addon's names come from the game's own files, so they match the in-game wording; see [[Addon-Configuration]].
 
 - Missions: one tab per `completed[]` storyline (including empty ones such as Bastok and Windurst), plus **Current only** for lines where the file only has the current mission (earlier missions are implied, never listed or guessed). Join is by `chapterKey` when present, with suffix-stripping of `storylineKey` only as a fallback for older files.
 - Quests: one tab per log with entries.

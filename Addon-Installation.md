@@ -1,6 +1,6 @@
 # Addon installation
 
-CharacterInfo is a Windower 4 addon that writes one character's data as JSON files for the FFXI Character Info site. Version **0.2.0**, data format "CharacterInfo data spec v0.2" (`schemaVersion "0.2"`). Commands: `//ci` (long form `//characterinfo`).
+CharacterInfo is a Windower 4 addon that writes one character's data as JSON files for the FFXI Character Info site. Version **0.2.1**, data format "CharacterInfo data spec v0.2" (`schemaVersion "0.2"`). Commands: `//ci` (long form `//characterinfo`).
 
 Third-party addons are not made or supported by the game's publisher.
 

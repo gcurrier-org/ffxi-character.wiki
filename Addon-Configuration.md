@@ -96,7 +96,9 @@ Boolean values accept `on`, `true` or `1` (and anything else is treated as off).
 
 ## Quest and mission names
 
-Quest and mission names in `ci_names.lua` are derived from LandSandBoat (GPL-3.0). Corrections in `ci_name_overrides.lua` are included; that file's header credits FFXIclopedia, BG-Wiki and LandSandBoat. Ids with no name stay `name: null` and the site shows them as "Quest #id" or "Mission #id".
+Quest and mission names come from the game's own files. The table in `ci_names.lua` is generated from the title tables (`d_msg` DAT files) of a retail FFXI client, so the names use the same wording as the in-game Missions and Quests windows, including apostrophes. The addon does not read your game files while it runs: it loads the finished table. The table was made with the extractor tool in the repository (`tools\datnames`), and you can rebuild it from your own install (see below).
+
+`ci_name_overrides.lua` keeps only what the game files do not settle on their own: the nation rank-2 branch titles that the client repeats, and the move of the Adoulin-block quests that the client lists under Other Areas. Campaign mission names, and id 0 of the TVR missions, are held back as unverified, because nothing confirms that the values the game sends match the client's table ids for them; they stay unnamed until that is checked. Ids with no name stay `name: null` and the site shows them as "Quest #id" or "Mission #id".
 
 If you add your own `data\name_overrides.lua`, it wins over both bundled files. Format:
 
@@ -110,6 +112,26 @@ return {
 ```
 
 Precedence: `data/name_overrides.lua` (yours, optional) > `ci_name_overrides.lua` (bundled) > `ci_names.lua`.
+
+### Rebuilding the names after a game update
+
+The names only change when the game's DAT files change. After a client update you can regenerate the table from your own install. The extractor opens the game files read-only and writes only into the folder you give it. It needs Python 3.9 or newer and nothing else. From a checkout of the repository:
+
+```
+cd tools\datnames
+py extract.py --ffxi "<your FINAL FANTASY XI folder>" --out out ^
+   --compare-names ..\..\characterinfo\ci_names.lua --compare-overrides ..\..\characterinfo\ci_name_overrides.lua
+```
+
+1. Open `out\REPORT.md`. It lists every name that differs from the current table, what was filled in, and what was held back.
+2. If it looks right, copy `out\ci_names.lua` over `characterinfo\ci_names.lua`. Look at `out\ci_name_overrides.candidate.lua` only if you want to change the overrides.
+3. Copy the changed file into `Windower4\addons\characterinfo\`, run `//lua reload characterinfo` in game, and zone once so missions and quests are written with the new names.
+
+The repository contains the tool and its notes only. It has no game files and no extracted dumps, and you should keep any copies of your DAT files out of it. See `tools\datnames\README.md` for the details and the tool's credits.
+
+## Spell and trust lists
+
+When it writes `spells.json` or `trusts.json`, the addon looks at the ids already on disk. If the new list is empty, or smaller than the old one by more than 10% and by more than 2 ids, it does not overwrite the file. That protects a full list from a partial `get_spells()` answer at login or zone-in. A small drop (2 ids, or no more than 10%) is still written.
 
 ## Missions and quests after a late load
 
