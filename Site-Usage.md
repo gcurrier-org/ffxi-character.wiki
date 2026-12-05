@@ -4,7 +4,7 @@
 
 If the addon is already loaded and you are already logged in, a write does not happen by itself. Run `//ci update`, or zone once, or `//lua r`, then start (or refresh) the site. A fresh login also writes after a short delay.
 
-**CharacterInfo sync.** Before the server starts, the start script compares Windower's copy of the CharacterInfo addon with the one that came with the site, and copies the addon files over if they differ. It prints one line: `CharacterInfo up to date (<version>)`, or `CharacterInfo updated to <version>. If you're in game, run //lua reload characterinfo.`, or a plain note that it skipped (for example, that the Windower addons folder was not found). The site starts either way. How it finds Windower, and what it never touches, is in [[Addon-Installation]].
+**CharacterInfo sync.** Before the server starts, the start script compares Windower's copy of the CharacterInfo addon with the one that came with the site, and copies the addon files over if they differ. It prints one line: `CharacterInfo up to date (<version>)`, or `CharacterInfo updated to <version>. If you're in game, run //lua reload characterinfo.`, or a plain note that it skipped (for example, that the Windower addons folder was not found). The site starts either way. How it finds Windower, and what it never touches, is in [[Addon-Installation]]. The site shows the new addon version only once the addon has been reloaded in game and a new capture has run (`//ci update`, or the next login or zone change).
 
 **Stop:** close the window or press Ctrl+C in it.
 

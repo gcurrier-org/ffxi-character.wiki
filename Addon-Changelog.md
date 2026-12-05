@@ -2,6 +2,14 @@
 
 CharacterInfo versions, newest first. Install and upgrade steps: [[Addon-Installation]] and [[Updating]].
 
+## 0.2.3
+
+- **Waiting for the game's answer.** `//ci update` now waits until the stats and currency answers have arrived (at most `request_timeout_seconds`, default 6) instead of a fixed 2 seconds. Slow answers no longer trigger a warning.
+- **Plain wording when there is no answer.** The old `not fully updated - currencies: no reply from server (last known values used)` is replaced by `currencies: kept values from 4 Dec 23:39 (no reply this time)`. The date is when the kept values were last received. See [[Addon-Configuration#when-the-game-does-not-answer]].
+- **`stale` in the manifest.** A `currencies` or `profile_stats` section whose request was not answered is written with status `stale` (not `ok`), and `currencies.json` `updatedAt` is the last-received time. It becomes `ok` again when the answer arrives.
+- **Capture times.** Packets taken from Windower's last-received list when the addon loads keep their saved capture time when the bytes are unchanged.
+- New setting `request_timeout_seconds`. `request_wait_seconds` now applies to automatic updates only.
+
 ## 0.2.2
 
 - **Completed missions for every storyline.** Chains of Promathia, A Crystalline Prophecy, A Moogle Kupo d'Etat, A Shantotto Ascension, Seekers of Adoulin and Rhapsodies of Vana'diel now get `completed[]` entries in `missions.json`, worked out from the current mission in the game's own story order (`source: "derived-from-current"`). Entries from the game's completed lists are marked `source: "packet-0x056"`. Bastok and Windurst stay empty when the game's list is empty. See [[Addon-Configuration#completed-missions]].
