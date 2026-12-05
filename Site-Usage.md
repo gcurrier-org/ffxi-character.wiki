@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.7.6).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.7.8).
 
 Pages refresh themselves when the addon writes new data; see [Auto-refresh](#auto-refresh).
 
@@ -85,11 +85,20 @@ One tab per bag (used / max, sortable and filterable tables, "last seen" for Mog
 
 ## Trusts
 
-Tabs are the Trust Guide roles (learned trusts only), plus **Not learned** (names only). Search and a situation filter sit above the tabs. Lineup suggestions for a chosen situation use the weights described in [[Scoring-Weights]]. Guide notes are marked unconfirmed until sourced.
+Tabs are the Trust Guide roles (learned trusts only), plus **Not learned** (names only). Search and a situation filter sit above the tabs. Lineup suggestions for a chosen situation use the weights described in [[Scoring-Weights]].
 
-![Learned tank trusts, with guide notes.](images/trusts-roles.png)
+Every trust in the game has notes, so every learned trust gets a card (the Ark Angels and other trusts outside the Trust Guide included). Each card links the pages it was read from (FFXIclopedia first, then BG-Wiki) and the date they were read.
+
+- **Trust Guide trusts** keep the guide's notes, checked line by line against the wikis.
+- **Other trusts** have notes compiled only from the wiki pages' own lines (spells, abilities, weapon skills, traits). Nothing is filled in.
+- **Unconfirmed.** When no source states something, the card says so in an **Unconfirmed** list with the reason (for example, no role). Lines a wiki itself marks *(unverified)* keep that mark and are listed there too.
+- **Role unconfirmed.** A learned trust whose role no source states is filed under this tab (only shown when there is one). **No notes** appears only if a learned trust has no notes at all.
+
+![Learned tank trusts: Trust Guide notes (Mnejing) and notes compiled from the wiki pages (Rahal).](images/trusts-roles.png)
 
 ![Trusts not yet learned, names only.](images/trusts-not-learned.png)
+
+![A trust whose role no source states, filed under Role unconfirmed, with the Unconfirmed list and its reasons.](images/trusts-role-unconfirmed.png)
 
 ### Lineups
 

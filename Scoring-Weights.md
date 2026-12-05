@@ -7,7 +7,7 @@ The Trusts page ranks suggested parties from the files in `web\ref\lineups\`. Th
 | File | Contents |
 |---|---|
 | `situations.json` | Content where trusts are allowed: party template, threat profile, `traits_that_matter` and `need_weights`. Also an `excluded` list and `other_allowed_not_modeled`. |
-| `trust_features.json` | One record per learned trust: role, job/subjob, `character_id`, `unity_concord`, tags, self-only buffs, weapon skills, and hard rules. |
+| `trust_features.json` | One record per trust (every Trust spell; lineups use only the character's learned trusts): role, job/subjob, `character_id`, `unity_concord`, tags, self-only buffs, weapon skills, and hard rules. |
 | `tags.json` | The controlled tag vocabulary, plus `needs`, which groups tags into party functions. |
 | `job_profiles.json` | All 22 jobs at Lv99: `covers` (full/partial), `gaps`, `mp_user`, ability tags and sources. |
 | `synergy_pairs.json` | Documented trust-trust pairs, trust + tag pairs, and trust + player-job reactions. Each has a basis (`sourced` or `community_practice`) and a URL. |
@@ -137,4 +137,4 @@ The search is a heuristic and does not guarantee the global optimum.
 - `player_observation`: seen in play, not documented (Ulmia's Ballad at about 50% MP). Always shown as such.
 - `confirmed: false`: not verified (for example the NM camp and dungeon link camp situations, which rest on the general open-field rule only).
 
-The documented synergy pairs themselves live in `synergy_pairs.json` (19 sourced, 5 community practice at the time this was written).
+The documented synergy pairs themselves live in `synergy_pairs.json` (36 sourced, 5 community practice as of site 0.7.8, which added the documented pairs for trusts outside the Trust Guide, such as the Ark Angels and the Serpent Generals).
