@@ -29,6 +29,7 @@ Path rules are the same as in [[Configuration]]: the config file is `--config`, 
 ```
 site/            the web app: server/server.py (Starlette + uvicorn), web/ (pages), tools/ (developer scripts, not in the release zip), start-site.bat
 characterinfo/   the CharacterInfo Windower 4 addon (Lua). The release zip places a copy at addon/characterinfo/
+tools/           developer tools, not in the release zip: tools/datnames rebuilds the addon's quest and mission names from your own game files (see [[Addon-Configuration]])
 packaging/       PyInstaller spec, hash-pinned requirements, license collector, release assembler, checksums
 .github/         release workflow (Windows x64 build, optional SignPath signing, draft GitHub Release)
 docs/            user documentation in the repository (the guides themselves live on this wiki)
