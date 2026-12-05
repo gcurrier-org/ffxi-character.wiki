@@ -27,7 +27,8 @@ Some settings have Lua defaults but may not appear in your `settings.xml` until 
 | `pretty_print` | `true` | 2-space indented JSON. Off writes compact JSON. |
 | `allow_packet_requests` | `true` | Lets the addon send the same info requests the client sends when you open the status and currency menus: outgoing 0x061, 0x10F and 0x115. Nothing else is ever sent. |
 | `currency_request_minutes` | `30` | Throttle for the zone-change currency request. `0` means never request currencies on zone change. |
-| `request_wait_seconds` | `2` | After `//ci update` (or a login capture) requests packets, wait this long before writing. |
+| `request_wait_seconds` | `2` | Automatic updates (login capture, job change): after the stats and currency requests, wait this long before writing. |
+| `request_timeout_seconds` | `6` | `//ci update`: the longest it waits for the game's answer to the stats and currency requests. It writes as soon as the answers are in, so a normal update does not take longer. See [When the game does not answer](#when-the-game-does-not-answer). |
 | `announce_auto_updates` | `false` | When true, automatic updates (login, zone, job change) print the same single summary line as a manual update. Off is silent. |
 | `import_fullstatdump_cache` | `true` | At login, fill missing mission/quest parts from `addons\fullstatdump\data\<Name>_056_cache.lua` (read-only). Parts received live always win. `//ci status` says how many parts came from there. |
 | `capture_minutes` | `30` | `//ci capture` turns itself off after this many minutes. |
@@ -82,7 +83,7 @@ Boolean values accept `on`, `true` or `1` (and anything else is treated as off).
 | Command | What it does |
 |---|---|
 | `//ci` / `//ci help` | Command list |
-| `//ci update` | Write the current character now (`trigger:"manual"`). Requests stats/currencies first when allowed, waits `request_wait_seconds`, then prints one summary line. Aliases for sections include `stats`, `jp`, `ki`, `ws`. You can also pass `all`, one or more section names, or `bags [bagKey]`. |
+| `//ci update` | Write the current character now (`trigger:"manual"`). Requests stats/currencies first when allowed, waits for the game's answer (at most `request_timeout_seconds`), then prints one summary line. If the game did not answer, a second plain line says which values were kept and from when. Aliases for sections include `stats`, `jp`, `ki`, `ws`. You can also pass `all`, one or more section names, or `bags [bagKey]`. |
 | `//ci status` | Capture health per section, and learned travel counts |
 | `//ci auto [zone\|login\|jobchange] [on\|off]` | Show or toggle the auto-update switches |
 | `//ci set …` / `//ci settings` | Change or list settings (saved to `data/settings.xml`) |
@@ -146,6 +147,19 @@ Chains of Promathia, A Crystalline Prophecy, A Moogle Kupo d'Etat, A Shantotto A
 - The Voracious Resurgence is written as `source: "not_captured"` with a `note` while it is in progress, because its value is not proven to match the game's table ids.
 
 Sources: XiPackets `world/server/0x0056` (the client shows completed missions from these values), Windower `libs/packets/fields.lua` 0x056, and LandSandBoat's mission enums, which use the same ids and order.
+
+## When the game does not answer
+
+`//ci update` (and the login capture) send the same two requests the client sends when you open the status and currency menus (outgoing 0x061, 0x10F and 0x115, see `allow_packet_requests`). The game normally answers within a second (packets 0x061, 0x113 and 0x118). Since 0.2.3:
+
+- `//ci update` waits until both the stats answer and both currency answers have arrived, for at most `request_timeout_seconds` (default 6). A slow answer no longer produces a warning.
+- If an answer still has not arrived, the files are written with the values the addon already holds, and one calm line says so: `currencies: kept values from 4 Dec 23:39 (no reply this time)`. The date is when those values were last received. With nothing stored it says `no earlier values`.
+- That section is marked `stale` in `manifest.json` (only `currencies` and `profile_stats` can be), and `currencies.json` carries the last-received time as `updatedAt` instead of the time of the write. The site already shows `stale` as a notice. When an answer arrives later, the section is rewritten as `ok` by itself.
+- Kept values are often still the current ones. The line only means this update could not confirm them.
+- Packets the addon copies from Windower's last-received list when it loads keep their original capture time when the bytes are the same as the ones already saved, so old values are not re-dated.
+- `//ci status` shows the same wording for a stale section.
+
+If the answer never comes, run `//ci update currencies` again later, or open the Currencies menu in game once. To see what is sent and received, set `debug` to true and read `data\trace.log`.
 
 ## Visited zones
 
