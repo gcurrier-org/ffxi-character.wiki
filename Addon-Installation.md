@@ -1,6 +1,6 @@
 # Addon installation
 
-CharacterInfo is a Windower 4 addon that writes one character's data as JSON files for the FFXI Character Info site. Version **0.2.1**, data format "CharacterInfo data spec v0.2" (`schemaVersion "0.2"`). Commands: `//ci` (long form `//characterinfo`).
+CharacterInfo is a Windower 4 addon that writes one character's data as JSON files for the FFXI Character Info site. Version **0.2.2**, data format "CharacterInfo data spec v0.2" (`schemaVersion "0.2"`). Commands: `//ci` (long form `//characterinfo`).
 
 Third-party addons are not made or supported by the game's publisher.
 
@@ -54,4 +54,4 @@ Private caches, which the site never reads, live under the addon's `data\_cache\
 
 ## Upgrading the addon
 
-With the automatic sync above, starting the new site is enough: the start script copies the new addon files into Windower and tells you to run `//lua reload characterinfo` if you are in game. You can still do it by hand: unload the addon, replace `<Windower>\addons\characterinfo\` with the new copy from the zip, keep the existing `data\` folder if you have changed settings, and load it again. Details are in [[Updating]].
+With the automatic sync above, starting the new site is enough: the start script copies the new addon files into Windower and tells you to run `//lua reload characterinfo` if you are in game. You can still do it by hand: unload the addon, replace `<Windower>\addons\characterinfo\` with the new copy from the zip, keep the existing `data\` folder if you have changed settings, and load it again. Details are in [[Updating]]. What changed in each version: [[Addon-Changelog]].
