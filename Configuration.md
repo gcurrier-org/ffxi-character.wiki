@@ -17,9 +17,15 @@ The site reads `site\server\config.json` if it exists, otherwise `site\server\co
 | `allowedNoteExtensions` | `.md` `.txt` `.pdf` `.png` `.jpg` `.jpeg` `.gif` `.webp` | Note types the Notes page accepts. |
 | `checkMagicBytes` | `true` | Uploads must really be the type their extension says. |
 | `travelRefDir` | unset | Optional other folder for travel reference data. When unset, the site uses `<webRoot>\ref\travel`. |
+| `campaignTicker` | `true` | Show the [campaign bar](Site-Usage#campaign-ticker) and let the server fetch the public campaign list. `false` hides the bar and stops all internet requests. |
+| `campaignRegion` | `eu` | `eu` or `us`: which PlayOnline feed to read (European times in GMT/BST, or North American times in PST/PDT). Other values are treated as `eu`. |
+| `campaignRefreshMinutes` | `60` | How often the server fetches (15 to 1440). A failed fetch is tried again after 10 minutes. Not in `config.default.json`; add it to `config.json` to change it. |
+| `campaignCacheFile` | unset | Optional other path for the saved list. When unset, the site uses `campaigns-cache.json` in the log folder. |
 | `logDir` | unset | Optional other folder for `site-requests.log`. When unset, the site uses `<webRoot>\..\logs` (that is, `site\logs`). |
 
-`config.default.json` does not include `travelRefDir` or `logDir`; omit them unless you need to override the paths.
+`config.default.json` does not include `travelRefDir`, `logDir`, `campaignRefreshMinutes` or `campaignCacheFile`; omit them unless you need to override them.
+
+The campaign bar is the only thing the site fetches from the internet: one small request about once an hour to `www.playonline.com`, nothing about you or your characters sent. With `campaignTicker` set to `false` the site makes no internet request.
 
 ## Command-line options
 
