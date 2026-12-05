@@ -35,6 +35,15 @@ Environment variables: `FFXI_SITE_PORT`, `FFXI_SITE_CONFIG`. The config path is 
 
 Arguments given to `start-site.bat` or `start-site.ps1` are passed on to the exe.
 
+The start scripts also read two settings for the addon sync that runs before the server starts (see [[Addon-Installation]]). Neither is a site setting; the exe does not read them:
+
+| Setting | Meaning |
+|---|---|
+| Environment variable `FFXI_CHARACTERINFO_DIR` | Full path of the installed `characterinfo` folder in Windower. Wins over the file below. |
+| `characterinfo-path.txt` next to `start-site.bat` | The same path on its first line that is not empty and does not start with `#`. |
+
+With neither, the sync uses `Windower4\addons\characterinfo` next to the `FFXI-Character` folder.
+
 ## Logs
 
 `site\logs\site-requests.log` records start-ups, refused requests (403 and 409, with the reason, method, path, and the Origin, Host and Referer headers) and server errors. It never records cookies, passwords or file contents. It is capped at about 1 MB × 3 files (`site-requests.log`, `.1` and `.2`) and rotates by itself. The zip ships an empty `logs\` directory and no log files.

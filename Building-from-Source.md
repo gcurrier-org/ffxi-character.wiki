@@ -14,7 +14,7 @@ site\.venv\Scripts\python -m pip install -r site\server\requirements.txt
 site\start-site.bat --data-root <live-FFXI-Character-folder>
 ```
 
-In a checkout, `start-site.bat` runs `ffxi-character-info.exe` if present, otherwise `site\.venv\Scripts\python server\server.py`. The release zip ships a launcher that only runs the exe. A checkout's default `dataRoot` is the repository root, which has no `characters.json`; pass `--data-root` (the live `FFXI-Character` folder, or `site\tests\fixtures\data` for the synthetic Testchar) or set `dataRoot` in a config.
+In a checkout, `start-site.bat` runs `ffxi-character-info.exe` if present, otherwise `site\.venv\Scripts\python server\server.py`. The release zip ships a launcher that only runs the exe. Both kinds run `packaging\sync-characterinfo.ps1` first (see [[Addon-Installation]]). A checkout's default `dataRoot` is the repository root, which has no `characters.json`; pass `--data-root` (the live `FFXI-Character` folder, or `site\tests\fixtures\data` for the synthetic Testchar) or set `dataRoot` in a config.
 
 You can also start the server directly:
 
@@ -30,7 +30,7 @@ Path rules are the same as in [[Configuration]]: the config file is `--config`, 
 site/            the web app: server/server.py (Starlette + uvicorn), web/ (pages), tools/ (developer scripts, not in the release zip), start-site.bat
 characterinfo/   the CharacterInfo Windower 4 addon (Lua). The release zip places a copy at addon/characterinfo/
 tools/           developer tools, not in the release zip: tools/datnames rebuilds the addon's quest and mission names from your own game files (see [[Addon-Configuration]])
-packaging/       PyInstaller spec, hash-pinned requirements, license collector, release assembler, checksums
+packaging/       PyInstaller spec, hash-pinned requirements, license collector, release assembler, checksums, release start scripts, and sync-characterinfo.ps1 (the addon sync the start scripts run first)
 .github/         release workflow (Windows x64 build, optional SignPath signing, draft GitHub Release)
 docs/            user documentation in the repository (the guides themselves live on this wiki)
 ```
@@ -39,7 +39,7 @@ docs/            user documentation in the repository (the guides themselves liv
 
 ## What the release zip includes
 
-Included: the exe and `_internal\`, `web\` (including `web\ref\lineups\weights.json` and the lineup JSON the site reads), `server\config.default.json`, a user `start-site.bat` that only runs the exe, an empty `logs\` directory, optional `examples\` (fictional Testchar data as a format reference or demo), `docs\`, licences (`LICENSE.txt`, `NOTICE.txt`, `licenses\`), `BUILDINFO.txt`, `SHA256SUMS.txt`, and `addon\characterinfo\` taken from the repository's `characterinfo\` folder, including `data\settings.xml` and `ci_name_overrides.lua`.
+Included: the exe and `_internal\`, `web\` (including `web\ref\lineups\weights.json` and the lineup JSON the site reads), `server\config.default.json`, user `start-site.bat` and `start-site.ps1` that run the exe (after `sync-characterinfo.ps1`, also in the zip root, has updated the Windower copy of the addon), an empty `logs\` directory, optional `examples\` (fictional Testchar data as a format reference or demo), `docs\`, licences (`LICENSE.txt`, `NOTICE.txt`, `licenses\`), `BUILDINFO.txt`, `SHA256SUMS.txt`, and `addon\characterinfo\` taken from the repository's `characterinfo\` folder, including `data\settings.xml` and `ci_name_overrides.lua`.
 
 Not included: `site\tools\`, the lineup builder and validation files under `web\ref\lineups\`, `server\server.py`, `server\requirements.txt`, `server\config.json` (so an upgrade does not replace yours), `.venv`, `__pycache__`, `*.pyc`, `*.log`, `*.part`, and `site\tests`.
 
