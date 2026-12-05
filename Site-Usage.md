@@ -25,7 +25,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters and Notes pages have no tabs. The footer shows the site version (currently 0.7.2).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters and Notes pages have no tabs. The footer shows the site version (currently 0.7.3).
 
 Pages refresh themselves when the addon writes new data; see [Auto-refresh](#auto-refresh).
 
