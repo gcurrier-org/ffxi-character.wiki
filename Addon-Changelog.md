@@ -2,6 +2,8 @@
 
 CharacterInfo versions, newest first. Install and upgrade steps: [[Addon-Installation]] and [[Updating]].
 
+After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change). Site versions: [[Site-Changelog]].
+
 ## 0.2.3
 
 - **Waiting for the game's answer.** `//ci update` now waits until the stats and currency answers have arrived (at most `request_timeout_seconds`, default 6) instead of a fixed 2 seconds. Slow answers no longer trigger a warning.
