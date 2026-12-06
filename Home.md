@@ -16,6 +16,7 @@ Fan-made tool. Not affiliated with, endorsed or sponsored by the owner of Final 
 * [[Configuration]] — `config.json` and command-line options
 * [[Troubleshooting]]
 * [[Scoring-Weights]] — how trust lineup suggestions are scored
+* [[Site-Changelog]] and [[Addon-Changelog]] — what changed in each version
 * [[Building-from-Source]] — running or building from a source checkout
 * [[Code-Signing]] and [[Licensing]]
 

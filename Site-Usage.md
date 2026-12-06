@@ -29,7 +29,7 @@ Data that the addon has not captured yet is shown as "not captured yet" or "unkn
 
 Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.7.8).
 
-Pages refresh themselves when the addon writes new data; see [Auto-refresh](#auto-refresh).
+Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
 The [Changes](#changes) tab lists what changed in a character's data since you last looked at it in this browser.
 
@@ -207,29 +207,52 @@ The bar is information only; it makes no suggestion about what to do with in-gam
 
 ## Auto-refresh
 
-A page reloads itself when the selected character's data files change, so you do not have to press F5 after a `//ci update`, a zone or a job change.
+A page updates itself when the selected character's data files change, so you do not have to press F5 after a `//ci update`, a zone or a job change. Since site 0.7.9 it updates **in place**: the page is never reloaded for new data, and only the parts drawn from files whose content changed are redrawn.
 
 **What triggers it**
 
-- The site checks a version for the selected character every 3 seconds. The check is a small request that answers "not modified" when nothing changed. The page reloads only when the version differs from the one it was drawn from. It never reloads on a timer alone.
+- The site checks a version for the selected character every 3 seconds. The check is a small request that answers "not modified" when nothing changed. The page updates only when the version differs from the one it was drawn from. It never updates on a timer alone.
 - The version is a hash of the contents of the character's `<Name>-data` files: the section files (`status.json`, `spells.json`, `currencies.json` and so on), `manifest.json` and the files in `bags\`. A file that is rewritten with the same contents, or only touched, does not change it.
-- The version moves only after the files have stayed unchanged for a short settle time (1.5 seconds by default, `refreshSettleSeconds` in [[Configuration]]). The addon writes a whole update as a burst of files, with `manifest.json` written near the end of each burst. Because the site waits for quiet, it does not depend on the order of the writes and never reloads on a half-written update. The addon's temporary `.tmp` and `.old` files are not part of the version.
-- The Characters page watches `characters.json` instead. Another character's data, and anything in `notes\`, does not reload the page.
-- The Notes and Scoring pages never reload by themselves: Notes has its own upload flow, and Scoring may hold weights you have not saved.
+- The version moves only after the files have stayed unchanged for a short settle time (1.5 seconds by default, `refreshSettleSeconds` in [[Configuration]]). The addon writes a whole update as a burst of files, with `manifest.json` written near the end of each burst. Because the site waits for quiet, it does not depend on the order of the writes and never draws a half-written update. The addon's temporary `.tmp` and `.old` files are not part of the version.
+- The Characters page watches `characters.json` instead. Another character's data, and anything in `notes\`, does not touch the page.
+- The Notes and Scoring pages never update by themselves: Notes has its own upload flow, and Scoring may hold weights you have not saved.
 - Polling pauses while the browser tab is hidden and checks again when you return to it.
+
+**What is redrawn**
+
+When the version moves, the page reads again only the files it shows and compares them with what it was drawn from. A file whose content did not change is left alone, and so is everything drawn from it.
+
+| Page | What a new file redraws |
+|---|---|
+| Trusts | A new `trusts.json` redraws the trust lists, counts and the figures above them; the search box and Situation pick are not touched. A new `status.json` matters only to **Lineups**, and only when your job levels in it changed: the lineups are rescored in place. A zone change alone redraws nothing. |
+| Travel | The **Route** tab is never rebuilt: From, To and the option ticks stay as you set them. From follows your current zone only while it still shows the zone it was given (not once you picked one yourself). A trip you already worked out is worked out again with the new data and redrawn only if the answer changed (a note under the pickers says so). Home Points, Survival Guides, Waypoints, Maws and Other travel data are redrawn only when what they show changed. |
+| Stats | Only the tabs drawn from a changed file: a new `currencies.json` redraws Currencies, a new `spells.json` redraws Spells, and so on. |
+| Inventories | Only the bags whose file changed (and the totals column where a total moved). The search box above the tabs keeps its text and shows the new results. |
+| Missions, Characters, Changes | The page body is drawn again, still without a reload and with the things listed under What stays kept. After **Mark as seen** or **Hide for now**, the Changes tab stays as you left it. |
+
+A tab you are not looking at is brought up to date when you next open it. A bag appearing, a new role tab on the Trusts page and similar changes in what the page is made of draw the whole page body again, without a reload.
 
 **What stays**
 
-The tab and sub-tab (for example Stats, then Spells, then Black Magic), search and filter boxes, ticked boxes, open details and the scroll position come back after a refresh. On the Trusts page, the Lineups choices you made are remembered as before. A trust swap in a lineup is not kept.
+Your selections (Lineups job, situation, farming mode, Unity tick, trusts marked not available and the swaps you made in a lineup; Route From, To and options), the tab and sub-tab, search and filter boxes with their text, ticked boxes, open details, scroll positions, and the field you are typing in with its cursor position all stay. A pick stays as long as the new data still offers it. A swap in a lineup is kept while that lineup's suggestion is unchanged; when the rescored suggestion is different, the new suggestion is shown.
+
+**It waits while you are busy**
+
+A redraw does not happen under your mouse: it waits while a mouse button is held, while a drop-down list you just opened is still open (up to 20 seconds), and for a moment (1.5 seconds) after your last click, key or pick. Then it runs.
 
 **What the status shows**
 
-The line in the page header says what happened, in plain words:
+The line in the page header says what happened, in plain words (times are your computer's local time):
 
-- After a refresh: `Page refreshed 23:44: new data from the addon` (the time is your computer's local time).
-- Next to it, the existing data age and the "files not ok" notice are drawn again from the new `manifest.json`, so they are current after every refresh.
+- After an update that redrew something: `Updated 23:44: trust lists, lineups`. A tab that will be redrawn when you open it is shown as, for example, `Spells (when opened)`.
+- After new data that changed nothing on the page you are looking at: `Data checked 23:44: nothing on this page changed`.
+- Next to it, the data age and the "files not ok" notice are drawn again from the new `manifest.json`, so they are current after every update.
 - If the site server stops: `Auto-refresh paused: the site server is not reachable`. Start the site again and reload the page.
-- With no characters yet, or no data for the selected character, the page reloads into the full view as soon as data appears. A missing `spells.json` shows "Spells have not been captured yet." and fills in when the file arrives.
+- With no characters yet, or no data for the selected character, the page fills in as soon as data appears. A missing `spells.json` shows "Spells have not been captured yet." and fills in when the file arrives.
+
+**After an addon update**
+
+The site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change). Until then it shows the version recorded by the last capture.
 
 ## Changes
 
@@ -262,6 +285,6 @@ The sentence at the top of the panel tells you which snapshot is being compared,
 
 **Auto-refresh and this browser**
 
-Auto-refresh reloads the page when CharacterInfo writes new data, but it does not move the baseline. New differences keep appearing in the tab until you mark them as seen.
+Auto-refresh updates the page when CharacterInfo writes new data (without a reload), but it does not move the baseline. New differences keep appearing in the tab until you mark them as seen.
 
 Snapshots live in this browser only (`localStorage`). Another browser, or a different device, starts fresh: its first visit only saves a snapshot and shows nothing.

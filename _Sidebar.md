@@ -9,6 +9,7 @@
 * [[Characters-and-Data-Folders]]
 * [[Configuration]]
 * [[Scoring-Weights]]
+* [[Site-Changelog]]
 
 **The addon**
 * [[Addon-Installation]]
