@@ -4,6 +4,17 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 0.8.3
+
+- **Ingredient tree.** Every ingredient that has its own recipe opens into it, up to 6 levels deep; a recipe already being made further up is not expanded again. Each line shows what you hold, and each sub-recipe its craft, level, tier for your skill and what one synth makes. An ingredient with several recipes offers them in a menu, and the tree and shopping list follow your pick. See [[Site-Usage#recipes]].
+- **Shopping list.** Enter a number of synths and get what to buy or gather after your bags, crystals included (a cluster counts as 12). *Whole tree* crafts the sub-recipes too, rounding each up by what one synth makes; bag items are counted once over the whole list.
+- **Where to get the materials.** NPC vendors and guild shops (with their shop price as plain data), gathering points (harvesting, excavation, logging, mining, chocobo digging, Mog Garden), fishing and monster drops for every ingredient and crystal. BG-Wiki entries are shown as confirmed and credited with their page revision; entries only LandSandBoat has are grouped under *LandSandBoat (private-server emulator data)* and marked unconfirmed.
+- **Key items.** A recipe that needs a crafting key item says whether you have it, from `key_items.json` (or that key items are not captured yet); a key item only LandSandBoat gives is marked unconfirmed.
+- **HQ results** HQ1–HQ3 with quantities, cross-checked between LandSandBoat and BG-Wiki (tiers BG-Wiki does not list are unconfirmed), with the HQ item's stats when it is equipment.
+- **Desynthesis.** Results that can be desynthesized carry a badge, and the recipe lists the desynthesis results; results only LandSandBoat gives are unconfirmed, and success and HQ rates are not in the sources, so none are shown.
+- Next to `//craft make`: "Requires the Windower Craft addon." The delay note stays.
+- Everything is in `web\ref\ref.db` (now about 11 MB); the page still looks nothing up online. No auction-house data and no price advice.
+
 ## 0.8.2
 
 - **Tolerance tiers on the Recipes page.** Each craft line gets a tier from d = recipe level − your skill (without image support): Easy (−11 or lower), Capped skill-up (−10 to 0), Skill-up range (+1 to +5), Risky (+6 to +9), Too far (+10 to +27) and Can't attempt (+28 or more), with what each means for skill-ups. Skill-ups stop when your skill is more than 10 above the recipe (official, May 2015). See [[Site-Usage#recipes]].
