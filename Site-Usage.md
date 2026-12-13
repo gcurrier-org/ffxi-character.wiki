@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.8.0).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.8.1).
 
 Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
@@ -90,15 +90,19 @@ Every synthesis recipe the Windower Craft addon knows, with one tab per craft (W
 * **Your skill against the level.** Each craft line shows your skill from `skills.json` beside the recipe's level, for example `Alchemy 7 / needs 4` (marked ok) or `Alchemy 7 / needs 12` (marked skill too low). Until the addon has captured skills, the page says so instead of guessing.
 * **Ingredients.** Repeated ingredients are shown once with a count, beside how many you hold across your bags. The crystal row also counts clusters of the same element (one cluster makes 12 crystals); clusters are not counted for the special crystals that have no cluster.
 * **Copy the craft command.** `//craft make "<name>"` with a Copy button for the Craft addon. The line under it says `Copied: …`, or that the copy failed and the command can be selected by hand.
+* **Grouped by level** (the default view, since 0.8.1). Each craft tab lists its recipes by level, lowest first, with a small header per level showing how many recipes it holds; names are A–Z inside each group. Multi-Discipline groups a recipe by its highest craft level (Smithing 89 + Clothcraft 38 sits under Level 89). Special, and any recipe whose level is unconfirmed, are in an **Unconfirmed level** group at the end. The tab filter and the search work in this view too; a level with nothing left after filtering is hidden.
 * **Search** above the tabs looks through every recipe's name, ingredients and crystal, and marks what matched. A result opens its tab with the recipe picked.
-* **Crystal** narrows every tab to one crystal. **Sort** by name or by level (unconfirmed levels last). **Craftable now** (off by default) keeps only recipes your skills and bags cover.
+* **Crystal** narrows every tab to one crystal. **Sort** offers *Grouped by level* (default), *Name A–Z* as one flat list, and *Level, low first* or *high first* (unconfirmed levels last). **Craftable now** (off by default) keeps only recipes your skills and bags cover.
+* **Equipment stats** (since 0.8.1). When a recipe makes a weapon or armor, its details show the item's level, item level and superior level where it has them, the jobs that can use it ("All jobs" when every job can), its slot, the races ("All races") and, for weapons, the skill, followed by the item's stat text as Windower's res files give it (for example `DMG:6 Delay:231`, or `DEF:47 STR+5 DEX+5 …`). There are no auction-house prices or other online data.
 * **Unconfirmed values.** Craft and level come from LandSandBoat's recipe table. Where it does not settle a recipe, the craft and level were checked once on FFXIclopedia, BG-Wiki and FFXIAH while the page was built. A level that no source gives as a number (for example `??`, a range like 115–120, or sphere synths, whose skill level BG-Wiki states is unknown) is shown as unconfirmed with the reason. Where sources differ, the recipe says so. Each recipe names its sources.
 
-The page works offline: everything comes from the site's own `ref/recipes.json` and your character files. It updates in place when your skills or bags change.
+The page works offline: recipes and items come from the site's own database, `web\ref\ref.db`, which ships in the release zip and which the site reads through small read-only lookups on 127.0.0.1, and from your character files. It updates in place when your skills or bags change, keeping the recipe you picked and where you had scrolled the list. If the page says the recipe database is missing, see [[Troubleshooting]].
 
-![The Alchemy tab of the example character: the recipe list on the left and Black Ink on the right, with Alchemy 7 / needs 4, the ingredients held and the craft command.](images/recipes-alchemy.png)
+![The Alchemy tab of the example character, grouped by level: the Level 4 group on the left and Black Ink on the right, with Alchemy 7 / needs 4, the ingredients held and the craft command.](images/recipes-alchemy.png)
 
-![A search for distilled water across all recipes, with the matches marked, above the Alchemy tab showing Acid Baselard (Alchemy 7 / needs 62, skill too low).](images/recipes-search.png)
+![A search for distilled water across all recipes, with the matches marked, above the Alchemy tab grouped by level (Level 1 first).](images/recipes-search.png)
+
+![The Smithing tab with Bronze Sword picked: under the craft command, its weapon stats from res (Level 1, the jobs, Main and Sub, all races, Sword skill, DMG:6 Delay:231).](images/recipes-equipment.png)
 
 ## Trusts
 

@@ -4,6 +4,14 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 0.8.1
+
+- **Recipes grouped by level.** Each craft tab now lists its recipes by level, lowest first, with a small header per level and names A–Z inside each group. This is the new default. Multi-Discipline groups by the recipe's highest craft level; Special and every recipe whose level is unconfirmed sit in an "Unconfirmed level" group at the end. The tab filter and the search still work, and empty groups are hidden. The sort menu keeps a flat Name A–Z list and the level orders as alternatives. See [[Site-Usage#recipes]].
+- **Equipment stats.** When a recipe makes a weapon or armor, its details show the item's level, item level (when it has one), jobs, slot, races and, for weapons, the skill, plus the stat text from Windower's res files. All offline; no auction-house or price data.
+- **Recipe database.** Recipes and items now come from a local SQLite file, `web\ref\ref.db`, shipped in the release zip and read through small read-only lookups on 127.0.0.1 (`ref\recipes.json` is gone). The page still works fully offline. If it says the recipe database is missing, extract the zip again.
+- Live updates keep the picked recipe and the list's scroll position.
+- CI: the Ubuntu test run in the release workflow is disabled (no Linux-to-Windows game link planned); checks run on Windows.
+
 ## 0.8.0
 
 - **Recipes page.** A new top-level page lists every synthesis recipe the Windower Craft addon knows: a tab per craft plus Multi-Discipline and Special (sphere synths), the list on the left and the recipe on the right. See [[Site-Usage#recipes]].
