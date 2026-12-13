@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.8.1).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.8.2).
 
 Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
@@ -87,18 +87,41 @@ One tab per bag (used / max, sortable and filterable tables, "last seen" for Mog
 
 Every synthesis recipe the Windower Craft addon knows, with one tab per craft (Woodworking, Smithing, Goldsmithing, Clothcraft, Leathercraft, Bonecraft, Alchemy, Cooking), a Multi-Discipline tab for recipes that need more than one craft, and a Special tab for sphere synths. The recipe list is on the left and the chosen recipe on the right; each side scrolls on its own. A filter above each list narrows that tab.
 
-* **Your skill against the level.** Each craft line shows your skill from `skills.json` beside the recipe's level, for example `Alchemy 7 / needs 4` (marked ok) or `Alchemy 7 / needs 12` (marked skill too low). Until the addon has captured skills, the page says so instead of guessing.
+* **Your skill against the level.** Each craft line shows your skill from `skills.json` beside the recipe's level and the gap, for example `Alchemy 7 / needs 4 (−3)`, with a tier badge. Until the addon has captured skills, the page says so instead of guessing.
+* **Tolerance tiers** (since 0.8.2). The tier comes from d = recipe level − your skill without image support or gear:
+
+  | Tier | d | Success estimate | Skill-ups |
+  |---|---|---|---|
+  | Easy | −11 or lower | 95% | none |
+  | Capped skill-up | −10 to 0 | 95% | at a lower rate |
+  | Skill-up range | +1 to +5 | 95 − 10×d % | possible, also on a break |
+  | Risky | +6 to +9 | 95 − 10×d % | on success only |
+  | Too far | +10 to +27 | about 0% | unlikely |
+  | Can't attempt | +28 or more | — | — |
+
+  Skill-ups stop once your skill is more than 10 above the recipe (the official limit from the May 2015 update). The success figure is an **estimate** from BG-Wiki; for 1–3 levels below the recipe the retail values are unconfirmed (LandSandBoat's server code is gentler: 90/85/80%), and the page says so under the estimate. The list shows each craft's badge in its tier colour and the success estimate.
+* **HQ estimate** (since 0.8.2), from your skill minus the level: below 0 no HQ; 0–10 about 1–3% (HQ1); 11–30 about 5–7% (up to HQ2); 31–50 about 25% (up to HQ3); above 50 about 50% (up to HQ3).
+* **Several crafts** (Multi-Discipline): the break rates add up, the tier is shown per craft, HQ follows the lowest craft, and every craft must be within 27 levels or the recipe is *Can't attempt*.
+* **Image support** (since 0.8.2): *None*, *Regular +1* or *Advanced +3* in the toolbar. It moves only the success and HQ estimates, never the tier or the skill-ups. The choice is remembered per character in the browser.
+* **Rank cap** (since 0.8.2, with CharacterInfo 0.2.4). The header shows each craft's rank (for example `Cooking 10 (Amateur)`). When a craft is at its rank cap, its lines say *Rank cap* instead of a skill-up tier and add "Skill-ups stop at 10 until the rank test (available from 8)". The caps are Amateur 10, Recruit 20, Initiate 30, Novice 40, Apprentice 50, Journeyman 60, Craftsman 70, Artisan 80, Adept 90, Veteran 100, Expert 110. A `skills.json` from addon 0.2.3, or one written before the game sent the rank packet, has no rank: the header then says *rank not captured yet* and no craft counts as capped.
 * **Ingredients.** Repeated ingredients are shown once with a count, beside how many you hold across your bags. The crystal row also counts clusters of the same element (one cluster makes 12 crystals); clusters are not counted for the special crystals that have no cluster.
-* **Copy the craft command.** `//craft make "<name>"` with a Copy button for the Craft addon. The line under it says `Copied: …`, or that the copy failed and the command can be selected by hand.
+* **Copy the craft command.** `//craft make "<name>"` with a Copy button for the Craft addon. The line beside it says `Copied: …`, or that the copy failed and the command can be selected by hand. Under it: "Craft addon waits 24 s between synths by default (minimum 11): //craft delay N. It resets to 24 when the addon reloads." (Craft addon v1.1.3.)
 * **Grouped by level** (the default view, since 0.8.1). Each craft tab lists its recipes by level, lowest first, with a small header per level showing how many recipes it holds; names are A–Z inside each group. Multi-Discipline groups a recipe by its highest craft level (Smithing 89 + Clothcraft 38 sits under Level 89). Special, and any recipe whose level is unconfirmed, are in an **Unconfirmed level** group at the end. The tab filter and the search work in this view too; a level with nothing left after filtering is hidden.
 * **Search** above the tabs looks through every recipe's name, ingredients and crystal, and marks what matched. A result opens its tab with the recipe picked.
-* **Crystal** narrows every tab to one crystal. **Sort** offers *Grouped by level* (default), *Name A–Z* as one flat list, and *Level, low first* or *high first* (unconfirmed levels last). **Craftable now** (off by default) keeps only recipes your skills and bags cover.
+* **Crystal** narrows every tab to one crystal. **Sort** offers *Grouped by level* (default), *Name A–Z* as one flat list, and *Level, low first* or *high first* (unconfirmed levels last). **Have materials** (off by default; it replaces *Craftable now* since 0.8.2) keeps only recipes whose ingredients and crystal are all in your bags, clusters counting as 12; skill does not factor in, the tier shows that. A recipe with everything in your bags carries a *materials* badge in the list.
+* **In skill-up range** (since 0.8.2) turns each craft tab into a skill-up list: recipes from 10 below to 5 above your skill in that craft (any craft on Multi-Discipline), *+1 to +5* first and then *−10 to 0*, with the recipes you have materials for at the top of each. A craft at its rank cap has no skill-up list.
 * **Equipment stats** (since 0.8.1). When a recipe makes a weapon or armor, its details show the item's level, item level and superior level where it has them, the jobs that can use it ("All jobs" when every job can), its slot, the races ("All races") and, for weapons, the skill, followed by the item's stat text as Windower's res files give it (for example `DMG:6 Delay:231`, or `DEF:47 STR+5 DEX+5 …`). There are no auction-house prices or other online data.
 * **Unconfirmed values.** Craft and level come from LandSandBoat's recipe table. Where it does not settle a recipe, the craft and level were checked once on FFXIclopedia, BG-Wiki and FFXIAH while the page was built. A level that no source gives as a number (for example `??`, a range like 115–120, or sphere synths, whose skill level BG-Wiki states is unknown) is shown as unconfirmed with the reason. Where sources differ, the recipe says so. Each recipe names its sources.
 
-The page works offline: recipes and items come from the site's own database, `web\ref\ref.db`, which ships in the release zip and which the site reads through small read-only lookups on 127.0.0.1, and from your character files. It updates in place when your skills or bags change, keeping the recipe you picked and where you had scrolled the list. If the page says the recipe database is missing, see [[Troubleshooting]].
+The page works offline: recipes and items come from the site's own database, `web\ref\ref.db`, which ships in the release zip and which the site reads through small read-only lookups on 127.0.0.1, and from your character files. It updates in place when your skills or bags change, keeping the recipe you picked and where you had scrolled the list. If the page says the recipe database is missing, see [[Troubleshooting]]. Under the tabs, *Tiers, estimates and rank caps: sources* lists where the numbers come from (BG-Wiki, the Square Enix forum, LandSandBoat, BlueGartr, the Craft addon).
 
-![The Alchemy tab of the example character, grouped by level: the Level 4 group on the left and Black Ink on the right, with Alchemy 7 / needs 4, the ingredients held and the craft command.](images/recipes-alchemy.png)
+![The Alchemy tab of the example character, grouped by level: the Level 4 group on the left and Black Ink on the right, marked Capped skill-up with Alchemy 7 / needs 4 (−3), Success ~95% (estimate) and HQ ~1–3% (HQ1), the ingredients held and the craft command.](images/recipes-alchemy.png)
+
+![Muting Potion picked in the Alchemy tab: Skill-up range, Alchemy 7 / needs 8 (+1), Success ~85% (estimate), no HQ, and the note that retail values at 1–3 levels below are unconfirmed.](images/recipes-tiers.png)
+
+![In skill-up range ticked: the Alchemy tab lists the +1 to +5 recipes first; the Cooking tab count is 0 because Cooking is at its rank cap.](images/recipes-skillup.png)
+
+![The Cooking tab of the example character at the Amateur cap: Rank cap, Cooking 10 / needs 1 (−9), "Skill-ups stop at 10 until the rank test (available from 8)", and the Craft addon delay note under the craft command.](images/recipes-rankcap.png)
 
 ![A search for distilled water across all recipes, with the matches marked, above the Alchemy tab grouped by level (Level 1 first).](images/recipes-search.png)
 

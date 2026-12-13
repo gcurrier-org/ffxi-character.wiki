@@ -175,6 +175,10 @@ Since 0.2.2:
 - With no earlier ranks on disk, the job gets `categoriesStatus: "not_received"` and the file is `partial` (`//ci status` says so). Its ranks show 0 but are not real.
 - When the 0x08D packets arrive, `job_points.json` is written again with the real ranks (`categoriesStatus: "ok"`).
 
+## Craft ranks
+
+Since 0.2.4 the addon reads each craft's rank and the "capped" flag (skill-ups stopped until the rank test) from the skills packet the game sends (incoming 0x062; layout from Windower's `packets/fields.lua`). It only listens: it never sends or asks for this packet, and there is no setting for it. The values go into `skills.json` as `rank`, `rankName` and `capped`, with `craftRanks` saying when the packet arrived. Until the packet has been seen the fields are left out, never written as zeros, and the last good values are kept in the addon's cache across reloads. After upgrading, run `//lua reload characterinfo`: on load the addon takes the last 0x062 the client has received this session, if any, and the next capture (`//ci update`, login or zone change) writes the fields. If none has arrived yet, they appear once the game sends one. The Recipes page shows the rank and the rank cap from these fields; see [[Site-Usage#recipes]].
+
 ## Missions and quests after a late load
 
 The client sends the quest and mission log parts (packet 0x056) only when you zone in. An addon loaded later never sees the earlier parts. CharacterInfo therefore keeps every part it has seen in its own cache, and (when `import_fullstatdump_cache` is on) fills parts it never saw from FullStatDump's cache file. Without either, `missions.json` is `partial` and quests are not rewritten until you zone once.
