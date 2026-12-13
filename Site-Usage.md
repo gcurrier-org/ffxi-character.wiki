@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.8.2).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.8.3).
 
 Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
@@ -105,7 +105,13 @@ Every synthesis recipe the Windower Craft addon knows, with one tab per craft (W
 * **Image support** (since 0.8.2): *None*, *Regular +1* or *Advanced +3* in the toolbar. It moves only the success and HQ estimates, never the tier or the skill-ups. The choice is remembered per character in the browser.
 * **Rank cap** (since 0.8.2, with CharacterInfo 0.2.4). The header shows each craft's rank (for example `Cooking 10 (Amateur)`). When a craft is at its rank cap, its lines say *Rank cap* instead of a skill-up tier and add "Skill-ups stop at 10 until the rank test (available from 8)". The caps are Amateur 10, Recruit 20, Initiate 30, Novice 40, Apprentice 50, Journeyman 60, Craftsman 70, Artisan 80, Adept 90, Veteran 100, Expert 110. A `skills.json` from addon 0.2.3, or one written before the game sent the rank packet, has no rank: the header then says *rank not captured yet* and no craft counts as capped.
 * **Ingredients.** Repeated ingredients are shown once with a count, beside how many you hold across your bags. The crystal row also counts clusters of the same element (one cluster makes 12 crystals); clusters are not counted for the special crystals that have no cluster.
-* **Copy the craft command.** `//craft make "<name>"` with a Copy button for the Craft addon. The line beside it says `Copied: …`, or that the copy failed and the command can be selected by hand. Under it: "Craft addon waits 24 s between synths by default (minimum 11): //craft delay N. It resets to 24 when the addon reloads." (Craft addon v1.1.3.)
+* **Copy the craft command.** `//craft make "<name>"` with a Copy button. Beside it: "Requires the Windower Craft addon." The line beside it says `Copied: …`, or that the copy failed and the command can be selected by hand. Under it: "Craft addon waits 24 s between synths by default (minimum 11): //craft delay N. It resets to 24 when the addon reloads." (Craft addon v1.1.3.)
+* **Key items** (since 0.8.3). A recipe that needs a crafting key item (for example Trituration) says *you have it* or *not in your key items*, from `key_items.json`; until the addon has captured key items it says so. A key item only LandSandBoat gives is marked unconfirmed.
+* **HQ results** (since 0.8.3): HQ1, HQ2 and HQ3 with their quantities, for example `HQ1: Soft-boiled Egg ×1`. A tier BG-Wiki does not list is marked unconfirmed. When the HQ item is equipment, its stats are shown as for the normal result.
+* **Desynthesis** (since 0.8.3). A result that can be desynthesized carries a *can be desynthesized* badge in the list, and the recipe lists the desynthesis results (NQ and HQ1–HQ3). Results only LandSandBoat gives are unconfirmed; the success and HQ rates are in neither source, so the page shows none.
+* **Ingredient tree** (since 0.8.3). Each ingredient that has its own recipe opens into it, up to 6 levels; a recipe already being made further up its branch is not expanded again. Lines show what you hold, and each sub-recipe shows its craft, level, tier for your skill and what one synth makes. When an ingredient has several recipes, a menu picks one; the shopping list follows the pick. The recipe name is a link that opens it.
+* **Shopping list** (since 0.8.3). Enter how many synths you want: the list shows what you need, what your bags cover and what to get, crystals included (a cluster gives 12). Tick *Whole tree* to craft the sub-recipes too: each is rounded up by what one synth makes (for example 4 synths of Distilled Water, 3 each), and bag items are counted once over the whole list.
+* **Where to get the materials** (since 0.8.3), under the shopping list: NPC vendors and guild shops (with the shop price as plain data, opening hours and stock notes), gathering points (harvesting, excavation, logging, mining, chocobo digging, Mog Garden), fishing spots and monster drops, per material. Lines from BG-Wiki are confirmed and name their page; lines only LandSandBoat has are folded under *LandSandBoat (private-server emulator data)* and marked unconfirmed, because LandSandBoat is a private-server emulator, not the retail game. A few gaps remain: zones or rates a source does not give are left out, never guessed.
 * **Grouped by level** (the default view, since 0.8.1). Each craft tab lists its recipes by level, lowest first, with a small header per level showing how many recipes it holds; names are A–Z inside each group. Multi-Discipline groups a recipe by its highest craft level (Smithing 89 + Clothcraft 38 sits under Level 89). Special, and any recipe whose level is unconfirmed, are in an **Unconfirmed level** group at the end. The tab filter and the search work in this view too; a level with nothing left after filtering is hidden.
 * **Search** above the tabs looks through every recipe's name, ingredients and crystal, and marks what matched. A result opens its tab with the recipe picked.
 * **Crystal** narrows every tab to one crystal. **Sort** offers *Grouped by level* (default), *Name A–Z* as one flat list, and *Level, low first* or *high first* (unconfirmed levels last). **Have materials** (off by default; it replaces *Craftable now* since 0.8.2) keeps only recipes whose ingredients and crystal are all in your bags, clusters counting as 12; skill does not factor in, the tier shows that. A recipe with everything in your bags carries a *materials* badge in the list.
@@ -121,11 +127,19 @@ The page works offline: recipes and items come from the site's own database, `we
 
 ![In skill-up range ticked: the Alchemy tab lists the +1 to +5 recipes first; the Cooking tab count is 0 because Cooking is at its rank cap.](images/recipes-skillup.png)
 
-![The Cooking tab of the example character at the Amateur cap: Rank cap, Cooking 10 / needs 1 (−9), "Skill-ups stop at 10 until the rank test (available from 8)", and the Craft addon delay note under the craft command.](images/recipes-rankcap.png)
+![The Cooking tab of the example character at the Amateur cap: Rank cap, Cooking 10 / needs 1 (−9), "Skill-ups stop at 10 until the rank test (available from 8)", and, under the craft command, "Requires the Windower Craft addon." with the Craft addon delay note.](images/recipes-rankcap.png)
 
 ![A search for distilled water across all recipes, with the matches marked, above the Alchemy tab grouped by level (Level 1 first).](images/recipes-search.png)
 
 ![The Smithing tab with Bronze Sword picked: under the craft command, its weapon stats from res (Level 1, the jobs, Main and Sub, all races, Sword skill, DMG:6 Delay:231).](images/recipes-equipment.png)
+
+![Enchanted Ink picked in the Alchemy tab: its ingredient tree, with Black Ink opened into its recipe (Alchemy 4, makes 2, Capped skill-up, a menu of 10 recipes) and Distilled Water nested one level down.](images/recipes-tree.png)
+
+![The shopping list for 12 synths of Black Ink with Whole tree ticked: Dark and Lightning crystals (or one cluster each), Win. Tea Leaves, Nebimonite and Tahrongi Cactus to get, and Distilled Water crafted along the way (4 synths, 3 each).](images/recipes-shopping.png)
+
+![Where to get the materials for Black Ink: Win. Tea Leaves sold by NPC vendors with their shop price and BG-Wiki credit, Nebimonite from fishing, and the LandSandBoat (private-server emulator data) lines folded away and marked unconfirmed.](images/recipes-sources.png)
+
+![Aspis picked in the Smithing tab: HQ1 Aspis +1 confirmed, HQ2 and HQ3 unconfirmed (LandSandBoat only), the armor stats of Aspis +1, and the start of its desynthesis results.](images/recipes-hq-desynth.png)
 
 ## Trusts
 
