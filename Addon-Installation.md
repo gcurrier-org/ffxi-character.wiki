@@ -1,6 +1,6 @@
 # Addon installation
 
-CharacterInfo is a Windower 4 addon that writes one character's data as JSON files for the FFXI Character Info site. Version **0.2.3**, data format "CharacterInfo data spec v0.2" (`schemaVersion "0.2"`). Commands: `//ci` (long form `//characterinfo`).
+CharacterInfo is a Windower 4 addon that writes one character's data as JSON files for the FFXI Character Info site. Version **0.2.4**, data format "CharacterInfo data spec v0.2" (`schemaVersion "0.2"`). Commands: `//ci` (long form `//characterinfo`).
 
 Third-party addons are not made or supported by the game's publisher.
 
@@ -44,6 +44,7 @@ In a source checkout, `site\start-site.bat` runs the same script from `packaging
     notes\                         created empty by the addon; only the website writes in it
 ```
 
+- `skills.json` (since 0.2.4): the crafting skills (Fishing to Synergy) can also carry `rank` (0–10), `rankName` (Amateur … Expert) and `capped` (`true` when skill-ups have stopped until the rank test), plus a top-level `craftRanks` with where and when they were read (the game's incoming 0x062 packet). They appear only after `//lua reload characterinfo` and a fresh capture; until then they are left out, and the Recipes page shows no rank.
 - Writes are atomic (a temp file, then a swap).
 - UTF-8, LF, sorted keys, 2-space indentation (when `pretty_print` is on).
 - The addon does not send anything except the client's own information requests (stats and currencies), and only while `allow_packet_requests` is on. It does not contact the internet.

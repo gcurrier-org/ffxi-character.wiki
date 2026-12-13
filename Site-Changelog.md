@@ -4,6 +4,17 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 0.8.2
+
+- **Tolerance tiers on the Recipes page.** Each craft line gets a tier from d = recipe level − your skill (without image support): Easy (−11 or lower), Capped skill-up (−10 to 0), Skill-up range (+1 to +5), Risky (+6 to +9), Too far (+10 to +27) and Can't attempt (+28 or more), with what each means for skill-ups. Skill-ups stop when your skill is more than 10 above the recipe (official, May 2015). See [[Site-Usage#recipes]].
+- **Success and HQ estimates**, labelled as estimates (BG-Wiki figures). For 1–3 levels below a recipe the retail values are unconfirmed (LandSandBoat is gentler), and the page says so. Recipes with several crafts add the break rates, show the tier per craft, take HQ from the lowest craft and need every craft within 27 levels.
+- **Image support** choice (None, Regular +1, Advanced +3), remembered per character. It moves only the estimates, never the tier or the skill-ups.
+- **Have materials** replaces *Craftable now*: every ingredient and the crystal in your bags (clusters count as 12); skill no longer factors in.
+- **In skill-up range** view per craft tab: recipes from 10 below to 5 above your skill, +1 to +5 first, with the recipes you have materials for at the top.
+- **Rank cap** (needs CharacterInfo 0.2.4): the header shows each craft's rank, and a craft at its cap says "Skill-ups stop at <cap> until the rank test (available from <cap − 2>)" instead of a skill-up tier. Older `skills.json` files show no rank.
+- Under the craft command: the Craft addon waits 24 s between synths by default (minimum 11), `//craft delay N`, and goes back to 24 when it reloads.
+- The sources of the tiers, estimates and rank caps are listed on the page and in `ref.db`. Everything stays offline; no prices.
+
 ## 0.8.1
 
 - **Recipes grouped by level.** Each craft tab now lists its recipes by level, lowest first, with a small header per level and names A–Z inside each group. This is the new default. Multi-Discipline groups by the recipe's highest craft level; Special and every recipe whose level is unconfirmed sit in an "Unconfirmed level" group at the end. The tab filter and the search still work, and empty groups are hidden. The sort menu keeps a flat Name A–Z list and the level orders as alternatives. See [[Site-Usage#recipes]].

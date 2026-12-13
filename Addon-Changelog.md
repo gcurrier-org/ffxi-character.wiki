@@ -4,6 +4,12 @@ CharacterInfo versions, newest first. Install and upgrade steps: [[Addon-Install
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change). Site versions: [[Site-Changelog]].
 
+## 0.2.4
+
+- **Craft ranks.** The addon now reads the game's incoming skills packet (0x062) for each craft's rank and whether skill-ups have stopped until the rank test. `skills.json` gains `rank`, `rankName` and `capped` on the crafting skills and a `craftRanks` line saying where they came from. Read only: the addon never sends or asks for this packet.
+- The fields are left out (not zero) until the packet has been seen, and the last good values are kept across reloads. The Recipes page (site 0.8.2) shows the rank and the rank cap; a `skills.json` from 0.2.3 still works and simply shows no rank.
+- **To get the new fields:** `//lua reload characterinfo`, then a fresh capture (`//ci update`, login or zone change). The fields appear once the client has received a 0x062 packet; the addon also takes the last one the client already holds when it loads.
+
 ## 0.2.3
 
 - **Waiting for the game's answer.** `//ci update` now waits until the stats and currency answers have arrived (at most `request_timeout_seconds`, default 6) instead of a fixed 2 seconds. Slow answers no longer trigger a warning.
