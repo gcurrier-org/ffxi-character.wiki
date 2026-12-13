@@ -21,6 +21,7 @@
 | An action is refused on the page | The message names the reason. The same line is in `site\logs\site-requests.log`. |
 | Missions or quests say "not captured yet" | Zone once in game with the addon loaded, so it can see packet 0x056. See [[Addon-Configuration]]. |
 | Waypoints show as unknown, not "none learned" | Open a Waypoint teleport list in game so the addon can capture `registeredOffsets`. Auction House offsets 4 and 20 are ignored on purpose. |
+| The Recipes page says "The recipe database is missing" | `web\ref\ref.db` is not in the site folder (an incomplete extract, or it was deleted). Extract the whole release zip into the `site\` folder again; the site does not rebuild it and needs no internet connection for it. |
 | Saved scoring weights vanished after an upgrade | The zip can replace `web\ref\lineups\weights.json`. Copy that file aside before you extract, then copy it back. See [[Updating]]. |
 
 ## Logs
