@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.7.8).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.8.0).
 
 Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
@@ -82,6 +82,23 @@ One tab per bag (used / max, sortable and filterable tables, "last seen" for Mog
 ![The Wardrobe bag.](images/inventories-wardrobe.png)
 
 ![The Safe, with a last-seen time for a Mog House bag.](images/inventories-safe.png)
+
+## Recipes
+
+Every synthesis recipe the Windower Craft addon knows, with one tab per craft (Woodworking, Smithing, Goldsmithing, Clothcraft, Leathercraft, Bonecraft, Alchemy, Cooking), a Multi-Discipline tab for recipes that need more than one craft, and a Special tab for sphere synths. The recipe list is on the left and the chosen recipe on the right; each side scrolls on its own. A filter above each list narrows that tab.
+
+* **Your skill against the level.** Each craft line shows your skill from `skills.json` beside the recipe's level, for example `Alchemy 7 / needs 4` (marked ok) or `Alchemy 7 / needs 12` (marked skill too low). Until the addon has captured skills, the page says so instead of guessing.
+* **Ingredients.** Repeated ingredients are shown once with a count, beside how many you hold across your bags. The crystal row also counts clusters of the same element (one cluster makes 12 crystals); clusters are not counted for the special crystals that have no cluster.
+* **Copy the craft command.** `//craft make "<name>"` with a Copy button for the Craft addon. The line under it says `Copied: …`, or that the copy failed and the command can be selected by hand.
+* **Search** above the tabs looks through every recipe's name, ingredients and crystal, and marks what matched. A result opens its tab with the recipe picked.
+* **Crystal** narrows every tab to one crystal. **Sort** by name or by level (unconfirmed levels last). **Craftable now** (off by default) keeps only recipes your skills and bags cover.
+* **Unconfirmed values.** Craft and level come from LandSandBoat's recipe table. Where it does not settle a recipe, the craft and level were checked once on FFXIclopedia, BG-Wiki and FFXIAH while the page was built. A level that no source gives as a number (for example `??`, a range like 115–120, or sphere synths, whose skill level BG-Wiki states is unknown) is shown as unconfirmed with the reason. Where sources differ, the recipe says so. Each recipe names its sources.
+
+The page works offline: everything comes from the site's own `ref/recipes.json` and your character files. It updates in place when your skills or bags change.
+
+![The Alchemy tab of the example character: the recipe list on the left and Black Ink on the right, with Alchemy 7 / needs 4, the ingredients held and the craft command.](images/recipes-alchemy.png)
+
+![A search for distilled water across all recipes, with the matches marked, above the Alchemy tab showing Acid Baselard (Alchemy 7 / needs 62, skill too low).](images/recipes-search.png)
 
 ## Trusts
 

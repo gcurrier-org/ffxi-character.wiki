@@ -4,6 +4,15 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 0.8.0
+
+- **Recipes page.** A new top-level page lists every synthesis recipe the Windower Craft addon knows: a tab per craft plus Multi-Discipline and Special (sphere synths), the list on the left and the recipe on the right. See [[Site-Usage#recipes]].
+- **Your skill against the level**, for example `Alchemy 9 / needs 12`, from the character's `skills.json`, and how many of each ingredient and crystal you hold (clusters count as 12 crystals of their element).
+- **Search** across recipe, ingredient and crystal names with the matches marked, a **crystal** filter, **sort** by name or level, and an optional **Craftable now** filter (off by default).
+- **Copy** `//craft make "<name>"` for the Craft addon, with a line that says the copy worked.
+- **Sources.** The recipe list is the Craft addon's; craft and level are LandSandBoat's, and for the recipes it does not settle they were checked once on FFXIclopedia, BG-Wiki and FFXIAH during development. Values no source gives as a number are shown as unconfirmed with the reason. The page needs no internet connection and looks nothing up online.
+- Live updates: a new `skills.json` or bag file redraws the skill marks and counts in place.
+
 ## 0.7.9
 
 - **Live updates without a reload.** When the addon writes new data, the open page updates in place instead of reloading. Only the parts drawn from files whose content changed are redrawn; a tab you are not looking at is brought up to date when you open it. See [[Site-Usage#auto-refresh]].
