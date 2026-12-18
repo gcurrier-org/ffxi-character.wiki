@@ -61,6 +61,10 @@ Tabs:
 
 ![Attributes and combat values on the Stats page.](images/stats-overview.png)
 
+- **Alter Ego Points summary (site 0.9.0, addon 0.3.0)** — when `alter_ego_points.json` is present, a compact card on Overview shows unspent points (`X / 1,000`), total spent, maxed upgrade count, and a link to **Trusts → Trust Ascension**.
+
+![Compact Alter Ego Points summary card on the Stats page.](images/stats-aep-summary.png)
+
 ![Learned White Magic spells of the example character on the Stats page, with level and job, element, MP and cast time.](images/stats-spells.png)
 
 ![Unlearned spells on the Stats page, grouped by job and learn level.](images/stats-spells-unlearned.png)
@@ -185,6 +189,16 @@ Ordinary orb battlefields (BCNM, KSNM, KCNM, HKCNM) and ENMs do not allow trusts
 ![Lineup suggestions for Black Mage in Ambuscade (Very Easy), with the job levels used and a Swap row under each lineup.](images/trusts-lineups.png)
 
 ![Black Mage at an EXP camp in Mass farming mode, with one trust swapped: the new score, the suggested score and what changed.](images/trusts-lineups-swap.png)
+
+### Trust Ascension (site 0.9.0, addon 0.3.0)
+
+Below the Trust lists and lineups, the **Trust Ascension** section shows your character's **Alter Ego Points** (`alter_ego_points.json`, from incoming zoning packet `0x08E`) and **Celestite** equipment (`celestite.json`, from incoming zoning packet `0x08F`):
+
+- **Alter Ego Points:** unspent points (`/ 1,000`), total spent (`/ 2,310`), maxed upgrade count, and all 11 upgrades (Max HP, Max MP, STR, DEX, VIT, AGI, INT, MND, CHR, Combat Skills, Magic Skills) with level/max, bonus, next-level cost, spent points, and progress bar.
+- **Celestite:** registered Celestite items and a 6×4 table across all 6 combat types (Tank, Melee Fighter, Ranged Fighter, Offensive Caster, Healer, Support) showing each slot's level (`Lv1`–`Lv3` or `Locked`) and equipped Celestite.
+- Older character folders written before CharacterInfo 0.3.0 show a brief note; reload the addon in game (`//lua reload characterinfo`) and zone once to capture both sections.
+
+![Trust Ascension section on the Trusts page showing Alter Ego Points and Celestite equipment.](images/trust-ascension.png)
 
 ## Scoring
 

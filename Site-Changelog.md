@@ -4,6 +4,15 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 0.9.0
+
+- **Trust Ascension on the Trusts page.** New **Trust Ascension** section with two panels powered by CharacterInfo 0.3.0's read-only `alter_ego_points.json` (`0x08E`) and `celestite.json` (`0x08F`) files. See [[Site-Usage#trusts]].
+  - **Alter Ego Points:** shows unspent points (`X / 1,000`), total spent (`X / 2,310`), maxed upgrade count, and all 11 upgrades (Max HP, Max MP, STR, DEX, VIT, AGI, INT, MND, CHR, Combat Skills, Magic Skills) with level/max, total bonus, next-level cost, spent points, and a progress bar.
+  - **Celestite:** shows all registered Celestite items and a 6×4 table of the 6 combat types (Tank, Melee Fighter, Ranged Fighter, Offensive Caster, Healer, Support) across slots #1–#4, showing slot level (`Lv1`–`Lv3` or locked) and equipped Celestite.
+- **Compact Alter Ego Points summary on Stats.** The Overview tab on the Stats page now includes a compact Alter Ego Points card (unspent, total spent, maxed count, and a direct jump link to **Trusts → Trust Ascension**).
+- **Live refresh & Changes tracking.** Both `alter_ego_points.json` and `celestite.json` update in place without reloading the page and are tracked on the **Changes** tab.
+- **Backwards compatible.** Characters whose data predates CharacterInfo 0.3.0 continue to load cleanly and show a brief note explaining how to capture the new sections (`//lua reload characterinfo` and zone once).
+
 ## 0.8.3
 
 - **Ingredient tree.** Every ingredient that has its own recipe opens into it, up to 6 levels deep; a recipe already being made further up is not expanded again. Each line shows what you hold, and each sub-recipe its craft, level, tier for your skill and what one synth makes. An ingredient with several recipes offers them in a menu, and the tree and shopping list follow your pick. See [[Site-Usage#recipes]].
