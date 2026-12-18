@@ -4,6 +4,13 @@ CharacterInfo versions, newest first. Install and upgrade steps: [[Addon-Install
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change). Site versions: [[Site-Changelog]].
 
+## 0.3.0
+
+- **Alter Ego Points (`alter_ego_points.json`).** Passively decodes incoming zoning packet `0x08E` (104 bytes, read-only) into unspent points (`/ 1000` cap), total spent, and all 11 upgrade levels (Max HP, Max MP, STR, DEX, VIT, AGI, INT, MND, CHR, Combat Skills, Magic Skills) with bonuses and next-level costs. Checks key item `3361` (Cipher Bracelet) for unlock state.
+- **Celestite equipment (`celestite.json`).** Passively decodes incoming zoning packet `0x08F` (176 bytes, read-only) into registered/owned Celestite items and the 6 combat-type equipment sets (Tank, Melee Fighter, Ranged Fighter, Offensive Caster, Healer, Support) with slot levels and equipped Celestite. Checks key item `3375` (Celestite Case) for unlock state.
+- **Read-only & safe stale handling.** The addon never sends or injects any outgoing packet for these sections. Last captured values are preserved across reloads and marked stale until a fresh `0x08E`/`0x08F` arrives on login or zone change; if never captured yet, a clean status message is written.
+- **To get the new sections:** `//lua reload characterinfo`, then zone once.
+
 ## 0.2.4
 
 - **Craft ranks.** The addon now reads the game's incoming skills packet (0x062) for each craft's rank and whether skill-ups have stopped until the rank test. `skills.json` gains `rank`, `rankName` and `capped` on the crafting skills and a `craftRanks` line saying where they came from. Read only: the addon never sends or asks for this packet.
