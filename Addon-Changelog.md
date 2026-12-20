@@ -4,6 +4,13 @@ CharacterInfo versions, newest first. Install and upgrade steps: [[Addon-Install
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change). Site versions: [[Site-Changelog]].
 
+## 0.3.1
+
+- **Mog Case no longer saved empty at login.** At login the game sends each bag's contents shortly after the character appears. Before 0.3.1 an `Everywhere` bag (Mog Case, Sack, Satchel, Wardrobes) could be read before it had arrived and `bags/case.json` was overwritten with `used: 0` and no items until a later capture.
+- The addon now reads the game's incoming **Inventory Finish** packet (`0x01D`, read only; nothing is sent) and writes a bag only once the game reports it finished loading. Until then the existing file stays as it is, and the bag is written automatically as soon as it finishes; there is no need to open the inventory menu.
+- A bag that has finished loading and really is empty is still written as empty (`used: 0, items: []`). Every bag and slot is still written literally. A manual `//ci update` writes a not-yet-confirmed bag only when it holds items. The Mog House rule (Safe, Storage, Locker etc. read empty outside the Mog House keep their file) is unchanged.
+- **To get the fix:** `//lua reload characterinfo`. No site update needed (site 0.9.0).
+
 ## 0.3.0
 
 - **Alter Ego Points (`alter_ego_points.json`).** Passively decodes incoming zoning packet `0x08E` (104 bytes, read-only) into unspent points (`/ 1000` cap), total spent, and all 11 upgrade levels (Max HP, Max MP, STR, DEX, VIT, AGI, INT, MND, CHR, Combat Skills, Magic Skills) with bonuses and next-level costs. Checks key item `3361` (Cipher Bracelet) for unlock state.
