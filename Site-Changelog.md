@@ -6,8 +6,9 @@ After an addon update, the site shows the new addon version only once the addon 
 
 ## 0.10.0
 
-- **New Battle Stats page.** A **Battle Stats** tab reads your Windower **Logger** `.log` files and answers five questions, each with a plain-English conclusion first, then charts and drill-down tables. See [[Site-Usage#battle-stats]].
-  1. **When did the fight heat up?** Party damage against enemy damage over time, with enemy danger spikes and the windows where weapon skills, skillchains and magic bursts landed together. Uses real clock time when the log has timestamps, else battle-event steps (with a hint to turn on `<AddTimestamp>true</AddTimestamp>` in the Logger settings).
+- **New Battle Stats page.** A **Battle Stats** tab reads your chat/battle `.log` files and answers five questions, each with a plain-English conclusion first, then charts and drill-down tables. See [[Site-Usage#battle-stats]].
+- **Logs come from CharacterInfo itself.** `//ci log on` (CharacterInfo 0.4.0, see [[Addon-Changelog]]) saves a timestamped log to `<Name>-data\logs\`, which the page reads with no extra addon. Windower Logger `.log` files and the **Upload .log file** button work as before. The empty-state guide and the "no timestamps" hint now point to `//ci log on` first.
+  1. **When did the fight heat up?** Party damage against enemy damage over time, with enemy danger spikes and the windows where weapon skills, skillchains and magic bursts landed together. Uses real clock time when the log has timestamps, else battle-event steps (with a hint to type `//ci log on` in game, or to turn on `<AddTimestamp>true</AddTimestamp>` in the Logger settings).
   2. **Which trust lineup works best for your job?** Fastest lineups per content type (Field/CP, NM, Battlefield/BCNM) and per enemy, with each trust's contribution.
   3. **Which job does each kind of damage best?** Melee, crits, ranged, weapon skills, nukes/magic, enspell/additional effect, skillchains and DoTs, ranked by job.
   4. **Who is taking the hits, and can healing keep up?** Share of damage taken, avoidance, healer workload, status removals, heaviest hits and knock-outs.

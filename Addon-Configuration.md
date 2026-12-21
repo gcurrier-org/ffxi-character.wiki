@@ -15,6 +15,7 @@ Some settings have Lua defaults but may not appear in your `settings.xml` until 
 | `output_root` | `../FFXI-Character` | Where `characters.json` and `<Name>-data\` are written. Relative to the Windower folder, or absolute. |
 | `auto_update_zone` | `true` | Rewrite sections after a zone change. |
 | `auto_update_login` | `true` | Rewrite everything when the login delay ends, after a login or a load while logged in. |
+| `chat_log` | `false` | (0.4.0) Save the chat/battle log to `<Name>-data\logs\<Name>_YYYY.MM.DD.log`. Switched with `//ci log on` / `//ci log off`, not usually edited by hand. |
 | `login_delay` | `15` | Seconds after login (or a load while logged in) before the addon does anything active: no folders, writes or packet requests. Incoming packets are only cached meanwhile. `//ci update` and `//ci reindex` ask you to try again until it ends. Change with `//ci set login_delay <seconds>`. |
 | `auto_checkparam` | `true` | Take a `/checkparam <me>` snapshot (accuracy, attack, evasion, defense, item level) 3 seconds after the login delay ends and after a job change. See [/checkparam snapshot](#checkparam-snapshot). |
 | `auto_update_job_change` | `true` | Rewrite status, profile stats, abilities, skills, job points, weapon skills and equipment after a job change. |
@@ -88,6 +89,7 @@ Boolean values accept `on`, `true` or `1` (and anything else is treated as off).
 | `//ci auto [zone\|login\|jobchange] [on\|off]` | Show or toggle the auto-update switches |
 | `//ci set …` / `//ci settings` | Change or list settings (saved to `data/settings.xml`) |
 | `//ci path` | Output folder and this character's data folder |
+| `//ci log [on\|off\|status]` | (0.4.0) Switch the built-in chat/battle log on or off (remembered, off by default) or show its state, folder, today's file and the lines written this session. Used by the site's **Battle Stats** page. |
 | `//ci checkparam` / `//ci cp` | Take a `/checkparam <me>` snapshot now (see above). Says why when it cannot run yet. |
 | `//ci reindex` | Rebuild `manifest.json` and `characters.json` from the files on disk (deletes nothing) |
 | `//ci request <stats\|currencies>` | Send the client's own info request once (only with `allow_packet_requests`) |

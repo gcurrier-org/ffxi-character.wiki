@@ -38,7 +38,7 @@ If the addon is already loaded and the character is already logged in, login and
 
 ## `<Name>-data\`
 
-The addon writes section JSON files and `bags\`, plus `job_history.json` (since 0.4.0: your main and sub job with the time, appended on login and job change), and creates `notes\` empty; only the site writes in it (see [[Site-Usage]]). The addon's `manifest.json` lists the section files it owns (`job_history.json` is a separate append-only file and is not listed); the site serves only those files, plus your notes. `logs\` holds your Windower Logger `.log` files for the **Battle Stats** page: you or the page's upload button put them there, and the addon never touches it.
+The addon writes section JSON files and `bags\`, plus `job_history.json` (since 0.4.0: your main and sub job with the time, appended on login and job change), and creates `notes\` empty; only the site writes in it (see [[Site-Usage]]). The addon's `manifest.json` lists the section files it owns (`job_history.json` is a separate append-only file and is not listed); the site serves only those files, plus your notes. `logs\` holds the `.log` files for the **Battle Stats** page. They get there from `//ci log on` (the addon appends to `<Name>_YYYY.MM.DD.log`, only while that setting is on), from Windower Logger files you copy in, or from the page's upload button. The addon only ever appends to its own day files; it never reads, rewrites or deletes any other file there.
 
 ## Optional example character (in the zip)
 
