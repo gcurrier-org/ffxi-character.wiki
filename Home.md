@@ -1,6 +1,6 @@
 # FFXI Character Info
 
-A local-only website plus a Windower 4 addon that let you browse your Final Fantasy XI characters' stats, inventories, crafting recipes, trusts, missions, travel registrations and your own notes in a browser. The **CharacterInfo** addon writes JSON files. The site reads them and runs on `127.0.0.1` only. Nothing on the network can reach it. The only thing it fetches from the internet is the public campaign list for the campaign bar (about once an hour, nothing about you sent); `campaignTicker: false` turns that off.
+A local-only website plus a Windower 4 addon that let you browse your Final Fantasy XI characters' stats, inventories, crafting recipes, trusts, missions, travel registrations, battle logs and your own notes in a browser. The **CharacterInfo** addon writes JSON files. The site reads them and runs on `127.0.0.1` only. Nothing on the network can reach it. The only thing it fetches from the internet is the public campaign list for the campaign bar (about once an hour, nothing about you sent); `campaignTicker: false` turns that off.
 
 Fan-made tool. Not affiliated with, endorsed or sponsored by the owner of Final Fantasy XI.
 

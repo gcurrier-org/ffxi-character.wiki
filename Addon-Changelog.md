@@ -4,6 +4,14 @@ CharacterInfo versions, newest first. Install and upgrade steps: [[Addon-Install
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change). Site versions: [[Site-Changelog]].
 
+## 0.4.0
+
+- **Job history (`job_history.json`).** The addon now appends your main and sub job (abbreviation, id and level) with the local time to `<Name>-data\job_history.json`: once when the login window ends (`login`) and whenever you change job (`job_change`). The site's **Battle Stats** page uses it to credit each past fight to the job you were on at that time. See [[Site-Changelog]] (site 0.10.0).
+- **No duplicate noise.** The first entry of a new or empty file is always written. After that, an entry is added only when the main or sub job changed, so logging in with the same jobs, or levelling up, adds nothing. Entries are only ever appended; earlier entries are kept as they are, and a file the addon cannot read is left untouched.
+- **Read-only.** The history comes from Windower's own player data and the `job change` event; nothing is sent to the game. It is written with the same atomic writer as the other files and is not listed in `manifest.json`.
+- **Includes 0.3.1.** 0.4.0 ships together with the 0.3.1 login bag-readiness fix, so upgrading from 0.3.0 or 0.3.1 needs nothing else: use the release zip (or let the start script sync the addon files).
+- **To get the history:** `//lua reload characterinfo`, then run a capture (`//ci update`, or just zone once). The history starts at that first entry; fights logged before it use the main job from `status.json`.
+
 ## 0.3.1
 
 - **Mog Case no longer saved empty at login.** At login the game sends each bag's contents shortly after the character appears. Before 0.3.1 an `Everywhere` bag (Mog Case, Sack, Satchel, Wardrobes) could be read before it had arrived and `bags/case.json` was overwritten with `used: 0` and no items until a later capture.

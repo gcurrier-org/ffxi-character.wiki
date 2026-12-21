@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.8.3).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.10.0).
 
 Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
@@ -76,6 +76,31 @@ Tabs:
 ![Merits and job points on the Stats page.](images/stats-merits.png)
 
 ![Currencies on the Stats page.](images/stats-currencies.png)
+
+## Battle Stats
+
+The **Battle Stats** tab (site 0.10.0) reads your Windower **Logger** plugin's `.log` files and answers five questions about your fights. Each section opens with a one-line conclusion in plain English, then a chart or bars, then tables you can open for the detail. Only battle lines are used; chat and everything else in the log is ignored and not shown.
+
+**Getting logs in.** Put the Logger `.log` files (named like `Yourchar_2026.12.20.log`) in `<Name>-data\logs\`, or use **Upload .log file** on the page. Uploads are saved there, never overwrite an existing file (a second copy gets " (2)"), and are limited to 32 MB each (`maxLogBytes` in [[Configuration]]). Nothing leaves your computer. Where the Logger plugin writes its files depends on your Windower setup, so copy them from there. A character with no logs yet sees a short guide instead of the sections.
+
+**Timestamps.** Turn on `<AddTimestamp>true</AddTimestamp>` in the Logger plugin's settings to get `[HH:MM:SS]` in front of each line. With it, the first chart uses real clock time, the trust comparison ranks by seconds per kill, and your job is placed on each fight's time. Without it everything still works, with battle-event steps instead of clock time; the page says so under the chart.
+
+**Controls.** *Log* (one log or all), *From* / *To* dates, *Encounter* (all fights, one battlefield, one area or one enemy), and, in the first section, *Fight* (one fight at a time). The numbers under the controls show fights, kills, damage dealt and damage taken for what is selected.
+
+1. **When did the fight heat up?** Party damage (gold) against enemy damage (red) over time. Red dots mark enemy danger spikes; green bands mark windows where weapon skills, skillchains and magic bursts landed together (the eight biggest are shown). Open *Spikes and in-sync windows* for each one with its time and detail.
+2. **Which trust lineup works best?** Lineups seen in your fights, split by content type: Field / CP, NM (named enemy) and Battlefield / BCNM, then by enemy. A lineup needs at least two fights to be ranked, and the page says when the fights were against different enemies. Open a lineup to see what each member contributed (damage, damage taken, healing, buffs and debuffs, weapon skills, skillchains, magic bursts).
+3. **Which job does each kind of damage best?** One card per damage type (melee, crits, ranged, weapon skills, nukes / magic, enspell / additional effect, skillchains, DoTs) ranking jobs by damage per fight they took part in. With only one job in your logs it shows that job and notes that more appear as you add logs. *All jobs in this selection* has the totals.
+4. **Who is taking the hits, and can healing keep up?** Share of damage taken per party member with avoidance, the healers' workload (casts, HP healed, who they healed), status effects removed and with what, and the heaviest hits, bursts in a row and knock-outs.
+5. **Which debuffs actually stick?** For each enfeeble or damage-over-time spell: casts, landed, resisted, no effect and a verdict (reliable at 85% or more, mostly lands at 60–84%, often resisted below 60%; fewer than 5 casts is too few to call), plus a breakdown by content type and the enemies that resisted most.
+
+**Which job is yours?** The log does not say, so the site cross-references it with its own data, per fight:
+
+- *You:* the latest entry in `<Name>-data\job_history.json` (CharacterInfo 0.4.0) at or before the fight's time. A job swap in the middle of a session therefore credits the earlier fights to the first job and the later ones to the second, and the third section says so.
+- If there is no history yet, none at or before the fight, or the log has no timestamps, it uses the main job in `status.json` (whatever the log's date).
+- *Trusts:* their job comes from the site's trust data, by name.
+- *Anyone else* stays **Unknown**; the site never guesses.
+
+After updating the addon to 0.4.0, reload it in game with `//lua reload characterinfo` and run a capture (`//ci update`, or zone once) so the history starts and the new addon version shows up on the site.
 
 ## Inventories
 

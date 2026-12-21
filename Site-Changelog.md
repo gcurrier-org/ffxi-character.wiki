@@ -4,6 +4,18 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 0.10.0
+
+- **New Battle Stats page.** A **Battle Stats** tab reads your Windower **Logger** `.log` files and answers five questions, each with a plain-English conclusion first, then charts and drill-down tables. See [[Site-Usage#battle-stats]].
+  1. **When did the fight heat up?** Party damage against enemy damage over time, with enemy danger spikes and the windows where weapon skills, skillchains and magic bursts landed together. Uses real clock time when the log has timestamps, else battle-event steps (with a hint to turn on `<AddTimestamp>true</AddTimestamp>` in the Logger settings).
+  2. **Which trust lineup works best for your job?** Fastest lineups per content type (Field/CP, NM, Battlefield/BCNM) and per enemy, with each trust's contribution.
+  3. **Which job does each kind of damage best?** Melee, crits, ranged, weapon skills, nukes/magic, enspell/additional effect, skillchains and DoTs, ranked by job.
+  4. **Who is taking the hits, and can healing keep up?** Share of damage taken, avoidance, healer workload, status removals, heaviest hits and knock-outs.
+  5. **Which debuffs actually stick?** Land versus resist per spell and per enemy tier.
+- **Logs and controls.** Pick one or more logs, a date range, an encounter (battlefield, area or enemy) or a single fight. **Upload .log file** adds a log to `<Name>-data\logs\`; nothing is sent anywhere. A new character with no logs shows a short guide.
+- **Your job is worked out per fight.** The log does not say which job you played, so the site uses `job_history.json` (new in CharacterInfo 0.4.0): each fight is credited to the latest job entry at or before the fight's time, so a job swap in the middle of a session splits your damage between the two jobs. With no history, no entry yet, or a log without timestamps, it uses the main job in `status.json`. Trust jobs come from the site's trust data; anyone else stays Unknown.
+- Needs **CharacterInfo 0.4.0** only for the job history; everything else works with older data. After an addon update, reload it in game with `//lua reload characterinfo` and run a capture.
+
 ## 0.9.0
 
 - **Trust Ascension on the Trusts page.** New **Trust Ascension** section with two panels powered by CharacterInfo 0.3.0's read-only `alter_ego_points.json` (`0x08E`) and `celestite.json` (`0x08F`) files. See [[Site-Usage#trusts]].
