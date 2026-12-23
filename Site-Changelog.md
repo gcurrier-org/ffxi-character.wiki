@@ -4,6 +4,14 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 0.10.1
+
+- **Battle Stats trust and enemy-damage fixes.** Site only; the CharacterInfo addon stays **0.4.0** (no reload needed).
+  - **Combat-log trust names.** Recognises trusts whose combat-log name differs from the Trust spell name (`AAEV`/`ArkEV`, `AAHM`/`ArkHM`, `AATT`/`ArkTT`, `AAMR`/`ArkMR`, `AAGK`/`ArkGK`, `I. Shield (UC)`/`InvincibleShld`, `Jakoh (UC)`/`JakohWahcondalo`), plus the 13 `II`, `[S]` and `(UC)` trusts printed under their base name (resolved from the summon line when present). Damage enemies deal to those trusts—including every target of an area attack—is now counted as damage taken instead of dropping them or misclassifying them as enemies.
+  - **Ranged and ability-only trusts.** Prescan now collects actors and targets from ranged attacks, `uses` / `uses-miss` abilities, casts, readies, crits, parries, counters, spikes and follow-up lines, so trusts that only shoot or use abilities stay in the party instead of appearing as enemies.
+  - **Leading arrow stripped.** Spell results printed with a leading arrow (`→Lumber Jill resists the spell.`) no longer create a stray arrow-prefixed enemy entry.
+  - **No regression on earlier logs.** Re-checked cleanly against existing Battle Stats logs and 8 new synthetic regression tests.
+
 ## 0.10.0
 
 - **New Battle Stats page.** A **Battle Stats** tab reads your chat/battle `.log` files and answers five questions, each with a plain-English conclusion first, then charts and drill-down tables. See [[Site-Usage#battle-stats]].
