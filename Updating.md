@@ -1,9 +1,11 @@
 # Updating and uninstalling
 
+The **site** and the **CharacterInfo addon** version independently (for example, site **1.1.0** pairs with CharacterInfo **0.5.0**). A site-only release does not change the addon, so no in-game addon reload is needed if you are already running the matching addon version.
+
 ## Upgrade
 
 1. Close the site's black window (the old server must not be running).
-2. If you have changed `web\ref\lineups\weights.json`, copy it aside. The zip includes that reference file, so extracting replaces it. Your `characters.json`, `<Name>-data\` folders (including notes), `server\config.json` and log files are outside the files the zip replaces: they sit next to `site\` or are not in the zip.
+2. If you have changed `web\ref\lineups\weights.json`, copy it aside. The zip includes that reference file, so extracting replaces it. Your `<Name>-data\` folders (including `<Name>.db`, notes, and logs), `characters.json`, any legacy `character_data.db`, and `server\config.json` are outside the files the zip replaces: they sit next to `site\` or are not in the zip.
 3. Extract the new zip into the same `site\` folder and allow it to replace files.
 4. Optional check that every shipped file arrived intact (PowerShell, inside `site\`):
 
@@ -14,12 +16,16 @@
 
    This uses the `SHA256SUMS.txt` inside the extracted `site\` folder, which lists the shipped files rather than the zip. No output means all files match. From a source checkout you can also run `packaging\verify-sha256.ps1`.
 5. Start `start-site.bat` or `start-site.ps1`, then press Ctrl+F5 once in the browser so it loads the new pages.
-6. If the addon changed, the start script in step 5 has already copied the new addon files into `Windower4\addons\characterinfo\` (it prints `CharacterInfo updated to <version>`). It leaves `data\settings.xml` and everything else in `data\` alone. In game, run `//lua reload characterinfo`, then `//ci update` (or zone once): the site shows the new addon version only once the addon has been reloaded and a new capture has run. If it printed that it skipped (Windower not found), see [[Addon-Installation]] for how to point it at your Windower folder, or update by hand: unload the addon (`//lua unload characterinfo`), replace `Windower4\addons\characterinfo\` with the new copy, **keep the existing `data\` folder** if you have changed settings, and load the addon again. A first install can use the `data\settings.xml` from the zip.
+   - **Automatic database migration (1.0.0 -> 1.1.0):** If a legacy shared `character_data.db` exists in your data root and `<Name>-data\<Name>.db` does not yet exist, the server migrates each character's rows into `<Name>-data\<Name>.db` automatically on startup with row-count verification, leaving `character_data.db` untouched as a backup.
+   - **Addon sync:** The start script compares Windower's copy of `characterinfo` with `addon\characterinfo\` and copies any changed addon files automatically (never touching `data\settings.xml`; see [[Addon-Installation]]).
+   - **When to reload in game:** If the start script printed `CharacterInfo up to date (<version>)` (for example, upgrading site `1.0.0 -> 1.1.0` while already on addon `0.5.0`), **no addon reload is needed**. Only if it printed `CharacterInfo updated to <version>` — or you are upgrading from an addon older than `0.5.0` — run `//lua reload characterinfo` in game and capture once (`//ci update`, or the next login or zone change).
+6. If you saved `weights.json` in step 2, copy it back.
 
 ## Uninstall
 
-- **Site:** close its window and delete `<FFXI-Character>\site\`. Your character data and notes are outside it.
-- **Addon:** `//lua unload characterinfo`, remove the line from `scripts\init.txt` if you added it, and delete `Windower4\addons\characterinfo\`. Its `data\` subfolder holds its settings.
-- **Character data:** delete `<FFXI-Character>\characters.json` and the `<Name>-data\` folders only if you no longer want them (this also deletes your notes).
+1. Close the site's window.
+2. Delete the `site\` folder.
+3. Optional: remove `<Windower>\addons\characterinfo\` (and remove `lua load characterinfo` from `<Windower>\scripts\init.txt` if you added it).
+4. Optional: delete `characters.json`, `<Name>-data\` (including `<Name>.db`, `logs\`, and `notes\`), and any legacy `character_data.db` if you no longer want your saved data or notes.
 
-The site installs no service, writes nothing to the registry and creates no shortcuts.
+The program writes nothing to the Windows registry, nothing to AppData, and installs no background service.

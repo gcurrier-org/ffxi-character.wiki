@@ -13,8 +13,9 @@ After an addon update, the site shows the new addon version only once the addon 
 - **Stats page, new tab order:** Character Stats, Trust Ascension, Spells, Equipment, Merits & JP, Currencies.
   - **Character Stats** merges the old Attributes & combat and Skills tabs: the Status strip plus a 2x2 grid of vertical SVG column charts (Attributes stacked base + gear/effects, Combat Skills `0-600`, Magic Skills `0-450`, Crafting Skills `0-110`). The Combat / `/checkparam` card and the compact Alter Ego Points card are no longer shown (the data stays in the database). The dashed cap lines on the Skills charts have no floating value label; each chart's subtitle names its cap, and hovering the dashed line shows the same text.
   - **Trust Ascension** moved from the Trusts page to its own Stats tab: an 11-bar Alter Ego Points column chart (`0-60`), summary figures, the upgrade detail table, and Registered Celestite with the six combat-type sets.
-  - **Merits & JP:** a category-grouped, color-coded Merit Points column chart (`0-15`), with Job Group 1 and 2 filtered to the current main job and an invested-only / show-all toggle, plus the current main job's 10-category Job Points column chart (`0-20`). Merit categories come from the new static `site/web/ref/merit_points.json`.
+  - **Merits & JP:** a category-grouped, color-coded Merit Points column chart (`0-15`), with Job Group 1 and 2 filtered to the current main job and an `Invested only` / `Show all` toggle, plus the current main job's 10-category Job Points column chart (`0-20`). Merit categories come from the new static `site/web/ref/merit_points.json` (296 records generated offline by `site/tools/build_merit_points_ref.py`).
   - **Spells, Equipment and Currencies** are unchanged.
+- **Documentation:** Updated both root `README.md` and `characterinfo/README.md` for the 1.1.0 architecture and UI.
 
 ## 1.0.0
 

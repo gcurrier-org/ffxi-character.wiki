@@ -16,6 +16,9 @@ Some settings have Lua defaults but may not appear in your `settings.xml` until 
 | `auto_update_zone` | `true` | Rewrite sections after a zone change. |
 | `auto_update_login` | `true` | Rewrite everything when the login delay ends, after a login or a load while logged in. |
 | `chat_log` | `false` | (0.4.0) Save the chat/battle log to `<Name>-data\logs\<Name>_YYYY.MM.DD.log`. Switched with `//ci log on` / `//ci log off`, not usually edited by hand. |
+| `ingest_enabled` | `true` | (0.5.0) Push section/bag snapshots and batched chat/battle log lines over localhost HTTP (`ci_ingest.lua`) to the running site server. Atomic disk spool files are always written regardless. |
+| `ingest_url` | `http://127.0.0.1:8765` | (0.5.0) Base URL of the local site server for HTTP ingest (`POST /api/ingest/snapshot` and `POST /api/ingest/log-batch`). Change this if you run the site on a different port. |
+| `ingest_timeout` | `0.2` | (0.5.0) Synchronous LuaSocket HTTP timeout in seconds. Kept short (`0.2` s) so the game thread never stalls if the server is slow or stopped. |
 | `login_delay` | `15` | Seconds after login (or a load while logged in) before the addon does anything active: no folders, writes or packet requests. Incoming packets are only cached meanwhile. `//ci update` and `//ci reindex` ask you to try again until it ends. Change with `//ci set login_delay <seconds>`. |
 | `auto_checkparam` | `true` | Take a `/checkparam <me>` snapshot (accuracy, attack, evasion, defense, item level) 3 seconds after the login delay ends and after a job change. See [/checkparam snapshot](#checkparam-snapshot). |
 | `auto_update_job_change` | `true` | Rewrite status, profile stats, abilities, skills, job points, weapon skills and equipment after a job change. |
@@ -39,9 +42,19 @@ Some settings have Lua defaults but may not appear in your `settings.xml` until 
 | `debug` | `false` | Extra chat lines, and a step-by-step trace in `data\trace.log` (see below). Takes effect on the next load. |
 | `sections.<name>` | all `true` | Per-section on/off. Section names: `status`, `profile_stats`, `skills`, `equipment`, `merits`, `job_points`, `currencies`, `weaponskills`, `abilities`, `key_items`, `spells`, `trusts`, `missions`, `quests`, `travel`, `bags`. |
 
-A section file is written only once its data exists. For example, `profile_stats.json` appears only after packet 0x061, and `missions.json` / `quests.json` only after 0x056. `currencies.json` and `travel.json` are always written: data never received is `status:"not_received"` with `null` values, never `0` or `[]`.
+A section file is written only once its data exists. For example, `profile_stats.json` appears only after packet 0x061, and `missions.json` / `quests.json` only after 0x056. `currencies.json` and `travel.json` are always written: data never received is `status:"not_received"` with `null` values, never `0` or `[]`. `alter_ego_points.json` and `celestite.json` (0.3.0+) are decoded passively from incoming zoning packets `0x08E` and `0x08F` (read-only; no outgoing packet is ever sent for them).
 
 Outside the Mog House, a Mog House bag (Safe, Storage, Locker, Safe 2) that reads as empty is not written over an existing file.
+
+## HTTP ingest and stall protection (0.5.0)
+
+When `ingest_enabled` is `true` (default), `ci_ingest.lua` uses Windower 4's bundled LuaSocket (`socket.http` + `ltn12`) to push updates directly to the local site server at `ingest_url` (`http://127.0.0.1:8765` by default):
+
+- **Snapshots:** pushes each captured section or bag to `POST /api/ingest/snapshot`.
+- **Chat/battle log batches:** while `//ci log on` is active, pushes base64-encoded log lines to `POST /api/ingest/log-batch` in batches of up to `50` lines or every `5` seconds (never one HTTP request per line).
+- **Zone markers:** while `//ci log on` is active, `ci_logger.lua` emits `[HH:MM:SS] [CharacterInfo] zone: <Zone Name> (<id>)` when logging turns on and on every zone change, so mid-zone log starts always record the current zone.
+- **Game-thread stall protection:** because LuaSocket is synchronous on the game thread, every request uses `ingest_timeout` (`0.2` s by default). If the server is unreachable or returns an error, a `30`-second circuit-breaker backoff skips further HTTP pushes until the cooldown expires.
+- **Durable disk spool fallback:** atomic JSON files (`*.json`) and `logs\*.log` files are always written to disk regardless of HTTP push status, so zero data is lost if the site is closed while you play. The site imports any unimported spool files automatically on startup.
 
 ## Folder creation
 
@@ -89,7 +102,7 @@ Boolean values accept `on`, `true` or `1` (and anything else is treated as off).
 | `//ci auto [zone\|login\|jobchange] [on\|off]` | Show or toggle the auto-update switches |
 | `//ci set …` / `//ci settings` | Change or list settings (saved to `data/settings.xml`) |
 | `//ci path` | Output folder and this character's data folder |
-| `//ci log [on\|off\|status]` | (0.4.0) Switch the built-in chat/battle log on or off (remembered, off by default) or show its state, folder, today's file and the lines written this session. Used by the site's **Battle Stats** page. |
+| `//ci log [on\|off\|status]` | (0.4.0+) Switch the built-in chat/battle log on or off (remembered, off by default) or show its state, folder, today's file and the lines written this session. Emits `[CharacterInfo] zone:` markers on start and zone change (0.5.0) and pushes batched lines to the site when running. |
 | `//ci checkparam` / `//ci cp` | Take a `/checkparam <me>` snapshot now (see above). Says why when it cannot run yet. |
 | `//ci reindex` | Rebuild `manifest.json` and `characters.json` from the files on disk (deletes nothing) |
 | `//ci request <stats\|currencies>` | Send the client's own info request once (only with `allow_packet_requests`) |

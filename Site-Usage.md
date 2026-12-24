@@ -1,6 +1,6 @@
 # Using the site
 
-**Start:** `start-site.bat`, `start-site.ps1`, or `ffxi-character-info.exe`. The browser opens once the server is ready, at `http://127.0.0.1:8765/`. The site reads `characters.json` from the folder that contains `site\` (the addon's default output folder). If that file is not there yet, the site still starts, and the character list is empty until the addon writes it and you refresh.
+**Start:** `start-site.bat`, `start-site.ps1`, or `ffxi-character-info.exe`. The browser opens once the server is ready, at `http://127.0.0.1:8765/`. On startup, the server imports each character's spool files from the folder that contains `site\` (or migrates a legacy `character_data.db` automatically) into one SQLite database per character (`<Name>-data\<Name>.db`). Every web page reads character data strictly from SQLite via `/api/*` (zero `/data/*` requests). If no character data exists yet, the site still starts and fills in as soon as CharacterInfo captures data.
 
 If the addon is already loaded and you are already logged in, a write does not happen by itself. Run `//ci update`, or zone once, or `//lua r`, then start (or refresh) the site. A fresh login also writes after a short delay.
 
@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently 0.10.0).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently **1.1.0**).
 
 Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
@@ -39,69 +39,54 @@ All screenshots on this page are from the bundled example character, Testchar (f
 
 ## Characters (`index.html`)
 
-One card per character listed in `characters.json`. This is the home page ("Character Records"). Below the cards, three small tiles show how many characters are listed (with the index date), the site version, and the addon version that wrote the index.
+Because Final Fantasy XI runs one character at a time, the Characters page displays the **active (most recently updated) character** prominently as a hero card alongside a **7-axis inline SVG Attribute radar chart** (`STR`, `DEX`, `VIT`, `AGI`, `INT`, `MND`, `CHR`) pulled from `GET /api/character/<key>/profile_stats`:
+
+- **Two overlaid polygons:** job-base attributes vs. base + gear/effect modifiers, auto-scaled in 50-point rings, with vertex labels, legend, and hover tooltips.
+- **Character switcher:** a compact character switcher appears only when more than one per-character SQLite database exists.
+- **Summary tiles:** show character count, site version, and the addon version that wrote the latest capture.
 
 ![The Characters page, with a card for the example character Testchar.](images/characters.png)
 
 ## Stats
 
-Tabs:
+The Stats page (`stats.html`) is organized into **6 tabs** in this order (links to `#skills` redirect to **Character Stats**):
 
-- **Attributes & combat** — status, attributes with base / added / shown total, attack, defense and resistances. Below them:
-  - **Snapshot (/checkparam)**: item level, accuracy / attack (main and sub), ranged accuracy / attack, evasion / defense, with the time and jobs of the snapshot. It is taken after login, after a job change, or with `//ci checkparam`. "not received" means the game did not send that line. "Gear changed since this snapshot" appears when the equipment file, written after the snapshot, shows different gear. "Job changed since this snapshot" appears when the current jobs differ. "last /checkparam got no reply" appears only when no result line came back at all (for automatic snapshots, after a minute of quiet retries).
-  - **Not sent by the game**: magic accuracy shows "Varies by magic category" with your magic skill levels (food, gear and buffs add to it), magic evasion shows "Varies by element", and magic defense bonus, haste and Store TP show "Not sent by the game; not estimated".
-- **Spells** — one sub-tab per spell category, then **Unlearned by job**. Trusts are listed on the [Trusts](#trusts) page, not here.
-  - The category tabs are **White Magic**, **Black Magic**, **Bard Songs**, **Ninjutsu**, **Summoner Pacts**, **Blue Magic** and **Geomancy**. Each label includes a count of learned spells, for example `Black Magic (n)`. A category lists the learned spells with name, level and job (the level each job learns the spell at), element, MP and cast time.
-  - **Unlearned by job** lists spells not yet learned, grouped by job, with that job's learn level, sorted by level. A spell appears once under every job that learns it. Rows at or under the current level in that job are marked **level reached** (the name is shown in gold). Groups that have any of those spells are open by default. The levels come from `status.json` `jobLevels`.
-  - If the spells file has not been captured, the tab says "Spells have not been captured yet."
-- **Skills**
-- **Equipment**
-- **Merits & JP**
-- **Currencies**
-
-![Attributes and combat values on the Stats page.](images/stats-overview.png)
-
-- **Alter Ego Points summary (site 0.9.0, addon 0.3.0)** — when `alter_ego_points.json` is present, a compact card on Overview shows unspent points (`X / 1,000`), total spent, maxed upgrade count, and a link to **Trusts → Trust Ascension**.
-
-![Compact Alter Ego Points summary card on the Stats page.](images/stats-aep-summary.png)
-
-![Learned White Magic spells of the example character on the Stats page, with level and job, element, MP and cast time.](images/stats-spells.png)
-
-![Unlearned spells on the Stats page, grouped by job and learn level.](images/stats-spells-unlearned.png)
-
-![Skills on the Stats page.](images/stats-skills.png)
-
-![Equipment on the Stats page.](images/stats-equipment.png)
-
-![Merits and job points on the Stats page.](images/stats-merits.png)
-
-![Currencies on the Stats page.](images/stats-currencies.png)
+1. **Character Stats** — Status summary strip (main/sub job, item level, Superior/Master level, nation rank, zone, HP/MP, job levels) followed by a responsive **2x2 grid of vertical SVG column bar charts**:
+   - **Attributes:** stacked vertical bars showing job base + gear/effect modifiers (`STR` through `CHR`).
+   - **Combat Skills:** vertical column chart scaled `0–600` with a dashed reference line at the `424` Lv 99 A+ base cap.
+   - **Magic Skills:** vertical column chart scaled `0–450` with a dashed reference line at the `424` Lv 99 A+ base cap.
+   - **Crafting Skills:** vertical column chart scaled `0–110` with a dashed reference line at the `70` sub-craft cap.
+   - Each Skills chart names its scale and cap in the chart subtitle (`dashed 424 Lv99 A+ base cap`, `dashed 70 sub-craft cap`), and hovering the dashed cap line shows a tooltip with the same text; there is no floating right-edge label that could overlap bar values. The legacy Combat / `/checkparam` card and compact Alter Ego Points card were removed from this tab in 1.1.0 (their raw fields remain stored in SQLite).
+2. **Trust Ascension** (`stats.html#trust-ascension`, moved off the Trusts page in 1.1.0) — displays **Alter Ego Points** (`alter_ego_points`, from passive incoming zoning packet `0x08E`) and **Registered Celestite** (`celestite`, from passive incoming zoning packet `0x08F`):
+   - **Alter Ego Points column chart:** 11 vertical bars (`Max HP`, `Max MP`, `STR`–`CHR`, `Combat Skills`, `Magic Skills`) on a `0–60` Y-axis with level labels on top and tooltips showing bonus, points spent, and next-level cost.
+   - **Summary & upgrade table:** `Unspent` (`/ 1,000` cap), `Total spent`, maxed upgrade count, and the full 11-row upgrade detail table.
+   - **Registered Celestite:** owned Celestite list plus a 6-row table across all 6 combat-type equipment sets (`Tank`, `Melee Fighter`, `Ranged Fighter`, `Offensive Caster`, `Healer`, `Support`) showing each slot's level and equipped Celestite.
+3. **Spells** — one sub-tab per spell category (**White Magic**, **Black Magic**, **Bard Songs**, **Ninjutsu**, **Summoner Pacts**, **Blue Magic**, **Geomancy**, each with learned count), plus **Unlearned by job** (grouped by job and sorted by learn level, with spells at or below the character's current job level highlighted in gold). Trusts are listed on the [Trusts](#trusts) page.
+4. **Equipment** — current equipped items by slot.
+5. **Merits & JP** — two vertical column charts:
+   - **Merit Points:** one wide, category-grouped, color-coded vertical column chart (`0–15` Y-axis) backed by static `site/web/ref/merit_points.json` (296 records across 8 categories: HP/MP, Attributes, Combat Skills, Magic Skills, Others, Weapon Skills, and Job Group 1 & 2). Job Group 1 and 2 filter dynamically to `status.mainJob`. Includes `Invested only` / `Show all` toggle, category legend, hover tooltips (`rank / cap`), and `unspent / max` + `limitPoints` summary.
+   - **Job Points:** vertical color-coded column chart (`0–20` Y-axis) for the current main job's 10 JP categories with `spent`, `unspent` (held cap 500), and `capacityPoints` (`30,000 CP = 1 JP`) summary, plus a collapsible table for other jobs that have JP or CP.
+6. **Currencies** — gil, sparks, accolades, bayld, login points, hallmarks, gallantry and other tracked currencies.
 
 ## Battle Stats
 
-The **Battle Stats** tab (site 0.10.0) reads your chat/battle `.log` files (saved by CharacterInfo, or by Windower's Logger plugin) and answers five questions about your fights. Each section opens with a one-line conclusion in plain English, then a chart or bars, then tables you can open for the detail. Only battle lines are used; chat and everything else in the log is ignored and not shown.
+The **Battle Stats** page (`battle_stats.html`) analyzes your character's chat/battle `.log` files stored in `<Name>-data\<Name>.db` (`log_events`, `fights`, `fight_participants`, `fight_enemies`) and answers two core questions (**Q1** and **Q2**; legacy Q3–Q5 were removed from display in v1.0.0 to keep the page focused). Every log line is preserved in `log_events`, while only battle lines are used for fight charts and tables.
 
-**Getting logs in.** The easiest way: in game, type `//ci log on` once (CharacterInfo 0.4.0; reload with `//lua reload characterinfo` after updating). The addon then saves every chat and battle line, with a time stamp, to `<Name>-data\logs\<Name>_YYYY.MM.DD.log`, one file per day, with no other addon to set up. `//ci log off` stops it and `//ci log status` shows the state. Log files from Windower's **Logger** plugin (also named like `Yourchar_2026.12.20.log`) work too: put them in `<Name>-data\logs\`, or use **Upload .log file** on the page. Uploads are saved there, never overwrite an existing file (a second copy gets " (2)"), and are limited to 32 MB each (`maxLogBytes` in [[Configuration]]). Nothing leaves your computer. Windower's Logger plugin writes its files to the `logs` folder inside your Windower folder, so copy them from there if you want to use them. A character with no logs yet sees a short guide instead of the sections.
+**Getting logs in:**
 
-**Timestamps.** The logs CharacterInfo writes always have `[HH:MM:SS]` in front of each line. For a standalone Logger file, turn on `<AddTimestamp>true</AddTimestamp>` in the Logger plugin's settings and set `<TimestampFormat>[%H:%M:%S] </TimestampFormat>`: the Logger's own default format has no square brackets, and the page only recognises the bracketed form. With stamps, the first chart uses real clock time, the trust comparison ranks by seconds per kill, and your job is placed on each fight's time. Without it everything still works, with battle-event steps instead of clock time; the page says so under the chart.
+- **Built-in addon logger (recommended):** Type `//ci log on` once in game (CharacterInfo 0.4.0+; `//ci log off` stops it, `//ci log status` shows status). CharacterInfo 0.5.0 writes `[HH:MM:SS]`-stamped lines to `<Name>-data\logs\<Name>_YYYY.MM.DD.log`, emits `[HH:MM:SS] [CharacterInfo] zone: <Zone Name> (<id>)` on log start and every zone change, and pushes batched lines directly to `POST /api/ingest/log-batch` when the site is running.
+- **Windower Logger plugin / manual upload:** Copy `.log` files into `<Name>-data\logs\` or click **Upload .log file** on the page (up to `32 MB` per file, `maxLogBytes` in [[Configuration]]). For standalone Logger files, enable `<AddTimestamp>true</AddTimestamp>` and set `<TimestampFormat>[%H:%M:%S] </TimestampFormat>` so timestamps use square brackets.
 
-**Controls.** *Log* (one log or all), *From* / *To* dates, *Encounter* (all fights, one battlefield, one area or one enemy), and, in the first section, *Fight* (one fight at a time). The numbers under the controls show fights, kills, damage dealt and damage taken for what is selected.
+**Archiving and disk cleanup:**
 
-1. **When did the fight heat up?** Party damage (gold) against enemy damage (red) over time. Red dots mark enemy danger spikes; green bands mark windows where weapon skills, skillchains and magic bursts landed together (the eight biggest are shown). Open *Spikes and in-sync windows* for each one with its time and detail.
-2. **Which trust lineup works best?** Lineups seen in your fights, split by content type: Field / CP, NM (named enemy) and Battlefield / BCNM, then by enemy. A lineup needs at least two fights to be ranked, and the page says when the fights were against different enemies. Open a lineup to see what each member contributed (damage, damage taken, healing, buffs and debuffs, weapon skills, skillchains, magic bursts).
-3. **Which job does each kind of damage best?** One card per damage type (melee, crits, ranged, weapon skills, nukes / magic, enspell / additional effect, skillchains, DoTs) ranking jobs by damage per fight they took part in. With only one job in your logs it shows that job and notes that more appear as you add logs. *All jobs in this selection* has the totals.
-4. **Who is taking the hits, and can healing keep up?** Share of damage taken per party member with avoidance, the healers' workload (casts, HP healed, who they healed), status effects removed and with what, and the heaviest hits, bursts in a row and knock-outs.
-5. **Which debuffs actually stick?** For each enfeeble or damage-over-time spell: casts, landed, resisted, no effect and a verdict (reliable at 85% or more, mostly lands at 60–84%, often resisted below 60%; fewer than 5 casts is too few to call), plus a breakdown by content type and the enemies that resisted most.
+- Once a `.log` file is imported and committed into `<Name>.db`, the server moves it from `<Name>-data\logs\` to `<Name>-data\logs\archive\` (when `archiveImportedLogs` is `true`).
+- The **Archived logs** strip shows archived file count and total size on disk, with a **Clear archived logs** button and an explicit inline confirmation bar. Confirming deletes only `.log` files strictly inside `<Name>-data\logs\archive\` and leaves all fight data in `<Name>.db` intact.
 
-**Which job is yours?** The log does not say, so the site cross-references it with its own data, per fight:
+**Controls & sections:**
 
-- *You:* the latest entry in `<Name>-data\job_history.json` (CharacterInfo 0.4.0) at or before the fight's time. A job swap in the middle of a session therefore credits the earlier fights to the first job and the later ones to the second, and the third section says so.
-- If there is no history yet, none at or before the fight, or the log has no timestamps, it uses the main job in `status.json` (whatever the log's date).
-- *Trusts:* their job comes from the site's trust data, by name.
-- *Anyone else* stays **Unknown**; the site never guesses.
-
-After updating the addon to 0.4.0, reload it in game with `//lua reload characterinfo` and run a capture (`//ci update`, or zone once) so the history starts and the new addon version shows up on the site.
-
+- **Controls:** *Log* (one log or all), *From* / *To* dates, *Encounter* (all fights, one battlefield, one area or one enemy), and *Fight* selector under Q1. Summary tiles show fights, kills, party damage dealt, and enemy damage taken.
+- **1. When did the fight heat up? (Q1):** Party damage (gold) against enemy damage (red) over time, with enemy danger spikes and in-sync burst windows (weapon skills, skillchains, magic bursts) plus expandable detail tables.
+- **2. Which trust lineup works best? (Q2):** Compares trust lineups seen in your fights, split by content type (Field / CP, NM, Battlefield / BCNM) and enemy, tracking lineup continuity across short kills and crediting each fight to the job you were on via `job_history` (falling back to `status` when no history entry precedes the fight).
 ## Inventories
 
 One tab per bag (used / max, sortable and filterable tables, "last seen" for Mog House bags, charge badges). A "where is…" search across all bags shows its results above the tabs.
@@ -215,16 +200,7 @@ Ordinary orb battlefields (BCNM, KSNM, KCNM, HKCNM) and ENMs do not allow trusts
 
 ![Black Mage at an EXP camp in Mass farming mode, with one trust swapped: the new score, the suggested score and what changed.](images/trusts-lineups-swap.png)
 
-### Trust Ascension (site 0.9.0, addon 0.3.0)
-
-Below the Trust lists and lineups, the **Trust Ascension** section shows your character's **Alter Ego Points** (`alter_ego_points.json`, from incoming zoning packet `0x08E`) and **Celestite** equipment (`celestite.json`, from incoming zoning packet `0x08F`):
-
-- **Alter Ego Points:** unspent points (`/ 1,000`), total spent (`/ 2,310`), maxed upgrade count, and all 11 upgrades (Max HP, Max MP, STR, DEX, VIT, AGI, INT, MND, CHR, Combat Skills, Magic Skills) with level/max, bonus, next-level cost, spent points, and progress bar.
-- **Celestite:** registered Celestite items and a 6×4 table across all 6 combat types (Tank, Melee Fighter, Ranged Fighter, Offensive Caster, Healer, Support) showing each slot's level (`Lv1`–`Lv3` or `Locked`) and equipped Celestite.
-- Older character folders written before CharacterInfo 0.3.0 show a brief note; reload the addon in game (`//lua reload characterinfo`) and zone once to capture both sections.
-
-![Trust Ascension section on the Trusts page showing Alter Ego Points and Celestite equipment.](images/trust-ascension.png)
-
+*Note:* **Trust Ascension** (Alter Ego Points and Registered Celestite) moved from this page to **Stats -> Trust Ascension** (`stats.html#trust-ascension`) in site 1.1.0.
 ## Scoring
 
 The weights behind lineup suggestions. **Save** writes `web\ref\lineups\weights.json`. **Reset** restores the defaults from `scoring_weights.json` (that file is never overwritten by the page). See [[Scoring-Weights]]. If you have saved custom weights, copy `weights.json` aside before extracting an upgrade.
@@ -304,11 +280,11 @@ The bar is information only; it makes no suggestion about what to do with in-gam
 
 ## Auto-refresh
 
-A page updates itself when the selected character's data files change, so you do not have to press F5 after a `//ci update`, a zone or a job change. Since site 0.7.9 it updates **in place**: the page is never reloaded for new data, and only the parts drawn from files whose content changed are redrawn.
+A page updates itself when the selected character's SQLite database (`<Name>.db`) updates, so you do not have to press F5 after a `//ci update`, a zone or a job change. It updates **in place**: the page is never reloaded for new data, and only the parts drawn from sections whose database snapshot changed are redrawn.
 
 **What triggers it**
 
-- The site checks a version for the selected character every 3 seconds. The check is a small request that answers "not modified" when nothing changed. The page updates only when the version differs from the one it was drawn from. It never updates on a timer alone.
+- The site polls `GET /api/version/<key>` for the selected character's database revision every 3 seconds. The check is a small request that answers "not modified" when nothing changed. The page updates only when the version differs from the one it was drawn from. It never updates on a timer alone.
 - The version is a hash of the contents of the character's `<Name>-data` files: the section files (`status.json`, `spells.json`, `currencies.json` and so on), `manifest.json` and the files in `bags\`. A file that is rewritten with the same contents, or only touched, does not change it.
 - The version moves only after the files have stayed unchanged for a short settle time (1.5 seconds by default, `refreshSettleSeconds` in [[Configuration]]). The addon writes a whole update as a burst of files, with `manifest.json` written near the end of each burst. Because the site waits for quiet, it does not depend on the order of the writes and never draws a half-written update. The addon's temporary `.tmp` and `.old` files are not part of the version.
 - The Characters page watches `characters.json` instead. Another character's data, and anything in `notes\`, does not touch the page.
@@ -343,9 +319,9 @@ The line in the page header says what happened, in plain words (times are your c
 
 - After an update that redrew something: `Updated 23:44: trust lists, lineups`. A tab that will be redrawn when you open it is shown as, for example, `Spells (when opened)`.
 - After new data that changed nothing on the page you are looking at: `Data checked 23:44: nothing on this page changed`.
-- Next to it, the data age and the "files not ok" notice are drawn again from the new `manifest.json`, so they are current after every update.
+- Next to it, the data age and section health notice are drawn again from `GET /api/character/<key>/sections` (backed by `<Name>.db`), so they are current after every update. Updates to `alter_ego_points` or `celestite` redraw only the **Trust Ascension** tab.
 - If the site server stops: `Auto-refresh paused: the site server is not reachable`. Start the site again and reload the page.
-- With no characters yet, or no data for the selected character, the page fills in as soon as data appears. A missing `spells.json` shows "Spells have not been captured yet." and fills in when the file arrives.
+- With no characters yet, or no data for the selected character, the page fills in as soon as data appears in `<Name>.db`. A missing `spells` section shows "Spells have not been captured yet." and fills in when the snapshot arrives.
 
 **After an addon update**
 

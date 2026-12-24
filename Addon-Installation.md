@@ -1,6 +1,6 @@
 # Addon installation
 
-CharacterInfo is a Windower 4 addon that writes one character's data as JSON files for the FFXI Character Info site. Version **0.2.4**, data format "CharacterInfo data spec v0.2" (`schemaVersion "0.2"`). Commands: `//ci` (long form `//characterinfo`).
+**CharacterInfo** is a Windower 4 addon (current version **0.5.0**, data format `schemaVersion "0.2"`) that captures one character's live data for the FFXI Character Info site, writes durable local JSON and optional chat/battle log spool files, and pushes snapshots and batched log lines directly to the local site server on `http://127.0.0.1:8765`. Commands: `//ci` (long form `//characterinfo`).
 
 Third-party addons are not made or supported by the game's publisher.
 
@@ -8,51 +8,37 @@ Third-party addons are not made or supported by the game's publisher.
 
 1. From the release zip, copy `addon\characterinfo\` into `<Windower>\addons\`.
    In a source checkout the same folder is `characterinfo\` at the repository root.
-2. The folder includes `data\settings.xml` with the basic settings. `output_root` is relative to the Windower4 folder, so the default `..\FFXI-Character` means a folder beside Windower4; an absolute path also works. Packet requests are allowed and every section is on. Change those settings only if you need to; see [[Addon-Configuration]].
+2. The folder includes `data\settings.xml` with the default settings:
+   - `output_root` defaults to `../FFXI-Character` (relative to `Windower4`, so a sibling folder; an absolute path also works).
+   - `ingest_enabled` defaults to `true`, pushing to `http://127.0.0.1:8765` with a `0.2`-second socket timeout, `50`-line / `5`-second log batching, and a `30`-second circuit-breaker backoff if the site is not running (falling back seamlessly to disk files so the game never stalls and zero data is lost).
+   - `chat_log` defaults to `false` (enable in game with `//ci log on` if you want Battle Stats logging).
+   - Packet requests are allowed and every section is enabled. Change settings only if needed; see [[Addon-Configuration]].
 3. In game: `//lua load characterinfo`. To unload: `//lua unload characterinfo`.
 4. Optional autoload: add `lua load characterinfo` to `<Windower>\scripts\init.txt`.
-5. When a character logs in, the addon waits `login_delay` (15 seconds), then writes `characters.json` and a `<Name>-data\` folder under `output_root`. The first time, a console window flashes briefly while the folders are created (see [[Addon-Configuration]]). If you are already in game when you load it, the same happens 15 seconds after the load; you can also run `//ci update` after that, or zone once. Then start the site as in [[Installation]].
+5. When a character logs in, the addon waits `login_delay` (15 seconds), then writes `characters.json` and `<Name>-data\` under `output_root` and pushes snapshots to the site if it is running. The first time a character's folders are created, a console window flashes briefly (see [[Addon-Configuration]]). If you are already in game when you load it, the same happens 15 seconds after load; you can also run `//ci update` after that, or zone once. Then start the site as in [[Installation]].
 
 ## Automatic sync at start
 
-After the first install you do not have to copy the addon again. Each time you run `start-site.bat` (or `start-site.ps1`), the start script first runs a small PowerShell script, `sync-characterinfo.ps1`, that keeps Windower's copy of the addon in step with the copy that came with the site (`addon\characterinfo\` in the release zip).
+After the first install you do not have to copy the addon again. Each time you run `start-site.bat` (or `start-site.ps1`), the start script first runs `sync-characterinfo.ps1` to keep Windower's copy of the addon in step with `addon\characterinfo\`.
 
-- **What it compares.** The addon's code files: the `.lua` files, plus `README.md` when the folder has one (the release zip has none, so only the `.lua` files count there). It hashes each file with SHA-256 and compares one overall fingerprint of the shipped files with the same files in the installed copy. A file missing from the installed copy counts as different.
-- **When they match.** It prints `CharacterInfo up to date (<version>)` and writes nothing.
-- **When they differ.** It copies only those shipped files over the installed ones, and prints `CharacterInfo updated to <version>. If you're in game, run //lua reload characterinfo.` The version is read from `characterinfo.lua`. The addon in game keeps running its old code until you reload it. The site shows the new addon version (Home page, "Addon version") only once the addon has been reloaded (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
-- **What it never touches.** `data\settings.xml` (your settings), anything else in `data\`, and anything the addon writes. It makes no backup and deletes nothing.
-- **When it cannot work.** If the Windower addons folder is not there, it says so (for example `Windower addons folder not found: ...`) and skips. If the addons folder exists but has no `characterinfo` folder yet, it says the addon is not installed there and skips; do the one-time install above. Any other problem prints a single `CharacterInfo sync skipped: ...` line. The site starts in every case.
+- **What it compares:** The addon's code files (`.lua` files, plus `README.md` when present). It hashes each file with SHA-256 and compares the overall fingerprint against the installed copy. A missing file counts as different.
+- **When they match:** Prints `CharacterInfo up to date (<version>)` and writes nothing. For site-only upgrades (such as site `1.0.0 -> 1.1.0` while already on CharacterInfo `0.5.0`), **no in-game reload is needed**.
+- **When they differ:** Copies only the shipped code files over the installed ones and prints `CharacterInfo updated to <version>. If you're in game, run //lua reload characterinfo.` The addon in game keeps running its old code until you reload it (`//lua reload characterinfo`) and run a capture (`//ci update`, or the next login or zone change).
+- **What it never touches:** `data\settings.xml`, anything else in `data\`, and anything the addon writes. It makes no backup and deletes nothing.
+- **When it cannot work:** If the Windower addons folder is missing or has no `characterinfo` folder yet, it prints a single status line and skips. The site starts in every case.
 
 **Where Windower is.** The script looks, in this order, at:
 
 1. the environment variable `FFXI_CHARACTERINFO_DIR`, set to the full path of the installed `characterinfo` folder (for example `D:\Games\Windower4\addons\characterinfo`);
-2. the first line that is not empty and does not start with `#` in a text file named `characterinfo-path.txt`, next to `start-site.bat`, holding that same path;
-3. the default: `Windower4\addons\characterinfo` next to the `FFXI-Character` folder, which is where the folder layout in [[Installation]] puts it.
+2. the first non-empty, non-`#` line in `characterinfo-path.txt` next to `start-site.bat`, holding that same path;
+3. the default: `Windower4\addons\characterinfo` next to the `FFXI-Character` folder, matching the layout in [[Installation]].
 
-In a source checkout, `site\start-site.bat` runs the same script from `packaging\` against the checkout's `characterinfo\` folder; there, `site\..\..\Windower4` is only a default, so setting one of the two options above is usually needed.
+## Upgrading manually
 
-## What it writes
+If you do not use the automatic sync, copy the new `.lua` files from `addon\characterinfo\` over `<Windower>\addons\characterinfo\`, keeping your existing `data\settings.xml`, then run `//lua reload characterinfo` in game.
 
-```
-<output_root>\                     default ..\FFXI-Character, relative to the Windower4 folder (a folder beside Windower4)
-  characters.json                  index of all characters (other characters' entries are kept)
-  <Name>-data\
-    manifest.json                  one entry per existing file
-    status.json  profile_stats.json  skills.json  equipment.json  merits.json  job_points.json  currencies.json
-    weaponskills.json  abilities.json  key_items.json  spells.json  trusts.json  missions.json  quests.json  travel.json
-    bags\<bag>.json
-    notes\                         created empty by the addon; only the website writes in it
-```
+## Read-only guarantee
 
-- `skills.json` (since 0.2.4): the crafting skills (Fishing to Synergy) can also carry `rank` (0–10), `rankName` (Amateur … Expert) and `capped` (`true` when skill-ups have stopped until the rank test), plus a top-level `craftRanks` with where and when they were read (the game's incoming 0x062 packet). They appear only after `//lua reload characterinfo` and a fresh capture; until then they are left out, and the Recipes page shows no rank.
-- Writes are atomic (a temp file, then a swap).
-- UTF-8, LF, sorted keys, 2-space indentation (when `pretty_print` is on).
-- The addon does not send anything except the client's own information requests (stats and currencies), and only while `allow_packet_requests` is on. It does not contact the internet.
-- It never writes or reads `site\`, other addons' folders, or any file it does not own. It creates `notes\` empty but never writes in it. It deletes only its own `.tmp` / `.old` siblings.
-- It never exports passwords, account data, server id, the character's entity id, linkshell, party or friends. The character name is the only identity.
-
-Private caches, which the site never reads, live under the addon's `data\_cache\`. If a cache is lost, travel blocks and weapon-skill samples are rebuilt from the addon's own `travel.json` / `weaponskills.json`.
-
-## Upgrading the addon
-
-With the automatic sync above, starting the new site is enough: the start script copies the new addon files into Windower and tells you to run `//lua reload characterinfo` if you are in game. You can still do it by hand: unload the addon, replace `<Windower>\addons\characterinfo\` with the new copy from the zip, keep the existing `data\` folder if you have changed settings, and load it again. Details are in [[Updating]]. What changed in each version: [[Addon-Changelog]].
+- Does not automate gameplay, movement, combat, or input.
+- Writes only local spool files under `output_root` and pushes snapshots/log lines only to `127.0.0.1` (loopback).
+- With `allow_packet_requests` enabled (default), sends only the same passive status/currency info requests the client sends when opening those menus (0x061, 0x10F, 0x115), and with `auto_checkparam` enabled, runs the standard `/checkparam <me>` text command after login/job change.

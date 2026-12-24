@@ -2,44 +2,48 @@
 
 The site reads `site\server\config.json` if it exists, otherwise `site\server\config.default.json`. To change a setting, copy `config.default.json` to `config.json` and edit the copy. Upgrades ship only `config.default.json`, so they do not replace `config.json`.
 
-`dataRoot`, `webRoot` and `travelRefDir` (and `logDir`, if you set it) are resolved relative to the folder that contains the config file (`site\server\`).
+`dataRoot`, `webRoot`, `travelRefDir`, `characterDb` (if set) and `logDir` (if set) are resolved relative to the folder that contains the config file (`site\server\`).
 
 ## Settings
 
 | Key | Default | Meaning |
 |---|---|---|
 | `host` | `127.0.0.1` | Listen address. Must be `127.0.0.1` or `localhost`. The process always binds `127.0.0.1`; any other value makes the server exit. |
-| `port` | `8765` | Listen port (always on 127.0.0.1 only). |
-| `dataRoot` | `../..` | Folder with `characters.json`, relative to the `server\` folder (so the folder that contains `site\`). |
-| `webRoot` | `../web` | Folder with the pages, relative to the `server\` folder. |
-| `refreshSettleSeconds` | `1.5` | How long a character's data files must stay unchanged before [[Site-Usage#auto-refresh]] reports a new version. |
+| `port` | `8765` | Listen port (always on `127.0.0.1` only). |
+| `dataRoot` | `../..` | Folder containing `<Name>-data\` character folders (and `characters.json` spool), relative to `server\` (so the folder that contains `site\`). |
+| `webRoot` | `../web` | Folder with the web pages and read-only `ref\` data, relative to `server\`. |
+| `characterDb` | `""` (empty) | Optional override path to a single SQLite database file (legacy shared mode or testing). When empty (default since 1.1.0), the server uses one database per character at `<dataRoot>\<Name>-data\<Name>.db`. |
+| `autoImportOnStartup` | `true` | On startup, migrate any legacy `character_data.db` (if needed) and idempotently import spool JSON files and unimported `logs\*.log` files into each character's SQLite database. |
+| `archiveImportedLogs` | `true` | Move committed `.log` files from `<Name>-data\logs\` into `<Name>-data\logs\archive\` after they are stored in SQLite. |
+| `maxIngestBytes` | `8388608` | Maximum request body size for localhost HTTP ingest endpoints (8 MB). |
 | `maxUploadBytes` | `26214400` | Largest note upload (25 MB). |
+| `maxLogBytes` | `33554432` | Largest Battle Stats `.log` upload (32 MB). |
 | `allowedNoteExtensions` | `.md` `.txt` `.pdf` `.png` `.jpg` `.jpeg` `.gif` `.webp` | Note types the Notes page accepts. |
-| `checkMagicBytes` | `true` | Uploads must really be the type their extension says. |
+| `checkMagicBytes` | `true` | Note uploads must match the file type their extension claims. |
+| `refreshSettleSeconds` | `1.5` | Settle delay before [[Site-Usage#auto-refresh]] publishes a new database revision. Not in `config.default.json`; add it to `config.json` to override. |
 | `travelRefDir` | unset | Optional other folder for travel reference data. When unset, the site uses `<webRoot>\ref\travel`. |
 | `campaignTicker` | `true` | Show the [campaign bar](Site-Usage#campaign-ticker) and let the server fetch the public campaign list. `false` hides the bar and stops all internet requests. |
 | `campaignRegion` | `eu` | `eu` or `us`: which PlayOnline feed to read (European times in GMT/BST, or North American times in PST/PDT). Other values are treated as `eu`. |
-| `campaignRefreshMinutes` | `60` | How often the server fetches (15 to 1440). A failed fetch is tried again after 10 minutes. Not in `config.default.json`; add it to `config.json` to change it. |
-| `campaignCacheFile` | unset | Optional other path for the saved list. When unset, the site uses `campaigns-cache.json` in the log folder. |
+| `campaignRefreshMinutes` | `60` | How often the server fetches (15 to 1440). A failed fetch is tried again after 10 minutes. Not in `config.default.json`; add it to `config.json` to override. |
+| `campaignCacheFile` | unset | Optional other path for the saved campaign list. When unset, the site uses `campaigns-cache.json` in the log folder. |
 | `logDir` | unset | Optional other folder for `site-requests.log`. When unset, the site uses `<webRoot>\..\logs` (that is, `site\logs`). |
 
-`config.default.json` does not include `travelRefDir`, `logDir`, `campaignRefreshMinutes` or `campaignCacheFile`; omit them unless you need to override them.
+`config.default.json` omits `refreshSettleSeconds`, `travelRefDir`, `logDir`, `campaignRefreshMinutes` and `campaignCacheFile`; add them to `config.json` only when overriding.
 
-The campaign bar is the only thing the site fetches from the internet: one small request about once an hour to `www.playonline.com`, nothing about you or your characters sent. With `campaignTicker` set to `false` the site makes no internet request.
+The campaign bar is the only thing the site fetches from the internet: one small request about once an hour to `www.playonline.com`, sending nothing about you or your characters. With `campaignTicker` set to `false`, the site makes no outbound internet requests.
 
 ## Command-line options
 
 These override the config file:
 
 ```
-ffxi-character-info.exe [--port N] [--host 127.0.0.1] [--config PATH] [--data-root DIR] [--web-root DIR] [--no-browser] [--version]
+ffxi-character-info.exe [--port N] [--host 127.0.0.1] [--config PATH] [--data-root DIR] [--web-root DIR] [--char-db PATH] [--no-browser] [--version]
 ```
 
-`--host`, if given, must also be `127.0.0.1` or `localhost`.
-
-Environment variables: `FFXI_SITE_PORT`, `FFXI_SITE_CONFIG`. The config path is chosen in this order: `--config`, then `FFXI_SITE_CONFIG`, then `server\config.json` if it exists, otherwise `server\config.default.json`.
-
-Arguments given to `start-site.bat` or `start-site.ps1` are passed on to the exe.
+- `--host`, if given, must be `127.0.0.1` or `localhost`.
+- `--char-db` sets `characterDb` (overrides per-character `<Name>-data\<Name>.db` mode with a single SQLite file path).
+- Environment variables: `FFXI_SITE_PORT`, `FFXI_SITE_CONFIG`. Config resolution order: `--config`, then `FFXI_SITE_CONFIG`, then `server\config.json` if present, otherwise `server\config.default.json`.
+- Arguments given to `start-site.bat` or `start-site.ps1` are passed through to the exe.
 
 The start scripts also read two settings for the addon sync that runs before the server starts (see [[Addon-Installation]]). Neither is a site setting; the exe does not read them:
 
@@ -50,13 +54,32 @@ The start scripts also read two settings for the addon sync that runs before the
 
 With neither, the sync uses `Windower4\addons\characterinfo` next to the `FFXI-Character` folder.
 
+## Localhost HTTP API (`127.0.0.1` only)
+
+All web pages read character data exclusively from SQLite through `/api/*` (zero `/data/*` requests):
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/characters` | Lists characters from each `<Name>-data/<Name>.db`, sorted most-recently-updated first. |
+| `GET /api/character/<key>/sections` | Returns manifest-equivalent section metadata (`files[]`) for all 19 sections and 18 `bag:<name>` bags. |
+| `GET /api/character/<key>/<section>` | Returns one section or bag JSON payload strictly from `<Name>.db` (accepts `bag:<name>` and `bag.<name>`). |
+| `GET /api/version/<key>` | Returns the database revision token for auto-refresh polling. |
+| `POST /api/ingest/snapshot` | Accepts a section or bag JSON snapshot pushed by CharacterInfo 0.5.0. |
+| `POST /api/ingest/log-batch` | Accepts batched base64-encoded chat/battle log lines pushed by CharacterInfo 0.5.0. |
+| `POST /api/ingest/import-logs` | Triggers an idempotent import of unimported `.log` files from `<Name>-data/logs/`. |
+| `GET /api/logs/archive` | Lists archived `.log` file count and total size in `<Name>-data/logs/archive/`. |
+| `POST /api/logs/archive/clear` / `DELETE /api/logs/archive` | Deletes `.log` files strictly inside `<Name>-data/logs/archive/` (keeps all SQLite rows intact). |
+| `GET/PUT/DELETE /api/notes/<key>/...` | Manages plain note files under `<Name>-data/notes/` (outside SQLite). |
+
 ## Logs
 
-`site\logs\site-requests.log` records start-ups, refused requests (403 and 409, with the reason, method, path, and the Origin, Host and Referer headers) and server errors. It never records cookies, passwords or file contents. It is capped at about 1 MB × 3 files (`site-requests.log`, `.1` and `.2`) and rotates by itself. The zip ships an empty `logs\` directory and no log files.
+`site\logs\site-requests.log` (or `logDir`) records start-ups, refused requests (403 and 409, with the reason, method, path, and the Origin, Host and Referer headers) and server errors. It rotates at 5 MB (3 backups) and never records cookies, passwords or file contents.
 
 ## Security
 
-- Listens on 127.0.0.1 only, never on your network.
-- Requests must name the site itself as Host (`127.0.0.1:<port>` or `localhost:<port>`). Changes (upload, new folder, delete, saving weights) need the site's private request header (`X-FFXI-Site: 1`) and are refused when they carry another site's Origin. Only origins on 127.0.0.1, localhost or [::1] (with or without the port) are accepted; a "null" Origin is refused. Other websites cannot change your files.
-- Serves only files the addon listed in its manifest, plus your notes. `.tmp` / `.old` files are never read.
-- Pages run under a strict Content-Security-Policy (no remote scripts, styles or images).
+- Binds `127.0.0.1` only.
+- Rejects any request whose `Host` is not `127.0.0.1:<port>` or `localhost:<port>`.
+- Write requests (notes, scoring weights, battle log uploads, archive clearing) require matching same-origin `Origin` / `Referer` headers and `X-FFXI-Site: 1` (403 on mismatch).
+- Localhost ingest endpoints (`/api/ingest/*`) enforce loopback client address, valid `Host`, and `maxIngestBytes`.
+- Path traversal and symlinks outside the character's `<Name>-data\` folder are refused.
+- Strict Content-Security-Policy on every page (no inline scripts, no external CDNs, 100% offline assets).
