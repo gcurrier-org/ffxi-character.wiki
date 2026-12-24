@@ -4,6 +4,14 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 1.3.1
+
+- **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
+- **Compare script picker filter.** **Compare script** on **Trusts -> Lineups** now lists only the active character's trust scripts, named `<character>-<job>-<situation>[-n].txt` in lowercase, where `<character>` is the active character and `<job>` is one of the 22 three-letter FFXI job abbreviations (`war`, `mnk`, `whm`, `blm`, `rdm`, `thf`, `pld`, `drk`, `bst`, `brd`, `rng`, `sam`, `nin`, `drg`, `smn`, `blu`, `cor`, `pup`, `dnc`, `sch`, `geo`, `run`). Scripts for every job of that character stay selectable, whatever the current main job. Other characters' scripts are not listed.
+- **Trust-summon content check.** A file whose name matches but that contains no `input /ma "<Trust>" <me>` trust-summon line (for example an equipset script saved under a trust-style name) is not listed, and `/api/scripts/file` refuses it. The folder itself is not changed.
+- **Ignored note.** The note beside the list now reads `N files ignored (not a trust script for this character)`. It counts non-standard names, other characters' scripts, and matching names without a trust-summon line. If the script chosen for comparison is no longer listed, the Compare script card and the overlay are cleared.
+- **Documentation:** Updated the root `README.md`, [[Site-Usage]] (Lineups section) and this changelog for 1.3.1. The Trusts Lineups screenshots from 1.3.0 are unchanged. `characterinfo/README.md` needed no change.
+
 ## 1.3.0
 
 - **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
