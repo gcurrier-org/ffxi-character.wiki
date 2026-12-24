@@ -4,6 +4,15 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 1.1.1
+
+- **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
+- **3-layer attribute breakdown.** In the game's profile packet (`0x061`), the points from attribute merits are included in `attributes.<stat>.base`. The Characters page Attribute radar chart and the Stats -> Character Stats Attributes stacked column chart now split each attribute into **Job base** (`base - merit`), **Merits** (attribute merit points) and **Gear / effects** (`added`). Job base + Merits + Gear / effects always equals the displayed total; if the merits section is missing, the merit layer is 0.
+- **Characters page.** The Attribute radar chart draws three overlaid polygons (inner to outer: Job base, Job base + Merits, total with Gear / effects) in 50-point rings. The page checks `GET /api/character/<key>/sections` before reading `GET /api/character/<key>/merits`, so a character without a merits snapshot causes no 404.
+- **Stats -> Character Stats.** The Attributes stacked column chart shows Job base, Merits and Gear / effects as three stacked segments, with the breakdown under each bar.
+- **Wording cleanup.** The page footer now says "local SQLite database view of CharacterInfo data"; the `char_db.py` module docstring and the `--data-root` / `--char-db` `--help` texts describe the per-character databases.
+- **Documentation:** Updated the root `README.md` for 1.1.1. `characterinfo/README.md` needed no change.
+
 ## 1.1.0
 
 - **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed. Only when upgrading the addon from a version older than `0.5.0`, reload it in game (`//lua reload characterinfo`) and run a capture.

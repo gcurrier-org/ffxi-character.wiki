@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently **1.1.0**).
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently **1.1.1**); since 1.1.1 it reads "local SQLite database view of CharacterInfo data".
 
 Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
@@ -41,7 +41,7 @@ All screenshots on this page are from the bundled example character, Testchar (f
 
 Because Final Fantasy XI runs one character at a time, the Characters page displays the **active (most recently updated) character** prominently as a hero card alongside a **7-axis inline SVG Attribute radar chart** (`STR`, `DEX`, `VIT`, `AGI`, `INT`, `MND`, `CHR`) pulled from `GET /api/character/<key>/profile_stats`:
 
-- **Two overlaid polygons:** job-base attributes vs. base + gear/effect modifiers, auto-scaled in 50-point rings, with vertex labels, legend, and hover tooltips.
+- **Three overlaid layers** (since 1.1.1, inner to outer): **Job base**, **Job base + Merits**, and the total with **Gear / effects**. In the game's profile packet (`0x061`), attribute merit points are included in `base`, so Job base is `base` minus the attribute merits, Merits is the merit points, and Gear / effects is `added`. The chart is auto-scaled in 50-point rings, with vertex labels showing the breakdown (`total (job base+merits+gear / effects)`), a legend, and hover tooltips listing each layer. The page checks `GET /api/character/<key>/sections` before reading the `merits` section, so a character without merits causes no 404; if merits are missing, the merit layer is 0.
 - **Character switcher:** a compact character switcher appears only when more than one per-character SQLite database exists.
 - **Summary tiles:** show character count, site version, and the addon version that wrote the latest capture.
 
@@ -52,7 +52,7 @@ Because Final Fantasy XI runs one character at a time, the Characters page displ
 The Stats page (`stats.html`) is organized into **6 tabs** in this order (links to `#skills` redirect to **Character Stats**):
 
 1. **Character Stats** — Status summary strip (main/sub job, item level, Superior/Master level, nation rank, zone, HP/MP, job levels) followed by a responsive **2x2 grid of vertical SVG column bar charts**:
-   - **Attributes:** stacked vertical bars showing job base + gear/effect modifiers (`STR` through `CHR`).
+   - **Attributes:** stacked vertical bars showing **Job base**, **Merits** and **Gear / effects** (`STR` through `CHR`, since 1.1.1), with the breakdown under each bar and hover tooltips listing each layer.
    - **Combat Skills:** vertical column chart scaled `0–600` with a dashed reference line at the `424` Lv 99 A+ base cap.
    - **Magic Skills:** vertical column chart scaled `0–450` with a dashed reference line at the `424` Lv 99 A+ base cap.
    - **Crafting Skills:** vertical column chart scaled `0–110` with a dashed reference line at the `70` sub-craft cap.
