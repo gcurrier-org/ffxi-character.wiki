@@ -4,6 +4,18 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 1.1.0
+
+- **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed. Only when upgrading the addon from a version older than `0.5.0`, reload it in game (`//lua reload characterinfo`) and run a capture.
+- **One SQLite database per character (`<Name>-data/<Name>.db`).** Replaces the shared `character_data.db` from 1.0.0. Each character's snapshots, history, ingested logs and battle stats live in its own database (WAL mode, `foreign_keys=ON`). On first startup, a legacy `character_data.db` is migrated into the per-character databases with row-count verification and left untouched as a backup.
+- **The site reads character data only from the database.** Every page reads through `GET /api/characters`, `GET /api/character/<key>/sections` and `GET /api/character/<key>/<section>`, and live refresh polls database revisions through `GET /api/version/<key>`. The JSON files and addon pushes are only imported into the database. Notes stay plain files under `<Name>-data/notes/`, served through `/api/notes/<key>/...`. Static game reference data stays read-only under `site/web/ref/`.
+- **Characters page.** Shows the active (most recently updated) character beside a 7-axis inline SVG Attribute radar chart (`STR`, `DEX`, `VIT`, `AGI`, `INT`, `MND`, `CHR`) with job base and base + gear/effects overlaid, in 50-point rings. A compact character switcher appears only when more than one character database exists.
+- **Stats page, new tab order:** Character Stats, Trust Ascension, Spells, Equipment, Merits & JP, Currencies.
+  - **Character Stats** merges the old Attributes & combat and Skills tabs: the Status strip plus a 2x2 grid of vertical SVG column charts (Attributes stacked base + gear/effects, Combat Skills `0-600`, Magic Skills `0-450`, Crafting Skills `0-110`). The Combat / `/checkparam` card and the compact Alter Ego Points card are no longer shown (the data stays in the database). The dashed cap lines on the Skills charts have no floating value label; each chart's subtitle names its cap, and hovering the dashed line shows the same text.
+  - **Trust Ascension** moved from the Trusts page to its own Stats tab: an 11-bar Alter Ego Points column chart (`0-60`), summary figures, the upgrade detail table, and Registered Celestite with the six combat-type sets.
+  - **Merits & JP:** a category-grouped, color-coded Merit Points column chart (`0-15`), with Job Group 1 and 2 filtered to the current main job and an invested-only / show-all toggle, plus the current main job's 10-category Job Points column chart (`0-20`). Merit categories come from the new static `site/web/ref/merit_points.json`.
+  - **Spells, Equipment and Currencies** are unchanged.
+
 ## 1.0.0
 
 - **Shared SQLite character database (`character_data.db`).** Separate from the static read-only recipe/reference database (`web/ref/ref.db`). Stores character registry, current snapshots + append-only history for all 19 sections and 18 `bag:<name>` bags, **every** chat/battle log line (`log_events`, never dropping non-battle lines), and deterministically rebuildable combat tables (`fights`, `fight_participants`, `fight_enemies`). Runs in WAL mode with versioned migrations (`schema_version`).
