@@ -35,7 +35,7 @@ The [Changes](#changes) tab lists what changed in a character's data since you l
 
 A slim [campaign bar](#campaign-ticker) under the page title lists the current and upcoming game campaigns.
 
-All screenshots on this page are from the bundled example character, Testchar (fictional data). The campaign bar in them shows the real campaign list from the day the pictures were taken.
+Screenshots on this page are from the bundled example character, Testchar (fictional data), except the Characters page and Stats -> Character Stats screenshots, which are from site 1.1.1. The campaign bar in them shows the real campaign list from the day the pictures were taken.
 
 ## Characters (`index.html`)
 
@@ -45,7 +45,7 @@ Because Final Fantasy XI runs one character at a time, the Characters page displ
 - **Character switcher:** a compact character switcher appears only when more than one per-character SQLite database exists.
 - **Summary tiles:** show character count, site version, and the addon version that wrote the latest capture.
 
-![The Characters page, with a card for the example character Testchar.](images/characters.png)
+![The Characters page in site 1.1.1: the active character beside the 7-axis Attribute radar chart with three layers, inner to outer: Job base, Job base + Merits, and the total with Gear / effects. Axis labels show total (job base+merits+gear / effects), with the legend below.](images/characters.png)
 
 ## Stats
 
@@ -67,6 +67,8 @@ The Stats page (`stats.html`) is organized into **6 tabs** in this order (links 
    - **Merit Points:** one wide, category-grouped, color-coded vertical column chart (`0–15` Y-axis) backed by static `site/web/ref/merit_points.json` (296 records across 8 categories: HP/MP, Attributes, Combat Skills, Magic Skills, Others, Weapon Skills, and Job Group 1 & 2). Job Group 1 and 2 filter dynamically to `status.mainJob`. Includes `Invested only` / `Show all` toggle, category legend, hover tooltips (`rank / cap`), and `unspent / max` + `limitPoints` summary.
    - **Job Points:** vertical color-coded column chart (`0–20` Y-axis) for the current main job's 10 JP categories with `spent`, `unspent` (held cap 500), and `capacityPoints` (`30,000 CP = 1 JP`) summary, plus a collapsible table for other jobs that have JP or CP.
 6. **Currencies** — gil, sparks, accolades, bayld, login points, hallmarks, gallantry and other tracked currencies.
+
+![Stats -> Character Stats in site 1.1.1: the status strip above the 2x2 chart grid. The Attributes stacked column chart shows Job base, Merits and Gear / effects, with the breakdown under each bar (for example 81+8+158, or 85+59 where there are no attribute merits).](images/stats-attributes-3layer-v1.1.1.png)
 
 ## Battle Stats
 
