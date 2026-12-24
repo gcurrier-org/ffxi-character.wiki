@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently **1.2.0**); since 1.1.1 it reads "local SQLite database view of CharacterInfo data".
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently **1.3.0**); since 1.1.1 it reads "local SQLite database view of CharacterInfo data".
 
 Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
@@ -35,7 +35,7 @@ The [Changes](#changes) tab lists what changed in a character's data since you l
 
 A slim [campaign bar](#campaign-ticker) under the page title lists the current and upcoming game campaigns.
 
-Screenshots on this page are from the bundled example character, Testchar (fictional data), except the Characters page and Stats -> Character Stats screenshots, which are from site 1.1.1, and the Battle Stats screenshots, which are from site 1.2.0. Screenshots of Scratcht's data are used as working examples. The campaign bar in them shows the real campaign list from the day the pictures were taken.
+Screenshots on this page are from the bundled example character, Testchar (fictional data), except the Characters page and Stats -> Character Stats screenshots, which are from site 1.1.1, the Battle Stats screenshots, which are from site 1.2.0, and the Trusts Lineups radar screenshots, which are from site 1.3.0. Screenshots of Scratcht's data are used as working examples. The campaign bar in them shows the real campaign list from the day the pictures were taken.
 
 ## Characters (`index.html`)
 
@@ -196,6 +196,15 @@ Pick a **Main job** and a **Situation**; the tab shows three lineups of five lea
 - **Farming mode.** *Situation default*, *Mass farming (AoE helps)* or *Linking camps / dungeons (AoE hurts)*. It only changes open-field situations; in battlefields and other closed content the box is greyed out. See [[Scoring-Weights#farming-modes]].
 - **Swap.** Under each lineup, choose a trust to swap out, then a learned trust of the same kind (tank, healer, support, damage) to swap in. The score is recalculated at once, the old suggested score stays beside it, and a line says what changed and why (for example `+1.5 (synergy +1.5)` and each trust's reasons). The script and file follow the swap. **Undo swaps** returns to the suggestion. Trusts you marked not available, or Unity Concord trusts while those are switched off, are labelled in the list.
 - **How Refresh and the farming mode count** (at the bottom) explains the Refresh rule, the BG-Wiki learn levels and Ulmia's Ballad at about 50% MP, which is a player observation rather than a documented value.
+- **Lineup radar (since 1.3.0).** Each lineup card shows a `0–100` 6-axis radar: **Survival**, **Healing**, **Buffs**, **Physical**, **Magic / MB** and **Utility**. The amber shape is the base lineup. A **Synergy** badge under the lineup score lists documented trust pairs, skillchain-to-magic-burst (SC→MB) chains and job reactions. Swapping a trust, or choosing **Undo swaps**, redraws that card's radar at once.
+  - **Show Ascension / Celestite layer:** adds a teal shape for the relative progress of the lineup's Alter Ego Point and Celestite boosts (on when Ascension data is captured). The line under each radar gives the raw boosts, for example `Ascension: AEP +250 HP · Tank: +50 Def · Healer: +10 MDB`. A Healer's `Celestite (M. Def.)` counts toward Survival, `Combat Skills +0` adds `0`, and non-combat `Special` trusts get no Celestite. If Ascension data is missing or locked, the box is greyed out and only the base shape is shown.
+- **Windower scripts folder (since 1.3.0).** Type the path of your Windower scripts folder (for example `Windower4\\scripts`) and choose **Save folder**. The folder is remembered in `config.json` (`scriptsDir`). **Compare script** then lists only files named `<character>-<mainjob>-<situation>[-n].txt` in lowercase, such as `scratcht-rdm-escha-zitah.txt`; a note beside the list counts other `.txt` files that were ignored because their names do not follow that pattern. Older names such as `trust-default.txt` are ignored until they are renamed.
+- **Compare script (since 1.3.0).** Choosing a script shows a **Compare script** card above the lineups with its trusts, its radar and its Synergy badge, scored the same way as the generated lineups. Trusts in the script that are not recognized, or that your character has not learned, are flagged on the card. **Clear** closes the card.
+- **Overlay script on lineups (since 1.3.0).** With a script chosen, tick **Overlay script on lineups** to draw that script as a dashed blue outline on each lineup card's radar.
+
+![Trusts, Lineups tab in site 1.3.0: Scratcht as Red Mage in Ambuscade (Very Easy), with three lineup cards each showing a 6-axis radar (amber base lineup, teal Ascension / Celestite layer) and a Synergy badge, and the Windower scripts folder and Compare script controls above.](images/trusts-lineup-radars-v1.3.0.png)
+
+![Trusts, Lineups tab in site 1.3.0: the Compare script card for scratcht-rdm-escha-zitah.txt with its radar and Synergy badge, and Overlay script on lineups ticked so the script appears as a dashed blue outline on all three lineup radars.](images/trusts-compare-script-v1.3.0.png)
 
 Situations added in this version, each citing its source in `situations.json`:
 

@@ -4,6 +4,16 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 1.3.0
+
+- **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
+- **Lineup radar charts.** Every generated trust lineup card on **Trusts -> Lineups** now shows a shared `0–100` 6-axis radar: **Survival**, **Healing**, **Buffs** (duplicate buffs such as a second Haste II are not counted twice), **Physical**, **Magic / MB** and **Utility**. Swapping a trust in a lineup, or undoing a swap, redraws that card's radar at once.
+- **Synergy badge.** Each lineup card and the Compare script card shows a **Synergy** badge listing documented trust pairs, skillchain-to-magic-burst (SC→MB) chains and job reactions.
+- **Ascension / Celestite layer.** The **Show Ascension / Celestite layer** toggle (on when Ascension data is captured) adds a teal layer showing the relative progress of the lineup's Alter Ego Point and Celestite boosts, as a share of the maximum possible boost for the lineup's roles. Boosts are mapped to the axis they affect: a Healer's `Celestite (M. Def.)` counts toward Survival, `Combat Skills +0` adds `0`, and non-combat `Special` trusts such as Star Sibyl get no Celestite. `Fervor` and `Conceal` appear only as badges. When Ascension data is missing or locked, the radar shows the base layer only.
+- **Windower scripts folder and Compare script card.** Enter the folder that holds your Windower trust scripts and choose **Save folder**; the folder is stored as `scriptsDir` in `config.json`. Only files named `<character>-<mainjob>-<situation>[-n].txt` (lowercase letters, digits and hyphens) are listed in **Compare script**; other `.txt` files are counted as ignored. The chosen script's `input /ma "<Trust>" <me>` lines are scored with the same radar as the generated lineups, and unrecognized or unlearned trusts are flagged. The endpoints are local-only (`127.0.0.1`), reject paths outside the folder and symbolic links, and read files up to `64 KB`.
+- **Overlay script on lineups.** This toggle draws the selected script as a dashed blue outline on every lineup card's radar, so a saved script can be compared with the suggestions at a glance.
+- **Documentation:** Updated the root `README.md`, [[Site-Usage]] (Lineups section and two Trusts Lineups screenshots) and this changelog for 1.3.0. `characterinfo/README.md` needed no change.
+
 ## 1.2.0
 
 - **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
