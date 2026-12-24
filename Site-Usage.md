@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently **1.1.1**); since 1.1.1 it reads "local SQLite database view of CharacterInfo data".
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently **1.2.0**); since 1.1.1 it reads "local SQLite database view of CharacterInfo data".
 
 Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
@@ -35,7 +35,7 @@ The [Changes](#changes) tab lists what changed in a character's data since you l
 
 A slim [campaign bar](#campaign-ticker) under the page title lists the current and upcoming game campaigns.
 
-Screenshots on this page are from the bundled example character, Testchar (fictional data), except the Characters page and Stats -> Character Stats screenshots, which are from site 1.1.1. The campaign bar in them shows the real campaign list from the day the pictures were taken.
+Screenshots on this page are from the bundled example character, Testchar (fictional data), except the Characters page and Stats -> Character Stats screenshots, which are from site 1.1.1, and the Battle Stats screenshots, which are from site 1.2.0. Screenshots of Scratcht's data are used as working examples. The campaign bar in them shows the real campaign list from the day the pictures were taken.
 
 ## Characters (`index.html`)
 
@@ -87,8 +87,22 @@ The **Battle Stats** page (`battle_stats.html`) analyzes your character's chat/b
 **Controls & sections:**
 
 - **Controls:** *Log* (one log or all), *From* / *To* dates, *Encounter* (all fights, one battlefield, one area or one enemy), and *Fight* selector under Q1. Summary tiles show fights, kills, party damage dealt, and enemy damage taken.
-- **1. When did the fight heat up? (Q1):** Party damage (gold) against enemy damage (red) over time, with enemy danger spikes and in-sync burst windows (weapon skills, skillchains, magic bursts) plus expandable detail tables.
+- **1. Per-mob synced fight timeline (Q1, since 1.2.0):** Every timestamped fight against the selected enemy is aligned to elapsed fight time, starting at `t = 0:00` from the first combat event involving that enemy. Multi-enemy battlefields are split per enemy.
+  - **Enemy selector:** lists each enemy with its timed fight count and the number of fights skipped because they have no timestamps (for example `Eschan Il'aern (40 timed fights · 29 skipped)`).
+  - **Time bins:** adaptive widths (`5s` for fights up to `2m`, `15s` for `2–5m`, `20s` for `5–10m`, `30s` over `10m`). Each bin is averaged by `active_fights(t)`, the number of fights still running at that elapsed time. A dashed **Active fights n(t)** curve, read on the right axis, shows that count.
+  - **Damage layers:** party damage per active fight is stacked above the zero line as **Physical (melee / ranged / WS)**, **Magical (spells)**, **Additional effect** and **Skillchain**. **Enemy damage dealt** per active fight is mirrored below the zero line on its own scale.
+  - **Markers:** cyan diamonds mark **Magic Burst** events and lavender circles mark **Skillchain** events.
+  - **DoT uptime strip:** under the timeline, one row per tracked DoT (such as `Dia`, `Bio` or `Poison`) shows the share of active fights in which the DoT was up in each bin, with the overall uptime at the right. Uptime runs from the cast or infliction line to the wear-off, disappears or defeat line; periodic tick damage is never made up.
+  - **Summary chips:** fights included, fights skipped (no timestamps), median and average duration, duration range, bin width, and Magic Burst and Skillchain counts with their average damage.
+  - **Exclude short kills:** a checkbox with a threshold of `< 10s`, `< 15s`, `< 20s`, `< 30s` or `< 60s` leaves brief outlier kills out of the timeline.
+  - **Hover readout:** pointing at a bin shows its time range, active fight count, party damage split by layer, enemy damage, and the Magic Bursts and Skillchains in that bin.
+  - **No timestamps:** if none of the selected enemy's fights has timestamps, the section shows an empty state with the skipped count.
+  - **Magic Burst targets:** since 1.2.0, spell lines that start with `Magic Burst!` are credited to the correct enemy and counted as Magic Bursts. Existing databases are corrected when they are read; nothing is rewritten.
 - **2. Which trust lineup works best? (Q2):** Compares trust lineups seen in your fights, split by content type (Field / CP, NM, Battlefield / BCNM) and enemy, tracking lineup continuity across short kills and crediting each fight to the job you were on via `job_history` (falling back to `status` when no history entry precedes the fight).
+
+![Battle Stats Q1 in site 1.2.0: the per-mob synced fight timeline for Eschan Il'aern across 40 timed fights in 5s bins. Party damage is stacked as Physical, Magical, Additional effect and Skillchain above the mirrored Enemy damage dealt, with the dashed Active fights curve, Magic Burst and Skillchain markers, and the DoT uptime strip for Dia (Dia III) and Poison (Poison II).](images/battle-stats-q1-eschan-v1.2.0.png)
+
+![Battle Stats Q1 in site 1.2.0: the per-mob synced fight timeline for Omega across 2 timed fights in 15s bins, with Magic Burst and Skillchain markers and the DoT uptime strip for Dia (Dia III) and Bio (Bio III).](images/battle-stats-q1-omega-v1.2.0.png)
 ## Inventories
 
 One tab per bag (used / max, sortable and filterable tables, "last seen" for Mog House bags, charge badges). A "where is…" search across all bags shows its results above the tabs.

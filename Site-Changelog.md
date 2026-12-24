@@ -4,6 +4,18 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 1.2.0
+
+- **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
+- **Battle Stats Q1: per-mob synced fight timeline.** Q1 now aligns every timestamped fight against the selected enemy to elapsed fight time, starting at `t = 0:00` from the first combat event involving that enemy. Multi-enemy battlefields are split per enemy. Fights without timestamps are skipped and counted.
+- **Adaptive bins averaged by active fights.** Bin widths adapt to the longest included fight (`5s` up to `2m`, `15s` for `2–5m`, `20s` for `5–10m`, `30s` over `10m`). Each bin is averaged by `active_fights(t)`, shown as a dashed **Active fights n(t)** curve.
+- **Damage layers and markers.** Party damage is stacked as **Physical**, **Magical**, **Additional Effect** and **Skillchain** above a mirrored **Enemy damage dealt** series. Cyan diamonds mark **Magic Burst** events and lavender circles mark **Skillchain** events. Summary chips and a hover readout give the fight counts, durations and bin values.
+- **Aligned DoT uptime strip.** Shows, per tracked DoT and bin, the share of active fights in which the DoT was up, from the cast or infliction line to the wear-off, disappears or defeat line. Periodic tick damage is never made up.
+- **Exclude short kills.** A filter leaves out fights shorter than `10s`, `15s`, `20s`, `30s` or `60s`.
+- **Magic Burst target fix.** `classify_log_line()` strips the `"Magic Burst! "` and `"The "` prefixes from spell targets, so Magic Burst lines are credited to the correct enemy and flagged as Magic Bursts. Existing SQLite rows are normalized when they are read; the database is not changed.
+- **Scope.** Q3–Q5 of Battle Stats remain absent.
+- **Documentation:** Updated the root `README.md`, [[Site-Usage]] (Battle Stats section and two Battle Stats Q1 screenshots) and this changelog for 1.2.0. `characterinfo/README.md` needed no change.
+
 ## 1.1.1
 
 - **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
