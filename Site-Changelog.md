@@ -4,6 +4,15 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 1.3.2
+
+- **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
+- **Battle Stats log deduplication.** CharacterInfo pushes each log line live (`POST /api/ingest/log-batch`) and also writes it to `<Name>-data/logs/<Name>_YYYY.MM.DD.log`. Battle Stats reads import a pending log file without archiving it, so the same lines were stored a second time under different line numbers. Ordering by line number then interleaved the two copies: timestamps went backwards, several kills were merged into one long fight, and stray one-event fragments appeared. Battle Stats now reads each log once, in log order, by aligning the live-pushed copy with the file-imported copy. Lines only one copy has are kept, and identical repeated lines inside one copy (same-second multi-hits, repeated NPC lines) stay repeated.
+- **Automatic repair.** Databases that already contain the doubled lines are repaired automatically the first time Battle Stats reads them: the derived fights are rebuilt and the stored line count is corrected. The raw stored lines are left in place, and no re-import is needed.
+- **Archive metadata.** When a day's log is archived and the addon starts a new file with the same name (archived as `<name> (2).log`), the recorded size no longer drops to the size of that small later file, and the recorded archive name stays the first archived file.
+- **Encounter filter note.** Logs that never recorded a zone (for example a log started mid-session, before any `=== Area: ... ===` or `[CharacterInfo] zone:` line) are listed as "Zone not recorded in the log". Choosing an area therefore leaves those fights out; choose **All** encounters to include them.
+- **Documentation:** Updated the root `README.md`, [[Site-Usage]] (Battle Stats section) and this changelog for 1.3.2. No new screenshot was needed for this data fix. `characterinfo/README.md` needed no change.
+
 ## 1.3.1
 
 - **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.

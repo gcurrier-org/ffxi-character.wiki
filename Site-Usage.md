@@ -27,7 +27,7 @@ Registering characters and pointing at `<Name>-data` folders is covered in [[Cha
 
 Data that the addon has not captured yet is shown as "not captured yet" or "unknown", never as zero or "none".
 
-Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently **1.3.1**); since 1.1.1 it reads "local SQLite database view of CharacterInfo data".
+Pages with distinct categories use a tab strip (arrow keys, Home/End). The last tab is remembered per page and character, and a link like `stats.html?c=Name#currencies` opens a tab directly. Long tables scroll inside their panel with sticky headers. The Characters, Notes and Changes pages have no tabs. The footer shows the site version (currently **1.3.2**); since 1.1.1 it reads "local SQLite database view of CharacterInfo data".
 
 Pages update themselves in place when the addon writes new data, keeping your selections; see [Auto-refresh](#auto-refresh).
 
@@ -83,10 +83,12 @@ The **Battle Stats** page (`battle_stats.html`) analyzes your character's chat/b
 
 - Once a `.log` file is imported and committed into `<Name>.db`, the server moves it from `<Name>-data\logs\` to `<Name>-data\logs\archive\` (when `archiveImportedLogs` is `true`).
 - The **Archived logs** strip shows archived file count and total size on disk, with a **Clear archived logs** button and an explicit inline confirmation bar. Confirming deletes only `.log` files strictly inside `<Name>-data\logs\archive\` and leaves all fight data in `<Name>.db` intact.
+- **Duplicate log lines (since 1.3.2):** lines pushed live by the addon and lines imported from the same pending log file are read once, in log order, so fights are no longer merged or split into fragments and Skillchain and Magic Burst markers are no longer doubled. Databases that already hold doubled lines are repaired automatically the first time Battle Stats reads them; no re-import is needed.
 
 **Controls & sections:**
 
 - **Controls:** *Log* (one log or all), *From* / *To* dates, *Encounter* (all fights, one battlefield, one area or one enemy), and *Fight* selector under Q1. Summary tiles show fights, kills, party damage dealt, and enemy damage taken.
+- **Logs without a zone:** logs that never recorded a zone (for example a log started mid-session, before any `=== Area: ... ===` or `[CharacterInfo] zone:` line) are listed as "Zone not recorded in the log". Choosing an area in *Encounter* leaves those fights out; choose **All** encounters to include them.
 - **1. Per-mob synced fight timeline (Q1, since 1.2.0):** Every timestamped fight against the selected enemy is aligned to elapsed fight time, starting at `t = 0:00` from the first combat event involving that enemy. Multi-enemy battlefields are split per enemy.
   - **Enemy selector:** lists each enemy with its timed fight count and the number of fights skipped because they have no timestamps (for example `Eschan Il'aern (40 timed fights · 29 skipped)`).
   - **Time bins:** adaptive widths (`5s` for fights up to `2m`, `15s` for `2–5m`, `20s` for `5–10m`, `30s` over `10m`). Each bin is averaged by `active_fights(t)`, the number of fights still running at that elapsed time. A dashed **Active fights n(t)** curve, read on the right axis, shows that count.
