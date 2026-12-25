@@ -100,9 +100,18 @@ The **Battle Stats** page (`battle_stats.html`) analyzes your character's chat/b
   - **Hover readout:** pointing at a bin shows its time range, active fight count, party damage split by layer, enemy damage, and the Magic Bursts and Skillchains in that bin.
   - **No timestamps:** if none of the selected enemy's fights has timestamps, the section shows an empty state with the skipped count.
   - **Magic Burst targets:** since 1.2.0, spell lines that start with `Magic Burst!` are credited to the correct enemy and counted as Magic Bursts. Existing databases are corrected when they are read; nothing is rewritten.
-- **2. Which trust lineup works best? (Q2):** Compares trust lineups seen in your fights, split by content type (Field / CP, NM, Battlefield / BCNM) and enemy, tracking lineup continuity across short kills and crediting each fight to the job you were on via `job_history` (falling back to `status` when no history entry precedes the fight).
+  - **X-axis labels (since 1.4.0):** tick labels are spaced at a uniform stride, so evenly spaced labels such as `0:20` on 5s bins are shown (`0:00, 0:10, 0:20, 0:30, 0:40, 0:50, 1:00, 1:10`).
+- **2. Lineup results vs. `<mob>` (Q2, reframed in 1.4.0):** Sits directly under Q1 and follows the enemy chosen in Q1's **Enemy** selector. It reports the trust lineup results recorded in your logs for that enemy, as history only, and does not recommend a lineup.
+  - **Timestamped fights only:** fights without timestamps are left out and counted (for example `29 without timestamps skipped`). Only when none of that enemy's fights has timestamps does the table fall back to battle events per kill.
+  - **Per lineup:** fights, kills, median and average seconds per kill, damage taken per kill and deaths, plus a collapsible **Who did what** table per lineup (each member's job, trust type, what it leads the lineup in, damage and share, damage taken, attacks avoided, HP healed, buffs and debuffs cast, weapon skills and skillchains).
+  - **Comparison wording:** with one recorded lineup the section says `Only 1 lineup recorded against this enemy — nothing to compare yet.` With two or more it compares them strictly as history, for example `In your logs, X had a median kill time 8s faster than Y across N fights`.
+  - **Trusts page link:** `Plan and compare theoretical lineups on the Trusts page →` opens **Trusts -> Lineups** for the same character.
 
 ![Battle Stats Q1 in site 1.2.0: the per-mob synced fight timeline for Eschan Il'aern across 40 timed fights in 5s bins. Party damage is stacked as Physical, Magical, Additional effect and Skillchain above the mirrored Enemy damage dealt, with the dashed Active fights curve, Magic Burst and Skillchain markers, and the DoT uptime strip for Dia (Dia III) and Poison (Poison II).](images/battle-stats-q1-eschan-v1.2.0.png)
+
+![Battle Stats Q1 in site 1.4.0: the per-mob synced fight timeline for Eschan Il'aern across 72 timed fights in 5s bins, with every evenly spaced x-axis label shown (0:00, 0:10, 0:20, 0:30, 0:40, 0:50, 1:00, 1:10).](images/battle-stats-q1-020-tick-v1.4.0.png)
+
+![Battle Stats Q2 in site 1.4.0: Lineup results vs. Eschan Il'aern, with 72 timestamped fights included and 29 without timestamps skipped, the note "Only 1 lineup recorded against this enemy — nothing to compare yet.", the per-lineup results table and the expanded Who did what table.](images/battle-stats-q2-lineup-results-v1.4.0.png)
 
 ![Battle Stats Q1 in site 1.2.0: the per-mob synced fight timeline for Omega across 2 timed fights in 15s bins, with Magic Burst and Skillchain markers and the DoT uptime strip for Dia (Dia III) and Bio (Bio III).](images/battle-stats-q1-omega-v1.2.0.png)
 ## Inventories
@@ -207,6 +216,17 @@ Pick a **Main job** and a **Situation**; the tab shows three lineups of five lea
 ![Trusts, Lineups tab in site 1.3.0: Scratcht as Red Mage in Ambuscade (Very Easy), with three lineup cards each showing a 6-axis radar (amber base lineup, teal Ascension / Celestite layer) and a Synergy badge, and the Windower scripts folder and Compare script controls above.](images/trusts-lineup-radars-v1.3.0.png)
 
 ![Trusts, Lineups tab in site 1.3.0: the Compare script card for scratcht-rdm-escha-zitah.txt with its radar and Synergy badge, and Overlay script on lineups ticked so the script appears as a dashed blue outline on all three lineup radars.](images/trusts-compare-script-v1.3.0.png)
+
+- **Custom Lineup Builder (since 1.4.0).** Below the generated lineups, build your own 5-trust party.
+  - **You (party slot 1):** pinned at the top and never uses a trust slot. **Your role** offers all 6 combat roles: `Tank`, `Melee`, `Ranged`, `Offensive Caster / Magic`, `Healer` and `Support`.
+  - **Trust slots 1–5 in summon order:** `1st` is the first trust called, `5th` the last. Each slot's dropdown lists your learned trusts grouped by role. A trust already chosen in another slot is shown as `(already picked)` and cannot be chosen again. The **Up** and **Down** buttons beside each slot move that trust earlier or later in the summon order.
+  - **Lineup name, Job, Filename slug and Notes (optional):** the slug is filled from the name and can be edited. The file preview shows the script name, `<character>-<job>-<slug>.txt`.
+  - **Live radar:** the builder's radar is the same 6-axis radar, **Synergy** badge and **Show Ascension / Celestite** teal layer as the lineup cards, and it updates as you change slots or your role. **Compare overlay** draws a dashed outline of any filtered Windower script, generated lineup or saved custom lineup on it.
+  - **Script preview:** shows the Windower script text (`input /ma "<Trust>" <me>` with `wait 6` between trusts).
+  - **Save draft:** stores the lineup in your character's database (`custom_lineups`). When you edit a saved lineup the button reads **Update draft**. Saved lineups appear under **Saved custom lineups** with **Edit**, **Overlay** and **Delete**.
+  - **Save as script:** writes the script to the saved Windower scripts folder (UTF-8 without BOM, LF line endings, no trailing `wait 6`). If a file with that name already exists, the page asks `<file> already exists in your scripts folder. Overwrite it?` before replacing it, and the Compare script list refreshes afterwards. **Copy script** copies the text instead.
+
+![Trusts, Lineups tab in site 1.4.0: the Custom Lineup Builder editing the saved lineup "Escha Ru'Aun Solo" for Scratcht as Red Mage, with the pinned You slot (Your role: Support), five trust slots in summon order, the live radar with the dashed overlay of scratcht-rdm-escha-zitah.txt, the Windower script preview, and the saved lineup listed under Saved custom lineups.](images/trusts-custom-lineup-builder-v1.4.0.png)
 
 Situations added in this version, each citing its source in `situations.json`:
 
