@@ -4,6 +4,14 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 1.4.1
+
+- **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
+- **Battle Stats mid-battlefield grouping for ★One to Be Feared.** When chat logging is turned on after the party has already entered ★One to Be Feared, the `Entering the battlefield for ...` line is missing. Omega and Ultima were then stored as two separate named-enemy fights, even though the log still ends with `Battlefield clear time:`. When a `Battlefield clear time:` line arrives and no battlefield name is known, the zone is Sealion's Den or was not recorded, both fights share that zone, neither fight has a battlefield name, and the last two fights are an Omega-only fight followed by an Ultima-only fight, they are now grouped as one ★One to Be Feared battlefield fight. This fixes the runs of 2026-12-22 and 2026-12-25 where logging began after entering. Runs that logged the entry banner, runs without a clear time, runs in the reversed order, other zones and other enemies are unchanged. (★One to Be Feared is fought in Sealion's Den against Omega and Ultima: [★One to be Feared on FFXIclopedia](https://ffxiclopedia.fandom.com/wiki/%E2%98%85One_to_be_Feared).)
+- **Automatic fight rebuild.** The first Battle Stats read after each server start rebuilds the derived fights of every stored log once, so runs already saved by an earlier site version are regrouped. The raw stored log lines (`log_events`) are not changed, and no re-import is needed.
+- **Log lines from 2026-12-25.** The raw `log_events` table keeps both the live-pushed copy and the file-imported copy of these lines. Battle Stats reads the canonical sequence, which keeps each of those lines once and keeps the game's three `Battlefield clear time:` lines. No deduplication change was needed.
+- **Documentation:** Updated the root `README.md`, [[Site-Usage]] (Battle Stats section), [[Home]], [[Final-Fantasy-XI-Character-Info]] and this changelog for 1.4.1. No new screenshot was needed because the page layout did not change. `characterinfo/README.md` needed no change.
+
 ## 1.4.0
 
 - **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
