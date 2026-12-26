@@ -1,6 +1,6 @@
 # FFXI Character Info
 
-A local-only website (**v1.5.0**) plus a Windower 4 addon (**CharacterInfo 0.6.0**) that let you browse your Final Fantasy XI characters' stats, inventories, crafting recipes, trusts, missions, travel registrations, battle stats from your chat log (CharacterInfo can save it with `//ci log on`) and your own notes in a browser.
+A local-only website (**v1.5.0**) plus a Windower 4 addon (**CharacterInfo 0.6.0**) that let you browse your Final Fantasy XI characters' stats, inventories, crafting recipes, trusts, missions, travel registrations, battle stats from your chat log (CharacterInfo can save it with `//ci log on`) and your own notes in a browser. Since site 1.5.0, Battle Stats reads only the character database and filters fights with optional From / To dates instead of a log-file picker.
 
 The data pipeline follows a clean **Source -> Storage -> Display** flow: the **CharacterInfo** addon writes JSON files and chat/battle logs as a durable local spool and pushes snapshots and batched log lines to the local server (`127.0.0.1:8765`). The server stores each character's data in its own SQLite database (`<Name>-data/<Name>.db`, since site 1.1.0), and the site reads character data strictly from those databases. Notes stay plain files under `<Name>-data/notes/`, and static game reference data stays read-only under `site/web/ref/`.
 
