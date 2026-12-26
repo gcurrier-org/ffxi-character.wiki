@@ -4,6 +4,12 @@ FFXI Character Info site versions, newest first. Addon versions: [[Addon-Changel
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change).
 
+## 1.5.0
+
+- **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
+- **NPC Storage Reference (Stats -> Currencies):** Added an offline reference section beneath the three currency columns (`site/web/ref/npc_storage.json`) listing 14 retail Final Fantasy XI storage NPC entries with **Who**, **Where** (zone, in-game region from Windower `res/regions.lua`, and grid coordinate), **What they store**, and **What they do with it**: Shami, Ephemeral Moogles, Monisette, Sagheera (noting regular Beastcoins have no storage NPC), Divainy-Gamainy, Oseem, Records of Eminence NPCs (Copper A.M.A.N. Vouchers), Greyson (Silver A.M.A.N. Vouchers), Voidwatch Officers, Joachim, Lola, Lorissa, Porter Moogles (Storage Slips 01–33), and a Nomad Moogle remote Mog House access clarification. Where `CharacterInfo` tracks stored counts in `currencies.json`, the character's current stored totals appear directly alongside each entry.
+- **Viewport-fitted Currencies layout:** On desktop viewports (`>= 960px`), **Stats -> Currencies** fits within the browser window without outer window vertical scrolling; each of the three currency columns and the NPC Storage Reference table scroll independently inside their own containers with sticky column headers. Switching to any other Stats tab restores standard tab layout cleanly.
+
 ## 1.4.1
 
 - **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
