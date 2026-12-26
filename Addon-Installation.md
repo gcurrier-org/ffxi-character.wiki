@@ -1,6 +1,6 @@
 # Addon installation
 
-**CharacterInfo** is a Windower 4 addon (current version **0.5.0**, data format `schemaVersion "0.2"`) that captures one character's live data for the FFXI Character Info site, writes durable local JSON and optional chat/battle log spool files, and pushes snapshots and batched log lines directly to the local site server on `http://127.0.0.1:8765`. Commands: `//ci` (long form `//characterinfo`).
+**CharacterInfo** is a Windower 4 addon (current version **0.6.0**, data format `schemaVersion "0.2"`) that captures one character's live data for the FFXI Character Info site, writes durable local JSON and optional chat/battle log spool files, and pushes snapshots and batched log lines directly to the local site server on `http://127.0.0.1:8765`. Commands: `//ci` (long form `//characterinfo`).
 
 Third-party addons are not made or supported by the game's publisher.
 

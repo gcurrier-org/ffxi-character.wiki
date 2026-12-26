@@ -119,6 +119,10 @@ The **Battle Stats** page (`battle_stats.html`) analyzes your character's chat/b
 ![Battle Stats Q1 in site 1.2.0: the per-mob synced fight timeline for Omega across 2 timed fights in 15s bins, with Magic Burst and Skillchain markers and the DoT uptime strip for Dia (Dia III) and Bio (Bio III).](images/battle-stats-q1-omega-v1.2.0.png)
 ## Inventories
 
+*Since site 1.5.0 + CharacterInfo 0.6.0:* Includes a **Porter Slips** tab listing items stored on Porter Moogle Storage Slips 01–33 (plus owned empty slips), and the top **Where is…** search bar searches both bags and Porter Slips together.
+
+![Inventories in site 1.5.0 showing global search matching Porter Moogle Storage Slip items and the Porter Slips tab.](images/inventories-porter-slips-v1.5.0.png)
+
 One tab per bag (used / max, sortable and filterable tables, "last seen" for Mog House bags, charge badges). A "where is…" search across all bags shows its results above the tabs.
 
 ![The Inventory bag, with search across all bags above the tabs.](images/inventories-inventory.png)

@@ -1,6 +1,6 @@
 # FFXI Character Info
 
-A local-only website (**v1.5.0**) plus a Windower 4 addon (**CharacterInfo 0.5.0**) that let you browse your Final Fantasy XI characters' stats, inventories, crafting recipes, trusts, missions, travel registrations, battle stats from your chat log (CharacterInfo can save it with `//ci log on`) and your own notes in a browser.
+A local-only website (**v1.5.0**) plus a Windower 4 addon (**CharacterInfo 0.6.0**) that let you browse your Final Fantasy XI characters' stats, inventories, crafting recipes, trusts, missions, travel registrations, battle stats from your chat log (CharacterInfo can save it with `//ci log on`) and your own notes in a browser.
 
 The data pipeline follows a clean **Source -> Storage -> Display** flow: the **CharacterInfo** addon writes JSON files and chat/battle logs as a durable local spool and pushes snapshots and batched log lines to the local server (`127.0.0.1:8765`). The server stores each character's data in its own SQLite database (`<Name>-data/<Name>.db`, since site 1.1.0), and the site reads character data strictly from those databases. Notes stay plain files under `<Name>-data/notes/`, and static game reference data stays read-only under `site/web/ref/`.
 
@@ -14,7 +14,7 @@ Fan-made tool. Not affiliated with, endorsed or sponsored by the owner of Final 
 
 * [[Installation]] — first install from a release zip
 * [[Updating]] — upgrade or uninstall (site and addon version independently)
-* [[Addon-Installation]] and [[Addon-Configuration]] — CharacterInfo 0.5.0 for Windower 4
+* [[Addon-Installation]] and [[Addon-Configuration]] — CharacterInfo 0.6.0 for Windower 4
 * [[Site-Usage]] — starting the site and using each page
 * [[Characters-and-Data-Folders]] — per-character SQLite databases (`<Name>-data/<Name>.db`), spool files, logs and notes
 * [[Configuration]] — `config.json`, command-line options and localhost API endpoints

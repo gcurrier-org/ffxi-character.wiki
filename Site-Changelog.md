@@ -6,9 +6,11 @@ After an addon update, the site shows the new addon version only once the addon 
 
 ## 1.5.0
 
-- **Site only.** The CharacterInfo addon stays **0.5.0**. If the addon is already `0.5.0`, no addon reload is needed.
+- **Paired with CharacterInfo `0.6.0`.** Reload the addon in game (`//lua reload characterinfo`) and run a capture (`//ci update`) to populate Porter Moogle Storage Slips; older `0.5.0` databases continue working cleanly with a reload notice.
 - **NPC Storage Reference (Stats -> Currencies):** Added an offline reference section beneath the three currency columns (`site/web/ref/npc_storage.json`) listing 14 retail Final Fantasy XI storage NPC entries with **Who**, **Where** (zone, in-game region from Windower `res/regions.lua`, and grid coordinate), **What they store**, and **What they do with it**: Shami, Ephemeral Moogles, Monisette, Sagheera (noting regular Beastcoins have no storage NPC), Divainy-Gamainy, Oseem, Records of Eminence NPCs (Copper A.M.A.N. Vouchers), Greyson (Silver A.M.A.N. Vouchers), Voidwatch Officers, Joachim, Lola, Lorissa, Porter Moogles (Storage Slips 01–33), and a Nomad Moogle remote Mog House access clarification. Where `CharacterInfo` tracks stored counts in `currencies.json`, the character's current stored totals appear directly alongside each entry.
 - **Viewport-fitted Currencies layout:** On desktop viewports (`>= 960px`), **Stats -> Currencies** fits within the browser window without outer window vertical scrolling; each of the three currency columns and the NPC Storage Reference table scroll independently inside their own containers with sticky column headers. Switching to any other Stats tab restores standard tab layout cleanly.
+- **Porter Moogle Storage Slips (Stats -> Currencies & Inventories):** Displays live stored counts and a searchable expandable item list in the Porter Moogle row on **Stats -> Currencies**, and adds a **Porter Slips** tab plus cross-bag global search over all stored slip items on **Inventories** (backed by `GET /api/character/<key>/storage_slips`).
+- **Trust Lineup Save-as-Script filename fix:** Entering an already-prefixed name (such as `scratcht-rdm-htm2`, `scratcht-rdm-htm2.txt`, or `SCRATCHT-RDM-htm2`) in the Custom Lineup Builder slug field no longer double-prepends `<char>-<job>-`; both client preview and `POST /api/scripts/save` normalize it to `scratcht-rdm-htm2.txt` and display the exact resolved filename on save.
 
 ## 1.4.1
 

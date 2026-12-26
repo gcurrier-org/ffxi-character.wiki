@@ -4,6 +4,11 @@ CharacterInfo versions, newest first. Install and upgrade steps: [[Addon-Install
 
 After an addon update, the site shows the new addon version only once the addon has been reloaded in game (`//lua reload characterinfo`) and a new capture has run (`//ci update`, or the next login or zone change). Site versions: [[Site-Changelog]].
 
+## 0.6.0
+
+- **Porter Moogle Storage Slip decoding (`storage_slips.json`).** Uses Windower 4's built-in `libs/slips.lua` (`slips.get_player_items()`) to decode **Storage Slips 01–33** locally from bag item `extdata` with **zero extra network packets**. Exports owned slips (including owned-but-empty slips) with bag location, slot, item count, and sorted stored item names/IDs, writing `storage_slips.json` and pushing snapshots to `POST /api/ingest/snapshot`. Wrapped in `pcall(require, 'slips')` so a missing library never crashes the addon. Also adds `//ci update slips` (aliases: `slip`, `porter`).
+- **Upgrading:** After updating the addon, run `//lua reload characterinfo` in game and capture once (`//ci update`, or the next login or zone change) so the site reflects `0.6.0` and populates Porter Moogle Storage Slip contents.
+
 ## 0.5.0
 
 - **Built-in localhost HTTP push (`ci_ingest.lua`).** Uses Windower 4's bundled LuaSocket (`socket.http` + `ltn12`) to push section/bag snapshots to `POST /api/ingest/snapshot` and batched base64-encoded log lines to `POST /api/ingest/log-batch` at `ingest_url` (`http://127.0.0.1:8765` by default; configurable in `settings.xml` along with `ingest_enabled` and `ingest_timeout`).
